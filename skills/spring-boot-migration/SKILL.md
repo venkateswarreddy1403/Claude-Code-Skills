@@ -86,6 +86,7 @@ Always read:
 17. references/checklists/pre-migration.md
 18. references/checklists/dependency-deprecation.md
 19. references/final-validation.md
+20. For acceptance of the scoped 3.5.16 → 4.2.1 knowledge base, use references/transitions/independent-review-checklist.md; this is a reviewer aid, not a substitute for a separate reviewer.
 
 Read references/transition-template.md when maintaining the knowledge base. Read ecosystem-specific references when the repository uses those technologies. Use references/checklists/module-gate-record.md for every parent/module gate. If a reference is marked PARTIAL, NOT READY, NOT-COVERED or not verified for the exact target, do not extrapolate. Record the gap in the migration plan and stop any affected change until reliable evidence is available.
 
