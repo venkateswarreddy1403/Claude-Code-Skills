@@ -14,11 +14,14 @@ skills/
   spring-boot-testing/
   angular-typescript/
   playwright-e2e/
-  frontend-design/
-  senior-backend/
-  senior-architect/
-  senior-frontend/
-  skill-creator/
+  creative-design/
+    frontend-design/
+  development/
+    code-reviewer/
+    senior-backend/
+    senior-architect/
+    senior-frontend/
+    skill-creator/
 agents/
   backend-architect.md
   spring-boot-developer.md
@@ -43,16 +46,16 @@ THIRD_PARTY_NOTICES.md
 | [Spring Boot Testing](skills/spring-boot-testing/SKILL.md) | JUnit, Mockito, MVC tests, integration tests, downstream HTTP tests |
 | [Angular / TypeScript Engineering](skills/angular-typescript/SKILL.md) | Angular features, RxJS, API integration, Material MDC migration |
 | [Playwright E2E Testing](skills/playwright-e2e/SKILL.md) | TypeScript E2E, Cucumber BDD, multi-tab flows, stable assertions |
-| [Code Reviewer](skills/code-reviewer/SKILL.md) | Diff-first review with verified, severity-ranked findings |
-| [Frontend Design](skills/frontend-design/SKILL.md) | Distinctive UI direction, typography, layout, visual design critique |
-| [Senior Backend](skills/senior-backend/SKILL.md) | Backend API patterns, database optimization, security and helper scripts |
-| [Senior Architect](skills/senior-architect/SKILL.md) | System design, architecture patterns, trade-off analysis and diagrams |
-| [Senior Frontend](skills/senior-frontend/SKILL.md) | UI implementation, accessibility, responsive states and real-browser verification |
-| [Skill Creator](skills/skill-creator/SKILL.md) | Create, validate, evaluate and iteratively improve reusable skills |
+| [Code Reviewer](skills/development/code-reviewer/SKILL.md) | Diff-first review with verified, severity-ranked findings |
+| [Frontend Design](skills/creative-design/frontend-design/SKILL.md) | Distinctive UI direction, typography, layout, visual design critique |
+| [Senior Backend](skills/development/senior-backend/SKILL.md) | Backend API patterns, database optimization, security and helper scripts |
+| [Senior Architect](skills/development/senior-architect/SKILL.md) | System design, architecture patterns, trade-off analysis and diagrams |
+| [Senior Frontend](skills/development/senior-frontend/SKILL.md) | UI implementation, accessibility, responsive states and real-browser verification |
+| [Skill Creator](skills/development/skill-creator/SKILL.md) | Create, validate, evaluate and iteratively improve reusable skills |
 
 ### Stack compatibility notes
 
-The six aitmpl skills are copied with their original scope and bundled resources. Their original technology focus is not identical to this repository's primary stack:
+The six aitmpl skills are mirrored in the same category-based folder layout used by the upstream catalog, with their original `SKILL.md` files and bundled resources. Their original technology focus is not identical to this repository's primary stack:
 
 - **Senior Backend** is oriented toward Node.js/Express, Go, Python, PostgreSQL, GraphQL and REST. For Java 17/Spring Boot implementation, use [Java / Spring Boot Engineering](skills/java-spring-boot/SKILL.md) as the primary guide and consult Senior Backend for general backend concepts.
 - **Senior Architect** lists React/Next.js, Node.js, mobile frameworks, PostgreSQL, GraphQL, Go and Python. Use its system-design methods, but validate technology decisions against the actual Java/Spring/Angular stack.
