@@ -214,3 +214,11 @@ The four Boot advisories above are individually reviewed. The Spring Cloud CVE a
 | CVE-2026-59498 | https://spring.io/security/cve-2026-59498/ |
 
 These individual advisories have now been reviewed for affected component ranges, fixed versions, severity and application preconditions. Spring Cloud component versions must be checked independently of the Spring Boot version.
+
+
+## Spring Framework 7.0 release notes — reviewed 2026-12-29
+
+- Official source: https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.0-Release-Notes
+- Scope captured locally: migration from Framework 6.2; platform baseline changes; removed APIs; breaking behavior; deprecations; JSpecify/null-safety; Jackson 3; HTTP client, JMS, JPA, SpEL, testing and resource-hint changes.
+- The migration-oriented 25-unit summary is in transitions/api-and-behavior-migration-4x.md.
+- Evidence label: SOURCE-VERIFIED. The local reference is an original concise summary, not a full verbatim copy or complete Javadoc signature diff.
