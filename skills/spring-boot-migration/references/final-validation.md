@@ -36,6 +36,10 @@ Run this after the parent/root build and every module have passed their individu
 - Rolling deployment and database/message compatibility are assessed.
 - Rollback plan is documented; schema changes must not make rollback unsafe.
 
+## Application-wide coverage gate
+
+Before the acceptance decision, reconcile the application's migration inventory and ledger using [application-migration-coverage.md](application-migration-coverage.md). The generic documentation coverage percentage is not an application migration score. Require at least 95% risk-weighted application coverage, 100% of Critical obligations validated or evidenced as not applicable, all mandatory breaking/security/data/contract obligations resolved, every module gate passed, and no unresolved Critical or High finding. If any condition is unmet, report NOT ACCEPTED or BLOCKED even when the numeric score exceeds 95%.
+
 ## Acceptance decision
 
 Report one of:
