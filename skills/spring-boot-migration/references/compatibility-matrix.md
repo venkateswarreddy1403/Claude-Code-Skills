@@ -79,3 +79,7 @@ For each actual dependency, record:
 |---|---|---|---|---|---|
 
 Keep official support and observed build success as separate columns. A successful resolution/build does not establish vendor support.
+
+## Selected route: Boot 3.5.16 → 4.2.1
+
+Use [the exact route-specific system-requirements matrix](transitions/system-requirements-3-5-to-4-2.md) for Java, Maven, Gradle, GraalVM and Native Build Tools requirements across 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1. Do not apply the Boot 4.2.0 snapshot above to the older route stages.
