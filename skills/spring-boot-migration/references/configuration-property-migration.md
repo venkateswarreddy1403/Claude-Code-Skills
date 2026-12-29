@@ -46,32 +46,32 @@ Inspect resolved JARs on that configuration for the metadata resources. Repeat f
 
 ### Reproducible metadata comparison (Maven-first)
 
-The repository includes \`scripts/compare-configuration-metadata.py\`. It compares the \`properties\` entries from every \`META-INF/spring-configuration-metadata.json\` found on two resolved classpaths and writes a CSV with source/target artifact names, inferred versions, types, defaults and deprecation metadata.
+The repository includes `scripts/compare-configuration-metadata.py`. It compares the `properties` entries from every `META-INF/spring-configuration-metadata.json` found on two resolved classpaths and writes a CSV with source/target artifact names, inferred versions, types, defaults and deprecation metadata.
 
 First generate one classpath file for each exact endpoint. For Maven, run this from each checked-out source/target worktree and repeat per deployable module:
 
-\`\`\`bash
+```bash
 ./mvnw -q -DincludeScope=runtime dependency:build-classpath -Dmdep.outputFile=target/runtime-classpath.txt
-\`\`\`
+```
 
-Copy the resulting file to a route-specific evidence directory, for example \`evidence/3.5.16-runtime-classpath.txt\` and \`evidence/4.0.11-runtime-classpath.txt\`. Do not overwrite one endpoint's file with the other. Then run:
+Copy the resulting file to a route-specific evidence directory, for example `evidence/3.5.16-runtime-classpath.txt` and `evidence/4.0.11-runtime-classpath.txt`. Do not overwrite one endpoint's file with the other. Then run:
 
-\`\`\`bash
-python3 scripts/compare-configuration-metadata.py \\
-  --source-classpath evidence/3.5.16-runtime-classpath.txt \\
-  --target-classpath evidence/4.0.11-runtime-classpath.txt \\
+```bash
+python3 scripts/compare-configuration-metadata.py \
+  --source-classpath evidence/3.5.16-runtime-classpath.txt \
+  --target-classpath evidence/4.0.11-runtime-classpath.txt \
   --output evidence/metadata-3.5.16-to-4.0.11.csv
-\`\`\`
+```
 
 Repeat for 4.0.11 → 4.1.4 and 4.1.4 → 4.2.1. Keep the exact wrapper, effective POM, dependency tree, classpath files, script version/commit and generated CSV together as evidence. For multi-module repositories, repeat per deployable module; do not merge module classpaths and lose module identity.
 
-For Gradle, use the actual \`runtimeClasspath\` files of each deployable project. A dependency report (\`:module:dependencies\`) is useful provenance but is not itself a classpath file. Generate a newline-delimited file from the resolved configuration, preserving the exact project and variant, then pass it to the same script. Do not infer file paths from dependency-report text.
+For Gradle, use the actual `runtimeClasspath` files of each deployable project. A dependency report (`:module:dependencies`) is useful provenance but is not itself a classpath file. Generate a newline-delimited file from the resolved configuration, preserving the exact project and variant, then pass it to the same script. Do not infer file paths from dependency-report text.
 
 The script deliberately does not infer renamed properties. A rename requires an official replacement statement and manual review. Duplicate contributors are retained as joined values in the CSV; inspect them rather than selecting one arbitrarily. A missing metadata resource is reported as a warning, not proof that an artifact has no configuration properties.
 
-**Evidence boundary:** this tool compares packaged metadata available on the supplied classpaths. It cannot discover dynamic \`Environment\` lookups, every \`@Value\`, custom binders, conditional semantics, configuration imported from inaccessible systems, or behavior changes not represented in metadata. It is a discovery/diff aid, not a substitute for release notes, source inspection, application property inventory or behavior tests.
+**Evidence boundary:** this tool compares packaged metadata available on the supplied classpaths. It cannot discover dynamic `Environment` lookups, every `@Value`, custom binders, conditional semantics, configuration imported from inaccessible systems, or behavior changes not represented in metadata. It is a discovery/diff aid, not a substitute for release notes, source inspection, application property inventory or behavior tests.
 
-Official format reference: https://docs.spring.io/spring-boot/4.2/specification/configuration-metadata/format.html. Spring documents that metadata is primarily generated from \`@ConfigurationProperties\` and may also be supplemented manually: https://docs.spring.io/spring-boot/4.2/specification/configuration-metadata/index.html and https://docs.spring.io/spring-boot/4.2/specification/configuration-metadata/annotation-processor.html.
+Official format reference: https://docs.spring.io/spring-boot/4.2/specification/configuration-metadata/format.html. Spring documents that metadata is primarily generated from `@ConfigurationProperties` and may also be supplemented manually: https://docs.spring.io/spring-boot/4.2/specification/configuration-metadata/index.html and https://docs.spring.io/spring-boot/4.2/specification/configuration-metadata/annotation-processor.html.
 
 ## Property migration procedure
 
