@@ -32,7 +32,7 @@ Each route comparison has three review dimensions: added keys, removed keys and 
 
 ## How to close the gap safely
 
-1. Prefer an official source whose returned metadata explicitly identifies the exact requested patch. Record the requested URL, HTTP status, final URL, `version`, `versioned-url`, `canonicalUrl`, retrieval date. Add a content hash when the full response body is retained.
+1. Prefer an official source whose returned metadata explicitly identifies the exact requested patch. Record the requested URL, HTTP status, final URL, `version`, `versioned-url`, `canonicalUrl`, retrieval date; add a content hash when the full response body is retained.
 2. If exact patch appendices are not published, use actual source and target application builds. Resolve each deployable module's runtime classpath at the exact patch, extract all packaged `META-INF/spring-configuration-metadata.json` resources and retain artifact coordinates, versions, classpath files and generated comparison CSV.
 3. Keep application-owned `@ConfigurationProperties`, dynamic `Environment`/`@Value` lookups, third-party contributions and runtime bindings as separate inventory obligations. Packaged metadata is not exhaustive.
 4. Do not infer a patch-level result from the preceding patch's appendix, the BOM, release notes or a synthetic-JAR test.
