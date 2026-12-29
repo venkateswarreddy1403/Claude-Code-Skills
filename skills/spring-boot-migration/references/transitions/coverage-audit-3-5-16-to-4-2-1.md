@@ -3,29 +3,29 @@
 **Audit scope:** 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1  
 **Snapshot:** 2026-12-29  
 **Audit revision:** API/Javadoc and native-toolchain inventory expanded  
-**Weighted progress score:** **83.1%**  
+**Weighted progress score:** **83.2%**  
 **Readiness:** PARTIAL — not migration-ready; do not interpret the score as migration success probability.
 
-This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 83.1% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
+This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 83.2% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
 
 ## 1. Weighted result
 
 | Category | Weight | Complete / denominator | Category coverage | Weighted contribution |
 |---|---:|---:|---:|---:|
-| Official source inventory and provenance | 10% | 63 / 64 | 98.44% | 9.84 |
+| Official source inventory and provenance | 10% | 68 / 69 | 98.55% | 9.86 |
 | Platform and build requirements | 10% | 15 / 15 | 100.00% | 10.00 |
-| Dependencies, BOM, starters and Gradle alignment | 15% | 1,729 / 1,735 | 99.65% | 14.95 |
+| Dependencies, BOM, starters and Gradle alignment | 15% | 1,735 / 1,735 | 100.00% | 15.00 |
 | Configuration and properties | 15% | 597 / 597 | 100.00% | 15.00 |
 | APIs and runtime behavior | 20% | 117 / 126 | 92.86% | 18.57 |
 | Ecosystem compatibility, security and patch history | 15% | 60 / 61 | 98.36% | 14.75 |
 | Reproducible examples and independent review | 15% | 0 / 7 | 0.00% | 0.00 |
-| **Total** | **100%** | — | — | **83.12% → 83.1%** |
+| **Total** | **100%** | — | — | **83.18% → 83.2%** |
 
-Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 64 + 15 + 1,735 + 597 + 126 + 61 + 7 = 2,605. Unrounded result: 83.117404%.
+Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 69 + 15 + 1,735 + 597 + 126 + 61 + 7 = 2,610. Unrounded result: 83.180599%.
 
 ## 2. Review-unit ledger and counting rules
 
-### A. Official source inventory and provenance — 63 / 64
+### A. Official source inventory and provenance — 68 / 69
 
 One unit is one required official source artifact for this route, not one URL mention.
 
@@ -52,8 +52,8 @@ One unit is one required official source artifact for this route, not one URL me
 | Spring AMQP What's New source pages (4.1, 4.2) | 2 | 2 | 0 |
 | Spring Kafka What's New source pages (4.1, 4.2) | 2 | 2 | 0 |
 | Spring Integration What's New source pages (7.1, 7.2) | 2 | 2 | 0 |
-| Third-party vendor support-matrix source set | 1 | 0 | 1 |
-| **Total** | **64** | **63** | **1** |
+| Gradle reference sources for version catalogs, platforms, locking, plugin management and resolution | 5 | 5 | 0 |\n| Third-party vendor support-matrix source set | 1 | 0 | 1 |
+| **Total** | **69** | **68** | **1** |
 
 The 4.0.10 → 4.1.3 and 4.1.3 → 4.2.0 property-appendix files contain summary counts, not a complete row-level appendix diff; they are therefore not counted as complete source captures. Framework 7.0 and 7.1 release-note sources have now both been reviewed and summarized; a third-party vendor compatibility matrix remains outstanding. Vendor-specific compatibility can only be finalized for an application's actual integrations.
 
@@ -72,7 +72,7 @@ One unit is one requirement type checked for one of the three transition stages 
 
 The three stage-specific GraalVM and Native Build Tools units are now source-verified in transitions/system-requirements-3-5-to-4-2.md. The selected route requires GraalVM 22.3 → 25 → 25 and Native Build Tools 0.10.6 → 0.11.5 → 1.1.18.
 
-### C. Dependencies, BOM, starters and Gradle alignment — 1,729 / 1,735
+### C. Dependencies, BOM, starters and Gradle alignment — 1,735 / 1,735
 
 The three exact published Maven BOM comparisons contain:
 
@@ -83,9 +83,9 @@ The three exact published Maven BOM comparisons contain:
 | 4.1.4 → 4.2.1 | 68 | 445 |
 | **Total** | **247** | **1,476** |
 
-**Completed:** 247 property-delta units + 1,476 managed-coordinate-delta units + six source-verified starter/module mapping groups = 1,729. The six groups and exact Boot artifact names are documented in transitions/starter-module-mapping-3-5-to-4-2.md.
+**Completed:** 247 property-delta units + 1,476 managed-coordinate-delta units + six source-verified starter/module mapping groups + six Gradle dependency-alignment checks = 1,735. The starter mappings are in transitions/starter-module-mapping-3-5-to-4-2.md; the Gradle checks are in transitions/gradle-dependency-alignment-3-5-to-4-2.md.
 
-**Remaining:** six Gradle dependency-alignment checks: version catalogs, platform/BOM import, convention plugins, dependency locks, plugin management and resolution strategy. The BOM tables are Maven evidence; they do not prove Gradle behavior. Application-specific resolved dependency trees are outside this documentation-only audit.
+**Remaining:** none in the defined dependency/BOM/starter/Gradle documentation review units. Application-specific Gradle dependency graphs and builds still require implementation validation; a documentation checklist does not establish the actual project's resolved versions.
 
 ### D. Configuration and properties — 597 / 597
 
@@ -171,7 +171,7 @@ Completed during this pass:
 
 ## 4. What the score means
 
-**83.1% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
+**83.2% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
 
 The 90–95% acceptance target is not met. The validation/review category is currently zero, and several critical source inventories remain incomplete. A high BOM/property score cannot offset missing API, security or test evidence.
 
@@ -179,7 +179,7 @@ The 90–95% acceptance target is not met. The validation/review category is cur
 
 1. Finish the nine remaining API/behavior source inventories, starting with the Boot 4.0 → 4.1 removal inventory and remaining Boot API removals.
 2. Complete the Spring Security, Spring Data, Spring Batch, Spring AMQP, Spring Kafka and Spring Integration exhaustive API-level reviews beyond the curated release-note summaries.
-4. Complete the six Gradle dependency-alignment checks.
+
 5. Build and execute the six Maven/Gradle/runtime fixtures; record exact toolchain and command output.
 6. Obtain an independent technical review and record findings/resolution.
 7. Recalculate the score from this same ledger; do not change denominator definitions merely to improve the percentage.
