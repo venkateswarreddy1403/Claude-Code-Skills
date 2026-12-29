@@ -337,3 +337,8 @@ The versioned Boot, Framework, Security, Data, AMQP, Kafka, Batch and Integratio
 - Spring Batch 6.1 What's New: https://docs.spring.io/spring-batch/reference/6.1/whatsnew.html
 
 These sources complete the remaining four defined API/behavior inventory units. The curated inventory is complete for the route's stated review-unit ledger; a generated exhaustive public Javadoc signature diff is a separate, broader deliverable and is not claimed.
+
+
+## Property-appendix patch identity verification — 2026-12-30
+
+Retrieved the four requested official application-properties appendix URLs and inspected returned page metadata. The requested 3.5.16 URL identified version 3.5.16; requests for 4.0.11, 4.1.4 and 4.2.1 identified versions 4.0.10, 4.1.3 and 4.2.0. The exact request/final-version mapping and method are recorded in `transitions/property-appendix-version-resolution-audit.md`. Consequently, existing property appendix comparisons remain adjacent-patch discovery baselines. The nine exact-route added-key, removed-key and changed-default review units remain NOT-COVERED until exact patch evidence is available. Do not use the release-line canonical URL as evidence of the requested patch version.
