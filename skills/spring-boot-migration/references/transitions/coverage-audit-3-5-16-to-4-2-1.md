@@ -45,7 +45,8 @@ One unit is one required official source artifact for this route, not one URL me
 | Spring Kafka 4.2.1 release source | 1 | 1 | 0 |
 | Individual Spring Kafka CVE advisory | 1 | 1 | 0 |
 | Individual Boot security advisories CVE-2026-59463 through 59466 | 4 | 4 | 0 |
-| Versioned Boot API deprecated lists (4.0, 4.1, 4.2) | 3 | 3 | 0 |\n| Third-party vendor support-matrix source set | 1 | 0 | 1 |
+| Versioned Boot API deprecated lists (4.0, 4.1, 4.2) | 3 | 3 | 0 |
+| Third-party vendor support-matrix source set | 1 | 0 | 1 |
 | **Total** | **53** | **50** | **3** |
 
 The 4.0.10 → 4.1.3 and 4.1.3 → 4.2.0 property-appendix files contain summary counts, not a complete row-level appendix diff; they are therefore not counted as complete source captures. Framework 7.0 and 7.1 release-note sources have now both been reviewed and summarized; a third-party vendor compatibility matrix remains outstanding. Vendor-specific compatibility can only be finalized for an application's actual integrations.
@@ -95,7 +96,7 @@ The exact official configuration-changelog table entries captured locally are:
 
 **Remaining:** six exact-patch appendix reconciliation units: added keys, removed keys and changed defaults for each of the two later appendix transitions (4.0.10→4.1.3 and 4.1.3→4.2.0). Existing files currently expose summary counts for those comparisons rather than full change rows. The 3.5.16→4.0.10 appendix diff is captured separately and is not counted as a substitute for the later transitions.
 
-### E. APIs and runtime behavior — 106 / 117
+### E. APIs and runtime behavior — 117 / 126
 
 The API/behavior reference currently contains 117 distinct table-row change units (66 previously inventoried rows, 25 Framework 7.0 rows, 16 additional Framework 7.1 rows and 10 Boot 4.0 deprecation reconciliation units) across Boot 4.1, Boot 4.2, Framework 7.0/7.1, properties and runtime behavior.
 
