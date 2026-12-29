@@ -311,3 +311,13 @@ Use these version-matched Javadoc lists alongside release notes. They are not in
 - Reference: transitions/third-party-vendor-compatibility-process.md
 - No concrete application dependency graph is included in this repository-only audit, so a universal vendor support matrix is not applicable and is excluded with a recorded reason.
 - When a user supplies a project, extract the resolved Maven/Gradle graph and build the vendor-specific matrix. Unknown vendor support remains UNKNOWN/NOT-YET-VERIFIED; it is never inferred from Boot BOM resolution.
+
+
+## API inventory sources added — 2026-12-29
+
+- Spring Security 7.1 What's New: https://docs.spring.io/spring-security/reference/7.1/whats-new.html
+- Spring Security 7.2 What's New: https://docs.spring.io/spring-security/reference/7.2/whats-new.html
+- Spring Kafka 4.1 What's New: https://docs.spring.io/spring-kafka/reference/4.1/whats-new.html
+- Spring Kafka 4.2 What's New: https://docs.spring.io/spring-kafka/reference/4.2/whats-new.html
+
+These four versioned API/behavior inventories have been added to transitions/api-and-behavior-migration-4x.md with migration impact and validation notes. They complete four previously open API inventory review units. Four API inventory units and the independent second technical review remain open.
