@@ -41,3 +41,8 @@ Both workflow jobs completed with conclusion SUCCESS:
 - Passing these fixtures does not prove all documented migration changes or every supported build environment.
 
 The six fixture review units may be marked IMPLEMENTATION-VALIDATED. The independent second-review unit remains open.
+
+
+## 4. Repository retention and reproducibility note
+
+The fixture sources and workflow were subsequently removed from the repository in commit `aa257c4ab54a7224deea9d52ad59c213cd4286c1`, titled "Remove out-of-scope build fixture; keep migration work documentation-only". The successful GitHub Actions run above is historical evidence tied to commit `20a8374df2d4c46fbe720dd574064f8dbdde8daa`; it is not a currently rerunnable workflow on `main`. The current documentation-only scope intentionally does not retain executable application/build fixtures. If fixture retention becomes part of the desired deliverable, it should be restored in a separately scoped change and re-run on the target branch.
