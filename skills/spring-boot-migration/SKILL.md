@@ -57,6 +57,7 @@ Always read:
    - For Boot 4.0 feature, deprecation and build-tool notes, read references/transitions/release-notes-4-0.md.
    - For the Boot 4.0.x patch-line migration-sensitive summary, read references/transitions/patch-notes-4-0.md and inspect the linked exact patch release notes when relevant.
    - For the official 3.4.6 → 3.5.0 configuration-property tables, read references/transitions/config-property-diff-3-4-6-to-3-5-0.md.
+   - For the 3.5.0–3.5.16 patch-line migration-sensitive summary, read references/transitions/patch-notes-3-5.md and inspect exact patch release notes when relevant.
 8. references/configuration-property-migration.md
 9. references/dependency-and-bom-migration.md
 10. references/spring-ecosystem-compatibility.md

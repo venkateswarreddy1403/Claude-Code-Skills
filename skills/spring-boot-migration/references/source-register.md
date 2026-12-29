@@ -16,6 +16,7 @@
 | 3.3 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.3-Release-Notes |
 | 3.4 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes |
 | 3.5 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes |
+| Spring Boot GitHub releases | https://github.com/spring-projects/spring-boot/releases |
 | 3.5 configuration changelog | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Configuration-Changelog |
 | 3.5 upgrading page | https://docs.spring.io/spring-boot/3.5/upgrading.html |
 | 4.0 migration guide | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide |
@@ -118,3 +119,6 @@ The official Boot 3.5 Configuration Changelog (3.4.6 → 3.5.0) was retrieved on
 
 
 The Spring Boot 4.0.0–4.0.11 GitHub release notes were reviewed as a patch-line index on 2026-12-29. Migration-sensitive themes are summarized in `transitions/patch-notes-4-0.md`; direct links to every patch are included there. The summary is not a full issue-by-issue or CVE database.
+
+
+The 3.5.0–3.5.16 GitHub patch release notes were reviewed as an index on 2026-12-29. Migration-sensitive themes are summarized in `transitions/patch-notes-3-5.md`; direct links to each patch release are included there. The summary is not a full issue-by-issue or CVE database.
