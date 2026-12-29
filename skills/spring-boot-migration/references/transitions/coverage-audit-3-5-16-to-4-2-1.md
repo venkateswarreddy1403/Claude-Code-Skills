@@ -25,7 +25,7 @@ Calculation: sum(category weight × completed units ÷ applicable units). Total 
 
 ## 2. Review-unit ledger and counting rules
 
-### A. Official source inventory and provenance — 61 / 64
+### A. Official source inventory and provenance — 63 / 64
 
 One unit is one required official source artifact for this route, not one URL mention.
 
