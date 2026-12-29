@@ -49,3 +49,18 @@ The official Spring Boot 4.0 release notes recommend upgrading applications on e
 - Releases: https://github.com/spring-projects/spring-boot/releases
 
 This file is an orientation and checklist. It does not claim to enumerate every API/property change in every 3.x patch. The agent must consult the official version-specific release notes included in the local knowledge pack for each transition.
+
+
+## Completeness warning
+
+This reference is an orientation guide. The detailed 3.1–3.5 highlights in transitions/3x-minor-lines.md are curated migration-sensitive items, not a full enumeration of every release-note entry or patch change. Do not mark 3.x as MIGRATION-READY until each release line has passed the documentation-coverage.md checklist.
+
+For each exact transition, expand and verify:
+- All breaking and behavior changes, not only API removals.
+- Full deprecated/removed API and configuration lists.
+- Managed dependency changes and dependencies removed from management.
+- Maven/Gradle plugin and wrapper changes.
+- Security, web, data, messaging, actuator, test and deployment changes.
+- All relevant patch fixes and security updates.
+
+Use exact-version sources and retain a source link/section per material change.
