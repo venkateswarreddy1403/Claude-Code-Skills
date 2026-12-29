@@ -30,13 +30,15 @@
 | 4.1 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes |
 | 4.2 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes |
 | 4.2.0 announcement | https://spring.io/blog/2026/11/19/spring-boot-4-2-0-available-now/ |
+| 4.2.1 announcement and four addressed CVEs | https://spring.io/blog/2026/12/17/spring-boot-4-2-1-available-now/ |
 | Spring Boot releases | https://github.com/spring-projects/spring-boot/releases |
 | Spring Boot 4.0.x patch releases | https://github.com/spring-projects/spring-boot/releases?q=4.0 |
 
 ## Verified facts used in this snapshot
 
 - Official Spring announcement states Spring Boot 4.2.0 GA was released on 2026-11-19.
-- Official Spring Boot GitHub release listing showed 4.2.1 as the latest 4.2 patch on 2026-12-29.
+- Official Spring Boot GitHub release listing showed 4.2.1 as the latest 4.2 patch observed on 2026-12-29.
+- The official Spring Boot 4.2.1 announcement is dated 2026-12-17, confirms availability from Maven Central, reports 78 bug fixes/documentation improvements/dependency upgrades, and lists CVE-2026-59463, CVE-2026-59464, CVE-2026-59465 and CVE-2026-59466.
 - Official system requirements page states Boot 4.2.0 requires Java 17+, Spring Framework 7.1.0+, Maven 3.6.3+, and Gradle 8.14+ (8.x) or 9.x.
 - Official Boot 3.0 migration guide recommends upgrading to latest 2.7.x before Boot 3.0.
 - Official Boot 4.0 release notes recommend upgrading earlier 3.x applications to 3.5 before Boot 4.0.
