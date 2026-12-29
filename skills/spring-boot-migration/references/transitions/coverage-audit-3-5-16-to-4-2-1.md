@@ -2,26 +2,26 @@
 
 **Audit scope:** 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1  
 **Snapshot:** 2026-12-29  
-**Audit revision:** Itemized review-unit baseline, Framework 7.0 inventory added  
-**Weighted progress score:** **77.8%**  
+**Audit revision:** API/Javadoc and native-toolchain inventory expanded  
+**Weighted progress score:** **79.8%**  
 **Readiness:** PARTIAL — not migration-ready; do not interpret the score as migration success probability.
 
-This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 77.8% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
+This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 79.8% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
 
 ## 1. Weighted result
 
 | Category | Weight | Complete / denominator | Category coverage | Weighted contribution |
 |---|---:|---:|---:|---:|
 | Official source inventory and provenance | 10% | 50 / 53 | 94.34% | 9.43 |
-| Platform and build requirements | 10% | 12 / 15 | 80.00% | 8.00 |
+| Platform and build requirements | 10% | 15 / 15 | 100.00% | 10.00 |
 | Dependencies, BOM, starters and Gradle alignment | 15% | 1,723 / 1,735 | 99.31% | 14.90 |
 | Configuration and properties | 15% | 591 / 597 | 98.99% | 14.85 |
 | APIs and runtime behavior | 20% | 117 / 126 | 92.86% | 18.57 |
 | Ecosystem compatibility, security and patch history | 15% | 49 / 61 | 80.33% | 12.05 |
 | Reproducible examples and independent review | 15% | 0 / 7 | 0.00% | 0.00 |
-| **Total** | **100%** | — | — | **77.80% → 77.8%** |
+| **Total** | **100%** | — | — | **79.80% → 79.8%** |
 
-Calculation: sum(category weight × completed units ÷ applicable units). Unrounded result: 77.800071%.
+Calculation: sum(category weight × completed units ÷ applicable units). Unrounded result: 79.800071%.
 
 ## 2. Review-unit ledger and counting rules
 
@@ -60,11 +60,11 @@ One unit is one requirement type checked for one of the three transition stages 
 | Java baseline | 3 | 3 | 0 |
 | Maven minimum | 3 | 3 | 0 |
 | Gradle minimum | 3 | 3 | 0 |
-| GraalVM/native-image baseline | 3 | 1 | 2 |
-| Native Build Tools version/baseline | 3 | 2 | 1 |
-| **Total** | **15** | **12** | **3** |
+| GraalVM/native-image baseline | 3 | 3 | 0 |
+| Native Build Tools version/baseline | 3 | 3 | 0 |
+| **Total** | **15** | **15** | **0** |
 
-The outstanding units are exact stage-specific native-image/toolchain reconciliation, not a claim that the ordinary JVM Java/Maven/Gradle minimums are unknown.
+The three stage-specific GraalVM and Native Build Tools units are now source-verified in transitions/system-requirements-3-5-to-4-2.md. The selected route requires GraalVM 22.3 → 25 → 25 and Native Build Tools 0.10.6 → 0.11.5 → 1.1.18.
 
 ### C. Dependencies, BOM, starters and Gradle alignment — 1,723 / 1,735
 
@@ -103,14 +103,14 @@ The API/behavior reference currently contains 117 distinct table-row change unit
 Nine additional source inventories remain uncompleted:
 
 1. Boot 4.0 deprecations removed in 4.1 — exact class/member/property inventory.
-3. Boot 4.0 public API removals and package moves beyond the curated migration guide.
-6. Boot 4.1 public API additions/removals beyond the summarized release notes.
-7. Boot 4.2 public API additions/removals beyond the summarized release notes.
-8. Spring Security 7.1 API/migration changes.
-9. Spring Security 7.2 API/migration changes.
-10. Spring Data 2026.0/2026.1 API and behavior changes.
-11. Spring Kafka 4.1/4.2 API and behavior changes.
-12. Spring AMQP 4.1/4.2 and Spring Batch 6.1 API/behavior changes.
+2. Boot 4.0 public API removals and package moves beyond the curated migration guide.
+3. Boot 4.1 public API additions/removals beyond the summarized release notes.
+4. Boot 4.2 public API additions/removals beyond the summarized release notes.
+5. Spring Security 7.1 API/migration changes.
+6. Spring Security 7.2 API/migration changes.
+7. Spring Data 2026.0/2026.1 API and behavior changes.
+8. Spring Kafka 4.1/4.2 API and behavior changes.
+9. Spring AMQP 4.1/4.2 and Spring Batch 6.1 API/behavior changes.
 
 The 117 entries are curated migration-relevant changes, not a complete Javadoc signature diff. Missing symbols must not be assumed unchanged.
 
@@ -154,6 +154,7 @@ No fixture builds or tests have been executed as part of this audit. Documentati
 Completed during this pass:
 
 - Exact BOM route is aligned to 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1; each comparison is based on the two named published Maven POMs.
+- Java/Maven/Gradle/GraalVM/Native Build Tools baselines are aligned in the route-specific system-requirements matrix; all 15 platform/build review units are now complete.
 - Configuration changelog scopes are explicitly distinct from patch-specific property-appendix scopes; the 3.5.8→4.0.0, 4.0.7→4.1.0 and 4.1.3→4.2.0 source boundaries are retained.
 - Boot 4.2.1's gRPC reflection default change is called out separately from Boot 4.2.0 feature-release behavior.
 - Four Boot CVEs now list exact affected ranges and distinguish OSS fixes from enterprise-only backports.
@@ -163,7 +164,7 @@ Completed during this pass:
 
 ## 4. What the score means
 
-**77.8% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
+**79.8% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
 
 The 90–95% acceptance target is not met. The validation/review category is currently zero, and several critical source inventories remain incomplete. A high BOM/property score cannot offset missing API, security or test evidence.
 
@@ -173,10 +174,9 @@ The 90–95% acceptance target is not met. The validation/review category is cur
 2. Review all eight Spring Cloud advisories and the Spring Kafka advisory individually; add affected/fixed ranges and project preconditions.
 3. Expand the two later property-appendix comparisons into row-level added/removed/default-change records.
 4. Complete the six starter/module mapping groups and Gradle dependency-alignment checks.
-5. Reconcile exact GraalVM and Native Build Tools requirements for all three transition stages.
-6. Build and execute the six Maven/Gradle/runtime fixtures; record exact toolchain and command output.
-7. Obtain an independent technical review and record findings/resolution.
-8. Recalculate the score from this same ledger; do not change denominator definitions merely to improve the percentage.
+5. Build and execute the six Maven/Gradle/runtime fixtures; record exact toolchain and command output.
+6. Obtain an independent technical review and record findings/resolution.
+7. Recalculate the score from this same ledger; do not change denominator definitions merely to improve the percentage.
 
 ## Official source anchors
 
@@ -188,4 +188,5 @@ The 90–95% acceptance target is not met. The validation/review category is cur
 - Spring Boot 4.2.1 release: https://github.com/spring-projects/spring-boot/releases/tag/v4.2.1
 - Spring Cloud 2026.0.1 announcement: https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released
 - Spring Framework 7.1 release notes: https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.1-Release-Notes
+- Boot system requirements matrix: transitions/system-requirements-3-5-to-4-2.md
 - Boot CVE advisories: https://spring.io/security/cve-2026-59463/ ; https://spring.io/security/cve-2026-59464/ ; https://spring.io/security/cve-2026-59465/ ; https://spring.io/security/cve-2026-59466/
