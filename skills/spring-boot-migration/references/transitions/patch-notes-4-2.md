@@ -49,6 +49,21 @@ The 4.2.1 release updates, among others:
 
 Use bom-diff-4-1-4-to-4-2-1.md for the complete managed dependency delta.
 
+### Security advisories addressed in 4.2.1
+
+The official Spring Boot 4.2.1 announcement dated 2026-12-17 lists these CVEs as addressed:
+
+| CVE | Affected area | Migration/security action |
+|---|---|---|
+| CVE-2026-59463 | Anonymous WebFlux Actuator request could expose values under `when-authorized` | Review Actuator endpoint exposure and authorization configuration; upgrade to a fixed patch. |
+| CVE-2026-59464 | Spring Boot Cloud Foundry JWT header allowed unauthenticated log injection | Review Cloud Foundry deployment and JWT/header processing; upgrade to a fixed patch. |
+| CVE-2026-59465 | Servlet-based gRPC matcher could leak state across application contexts and disable CSRF for a non-gRPC endpoint at the same path in another context | Review servlet gRPC security matchers, context paths and CSRF rules; test multi-context deployments. |
+| CVE-2026-59466 | Spring Session cookie could lack the Secure flag when deployed as a WAR | Review WAR deployments, session cookie settings and HTTPS termination; verify Secure is present in the emitted cookie. |
+
+These are release-announcement summaries, not full vulnerability advisories. For each CVE, inspect the linked official advisory for affected versions, severity, exploit preconditions and any workaround before assessing exposure.
+
+Official announcement: https://spring.io/blog/2026/12/17/spring-boot-4-2-1-available-now/
+
 ## Required patch validation
 
 - [ ] Explicitly enable gRPC reflection if required.
