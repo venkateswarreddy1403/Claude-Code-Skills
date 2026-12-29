@@ -212,3 +212,10 @@ The weighted score now exceeds 95%, but the route is **not accepted or migration
 - Spring Framework 7.1 release notes: https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.1-Release-Notes
 - Boot system requirements matrix: transitions/system-requirements-3-5-to-4-2.md
 - Boot CVE advisories: https://spring.io/security/cve-2026-59463/ ; https://spring.io/security/cve-2026-59464/ ; https://spring.io/security/cve-2026-59465/ ; https://spring.io/security/cve-2026-59466/
+
+
+## Official appendix endpoint verification — 2026-12-30
+
+The requested official appendix URLs were retrieved and their returned HTML metadata checked. Boot 3.5.16 returned metadata version 3.5.16. The requested 4.0.11, 4.1.4 and 4.2.1 URLs returned metadata versions 4.0.10, 4.1.3 and 4.2.0 respectively. See `property-appendix-version-resolution-audit.md` for requested URLs, returned versions and the exact evidence boundary. This confirms why the three existing appendix diffs are adjacent-patch discovery baselines rather than exact selected-route comparisons.
+
+The nine exact-route review units (added keys, removed keys and changed defaults for each of the three route transitions) remain NOT-COVERED and continue to score zero. No score increase is claimed. Exact application-classpath metadata comparisons also remain pending because no concrete application/module dependency graph or resolved source/target classpaths were supplied.
