@@ -9,7 +9,7 @@ description: Use when upgrading or migrating an existing Spring Boot application
 
 Migrate an existing Spring Boot repository to a user-selected target version using the bundled, versioned knowledge base. The default target is **Spring Boot 4.2.0**. The target is configurable; never silently substitute a newer patch or feature release.
 
-This skill is designed for models whose training data may predate the target release and for environments with no internet access. Do not rely on model memory to establish current versions, compatibility, migration steps, or API replacements. The bundled references are the migration authority.
+This skill is designed for local coding agents whose access to external documentation may be unavailable or unreliable. Do not rely on model memory to establish current versions, compatibility, migration steps, or API replacements. The bundled references are the migration authority. Internet access may be used as an optional cross-check, but the migration must not depend on successful live retrieval.
 
 ## Non-negotiable operating rules
 
@@ -32,29 +32,47 @@ This skill is designed for models whose training data may predate the target rel
 - Accept any explicit GA source and target version, including patch-to-patch, minor-to-minor, minor-to-major, major-to-major, and supported downgrade requests. Do not restrict the engine to the example paths in the catalog.
 - Parse and normalize the exact version from the project and user request. Preserve the requested target exactly; never silently substitute a newer patch, a bridge version, or the latest release.
 - Read references/version-catalog.md, references/migration-paths.md and references/dynamic-version-engine.md before planning.
-- The catalog is a snapshot of locally bundled knowledge, not a live release feed. A version missing from the catalog may still be supported when official version-specific documentation can be retrieved and verified.
-- If web access is available, use official Spring Boot documentation, release notes, migration guides, system requirements and official project repositories to fill missing version data. Record the exact URLs and retrieval date in the migration plan. Prefer official sources over blogs and model memory.
-- If web access is unavailable and the required source/target/intermediate release documentation is not bundled, stop at planning and report the exact knowledge gap. Never invent migration facts.
+- The catalog and reference library are dated local snapshots, not a live release feed.
+- Do not assume that the coding agent can reach docs.spring.io, GitHub, Maven Central or any external host. Live retrieval is optional and must never be a prerequisite for the normal offline workflow.
+- Use references/documentation-coverage.md to inspect the evidence status and completeness of every applicable release line before planning changes.
+- If a required source/target/intermediate release or topic is NOT-COVERED, stop before making changes dependent on that fact. Report the exact gap, affected project area and evidence needed. Never fill the gap from model memory.
+- If the agent independently has reliable network access, it may cross-check local facts, but it must record the source URL/date and must not silently overwrite the local reference snapshot.
 - For “latest”, resolve the latest GA version from an authoritative live source when online. Offline, explain the catalog snapshot date and ask whether to use the latest catalogued version.
 - Do not select milestones, snapshots or release candidates for production migration unless explicitly requested.
 - A request to downgrade is not automatically rejected, but must trigger a data/configuration/API compatibility risk assessment and explicit confirmation before changes.
 
 ## Required reference reading
 
-Always start with:
+Always read:
 1. references/version-catalog.md
 2. references/migration-paths.md
 3. references/dynamic-version-engine.md
-4. references/transition-template.md
-5. references/compatibility-matrix.md
-4. references/checklists/pre-migration.md
-5. The applicable transition guide(s) in references/transitions/
-6. references/maven-parent-first.md for Maven or references/gradle-workflow.md for Gradle
-7. references/module-gates.md
-8. references/checklists/dependency-deprecation.md
-9. references/final-validation.md
+4. references/compatibility-matrix.md
+5. references/documentation-coverage.md
+6. references/release-coverage-status.md
+7. The release reference for every intervening feature line (releases-2x.md, releases-3x.md, releases-4x.md) and applicable transition guide(s) in references/transitions/
+8. references/configuration-property-migration.md
+9. references/dependency-and-bom-migration.md
+10. references/spring-ecosystem-compatibility.md
+11. references/testing-and-runtime-validation.md
+12. references/maven-gradle-versioned-checklist.md
+13. references/maven-parent-first.md for Maven or references/gradle-workflow.md for Gradle
+14. references/module-gates.md
+15. references/checklists/pre-migration.md
+16. references/checklists/dependency-deprecation.md
+17. references/final-validation.md
 
-Read ecosystem-specific references when the repository uses those technologies. Use references/checklists/module-gate-record.md for every parent/module gate. If a reference is marked incomplete or not verified for the exact target, do not extrapolate.
+Read references/transition-template.md when maintaining the knowledge base. Read ecosystem-specific references when the repository uses those technologies. Use references/checklists/module-gate-record.md for every parent/module gate. If a reference is marked PARTIAL, NOT READY, NOT-COVERED or not verified for the exact target, do not extrapolate. Record the gap in the migration plan and stop any affected change until reliable evidence is available.
+
+## Documentation evidence gate (mandatory, before code changes)
+
+1. Determine the exact source, target and all intervening feature/minor lines.
+2. Read the coverage record for every applicable release and transition.
+3. Confirm that system requirements, breaking changes, deprecations/removals, configuration, dependency management, build plugins and the application's used ecosystem integrations have adequate evidence.
+4. Treat official links inside a local file as provenance only; a URL is not offline documentation and does not prove that its contents were captured.
+5. Do not label a release migration-ready unless its coverage record says MIGRATION-READY.
+6. If a gap is irrelevant to the inspected application, record why it is not applicable. If it may affect the application, stop and request a local source snapshot or maintainer update before changing that area.
+7. Distinguish source-verified facts from implementation-validated examples. Never claim that an example was tested unless it was.
 
 ## Phase 0 — Repository reconnaissance (read-only)
 

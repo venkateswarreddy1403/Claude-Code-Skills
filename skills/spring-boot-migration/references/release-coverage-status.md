@@ -1,0 +1,50 @@
+# Release-by-Release Documentation Coverage Status
+
+**Status snapshot:** 2026-12-29  
+**Overall knowledge-base status:** PARTIAL — do not describe the entire library as equivalent in completeness to the full official Spring documentation.
+
+This is an honest inventory of the current repository state after the comprehensive-reference update. "File exists" does not mean "source set fully reviewed".
+
+| Release line | Existing local reference | Current status | Required work before marking migration-ready |
+|---|---|---|---|
+| 2.0 | releases-2x.md | NOT-COVERED | Capture exact 2.0 release notes, requirements, BOM/plugin changes and migration-sensitive changes |
+| 2.1 | releases-2x.md | NOT-COVERED | Capture exact 2.1 release notes and relevant patch notes |
+| 2.2 | releases-2x.md | NOT-COVERED | Capture exact 2.2 release notes and relevant patch notes |
+| 2.3 | releases-2x.md | NOT-COVERED | Capture exact 2.3 release notes and relevant patch notes |
+| 2.4 | releases-2x.md | NOT-COVERED | Capture exact 2.4 release notes and relevant patch notes |
+| 2.5 | releases-2x.md | NOT-COVERED | Capture exact 2.5 release notes and relevant patch notes |
+| 2.6 | releases-2x.md | NOT-COVERED | Capture exact 2.6 release notes and relevant patch notes |
+| 2.7 | releases-2x.md, transitions/2x-to-3x.md | PARTIAL | Expand full 2.7 release/patch coverage and bridge requirements |
+| 3.0 | releases-3x.md, transitions/2x-to-3x.md | PARTIAL | Expand all migration guide sections, release notes, patch notes and domain changes |
+| 3.1 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review complete release notes, patch notes, BOM, plugins and property changes |
+| 3.2 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review complete release notes, patch notes, BOM, plugins and property changes |
+| 3.3 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review complete release notes, patch notes, BOM, plugins and property changes |
+| 3.4 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review complete release notes, patch notes, BOM, plugins and property changes |
+| 3.5 | releases-3x.md, transitions/3x-minor-lines.md, transitions/3-5-to-4-0.md | PARTIAL | Complete exact 3.5 release/patch notes and 4.0 bridge preparation |
+| 4.0 | releases-4x.md, transitions/3-5-to-4-0.md | PARTIAL | Complete migration guide, release notes, BOM, plugins, properties and integration coverage |
+| 4.1 | releases-4x.md, transitions/4-0-to-4-1.md | PARTIAL | Complete release/patch notes, migration guidance, BOM/plugin/property coverage |
+| 4.2 | releases-4x.md, transitions/4-1-to-4-2.md | PARTIAL | Complete release/patch notes, migration guidance, BOM/plugin/property coverage |
+
+## What this status means
+
+- **NOT-COVERED:** no sufficiently detailed local release-specific knowledge has been established for this line.
+- **PARTIAL:** curated migration highlights exist, but they are not exhaustive against the official source set.
+- **MIGRATION-READY:** may be assigned only after the required source set and topic checklist in documentation-coverage.md are completed and reviewed.
+
+At this snapshot, no full feature line is being declared MIGRATION-READY by this status file. This is intentional: the update improves the reference architecture and adds detailed domain procedures, but does not claim that every historical official release note and patch note has been transcribed or checked.
+
+## Completion workflow
+
+For each release line:
+1. Obtain the official source material through a maintainer-controlled research/update process.
+2. Fill a version-specific document using release-reference-template.md.
+3. Record each relevant change using the schema in documentation-coverage.md.
+4. Compare the exact Boot BOM, system requirements and Maven/Gradle plugin docs.
+5. Add exact patch notes for the relevant version range.
+6. Validate examples where possible and label them accurately.
+7. Have a second technical review for version accuracy and missing topics.
+8. Update this status from NOT-COVERED/PARTIAL to MIGRATION-READY only when evidence supports it.
+
+## Migration-agent rule
+
+If the user's source-to-target route includes a NOT-COVERED line, do not perform migration edits that depend on that line's undocumented behavior. If the route includes a PARTIAL line, inspect the actual project and block only the affected migration decisions that rely on missing evidence; do not claim the route is fully evidenced. Explain the limitation and the exact missing documentation needed.

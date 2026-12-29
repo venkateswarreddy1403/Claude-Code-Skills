@@ -55,3 +55,22 @@ When updating this knowledge base:
 ## Important limitation
 
 A model operating offline cannot discover releases published after this snapshot. It must say so plainly. A repository maintainer should periodically refresh this catalog and bundled references from official sources.
+
+
+## Documentation completeness status
+
+This catalog lists release lines known to the repository; it does not assert complete migration coverage for every line or patch.
+
+| Release family | Current local coverage status | Required next action |
+|---|---|---|
+| 2.0–2.7 | PARTIAL | Capture/review each feature release's official notes, relevant patch notes and dependency/system requirements |
+| 3.0–3.5 | PARTIAL | Expand each feature line and compare all migration-sensitive topics against official release notes |
+| 4.0–4.2 | PARTIAL | Complete exact release/patch coverage, including build plugins, properties, dependency changes and behavior changes |
+
+The agent must consult documentation-coverage.md before migration. Do not infer that a line is complete from the existence of a releases-*.md file.
+
+## Patch-level policy
+
+Patch notes are not optional when the migration crosses a patch boundary or when the patch may affect security, dependencies, runtime behavior or a known project issue. Record exact patch versions reviewed. A feature-line document that summarizes only .0 release notes must not be treated as covering later patch releases.
+
+For exact target selection, preserve the user's requested patch. "Latest" can only be resolved from a verified dated snapshot or a trusted live source; it must never be guessed.

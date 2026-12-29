@@ -141,3 +141,17 @@ Before Spring Boot 4.0, stabilize on a suitable latest 3.5.x patch. The official
 https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-Older-Release-Notes
 
 The offline knowledge base must be refreshed with the full release notes and relevant patch notes when this skill is maintained. This summary captures migration-sensitive highlights but is not a complete transcription of every property, dependency or API change.
+
+
+## Completeness and patch-note status
+
+The transition summaries above are curated migration-sensitive highlights. They are not a complete transcription or exhaustive enumeration of the official 3.1–3.5 release notes. The agent must not assume an unlisted change does not exist.
+
+Before using any transition as a code-change authority:
+1. Check its coverage status in documentation-coverage.md.
+2. Review the exact official release notes and relevant patch notes in the local source snapshot.
+3. Expand the change inventory using the change-record schema.
+4. Verify exact dependency and build-tool versions from the matching BOM/system requirements/plugin documentation.
+5. Keep the transition PARTIAL until all required topics are reviewed.
+
+Do not copy version numbers from this summary into a build file unless the exact target BOM or official source confirms them.
