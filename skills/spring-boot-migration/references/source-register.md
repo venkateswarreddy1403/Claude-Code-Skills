@@ -321,3 +321,17 @@ Use these version-matched Javadoc lists alongside release notes. They are not in
 - Spring Kafka 4.2 What's New: https://docs.spring.io/spring-kafka/reference/4.2/whats-new.html
 
 These four versioned API/behavior inventories have been added to transitions/api-and-behavior-migration-4x.md with migration impact and validation notes. They complete four previously open API inventory review units. The defined API inventories are complete; the independent second technical review remains open.
+
+
+## Additional official API inventory sources — 2026-12-29
+
+- Spring Boot 4.0 migration guide: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide
+- Spring Boot 4.1 release notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes
+- Spring Boot 4.2 release notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes
+- Spring Data 2026.0 release notes: https://github.com/spring-projects/spring-data-commons/wiki/Spring-Data-2026.0-Release-Notes
+- Spring Data 2026.1 release notes: https://github.com/spring-projects/spring-data-commons/wiki/Spring-Data-2026.1-Release-Notes
+- Spring AMQP 4.1 What's New: https://docs.spring.io/spring-amqp/reference/4.1/whats-new.html
+- Spring AMQP 4.2 What's New: https://docs.spring.io/spring-amqp/reference/4.2/whats-new.html
+- Spring Batch 6.1 What's New: https://docs.spring.io/spring-batch/reference/6.1/whatsnew.html
+
+These sources complete the remaining four defined API/behavior inventory units. The curated inventory is complete for the route's stated review-unit ledger; a generated exhaustive public Javadoc signature diff is a separate, broader deliverable and is not claimed.
