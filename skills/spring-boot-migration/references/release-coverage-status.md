@@ -97,7 +97,7 @@ This is a curated migration inventory, not a complete API signature database. Bo
 
 ## Route-specific coverage audit
 
-For the scoped Spring Boot 3.5.16 → 4.2.1 route, see `transitions/coverage-audit-3-5-16-to-4-2-1.md`. The audit now reports a measured weighted progress score of **96.8% across 2,626 defined review units**. This is documentation coverage, not migration success probability. The 90–95% target and acceptance conditions are governed by `documentation-coverage.md`.
+For the scoped Spring Boot 3.5.16 → 4.2.1 route, see `transitions/coverage-audit-3-5-16-to-4-2-1.md`. The audit now reports a measured weighted progress score of **97.3% across 2,626 defined review units**. This is documentation coverage, not migration success probability. The 90–95% target and acceptance conditions are governed by `documentation-coverage.md`.
 
 ## Selected route score — refreshed 2026-12-29
 
