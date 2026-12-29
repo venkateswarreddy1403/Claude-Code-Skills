@@ -122,3 +122,6 @@ The Spring Boot 4.0.0–4.0.11 GitHub release notes were reviewed as a patch-lin
 
 
 The 3.5.0–3.5.16 GitHub patch release notes were reviewed as an index on 2026-12-29. Migration-sensitive themes are summarized in `transitions/patch-notes-3-5.md`; direct links to each patch release are included there. The summary is not a full issue-by-issue or CVE database.
+
+
+The versioned Boot 3.5.16 and 4.0.10 Maven/Gradle plugin references were compared on 2026-12-29 for packaging, AOT, integration-test goals, dependency management and plugin reactions. Key changes are summarized in `transitions/build-plugin-diff-3-5-to-4-0.md`; exact selected source URLs are listed in that file. This is not an exhaustive API diff of all plugin goals/tasks.
