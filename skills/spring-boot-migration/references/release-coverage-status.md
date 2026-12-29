@@ -21,7 +21,7 @@ This is an honest inventory of the current repository state after the comprehens
 | 3.3 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review complete release notes, patch notes, BOM, plugins and property changes |
 | 3.4 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review complete release notes, patch notes, BOM, plugins and property changes |
 | 3.5 | releases-3x.md, transitions/3x-minor-lines.md, transitions/3-5-to-4-0.md | PARTIAL | Complete exact 3.5 release/patch notes and 4.0 bridge preparation |
-| 4.0 | releases-4x.md, transitions/3-5-to-4-0.md | PARTIAL | Complete migration guide, release notes, BOM, plugins, properties and integration coverage |
+| 4.0 | releases-4x.md, transitions/3-5-to-4-0.md, transitions/3-5-to-4-0-detailed-inventory.md | PARTIAL | Detailed migration-guide inventory is now captured; still complete exact BOM diffs, full property metadata comparison, Maven/Gradle plugin change records, patch notes and ecosystem compatibility matrices |
 | 4.1 | releases-4x.md, transitions/4-0-to-4-1.md | PARTIAL | Complete release/patch notes, migration guidance, BOM/plugin/property coverage |
 | 4.2 | releases-4x.md, transitions/4-1-to-4-2.md | PARTIAL | Complete release/patch notes, migration guidance, BOM/plugin/property coverage |
 
@@ -48,3 +48,12 @@ For each release line:
 ## Migration-agent rule
 
 If the user's source-to-target route includes a NOT-COVERED line, do not perform migration edits that depend on that line's undocumented behavior. If the route includes a PARTIAL line, inspect the actual project and block only the affected migration decisions that rely on missing evidence; do not claim the route is fully evidenced. Explain the limitation and the exact missing documentation needed.
+
+
+## Phase 1 progress — 3.5 → 4.0 (2026-12-29)
+
+- Added `transitions/3-5-to-4-0-detailed-inventory.md`, based on the official Spring Boot 4.0 Migration Guide reviewed on 2026-12-29.
+- Captured the guide's major removal, modularization/starter, core, build, Jackson, Actuator, web, data, messaging, Batch and testing topics in original wording.
+- Captured the official main/test starter mapping table and explicit property changes named by the guide.
+- Updated the skill's required reading list to include the detailed inventory.
+- **4.0 remains PARTIAL.** The new document does not yet include a complete 3.5-to-4.0 BOM diff, exhaustive configuration metadata diff, exhaustive Maven/Gradle plugin API changes, every 4.0 patch note or full portfolio compatibility matrices. No implementation examples are marked tested.

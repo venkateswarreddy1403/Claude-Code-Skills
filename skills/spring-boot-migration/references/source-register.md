@@ -18,6 +18,7 @@
 | 3.5 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes |
 | 3.5 upgrading page | https://docs.spring.io/spring-boot/3.5/upgrading.html |
 | 4.0 migration guide | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide |
+| 4.0.11 announcement and end of 4.0.x open-source support | https://spring.io/blog/2026/12/17/spring-boot-4-0-11-available-now/ |
 | 4.0 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes |
 | 4.1 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes |
 | 4.2 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes |
@@ -82,3 +83,9 @@ Maintain high technical coverage through concise original explanations, change t
 ### Known state at this revision
 
 The repository's existing 2.x and parts of 3.x/4.x references contain curated summaries, not complete source snapshots. This update adds a formal completeness system and reusable technical references; it does not retroactively verify every historical patch note or mark all release lines MIGRATION-READY. The coverage status must remain PARTIAL until maintainers complete the per-release review.
+
+## Phase 1 source capture — 2026-12-29
+
+The official Spring Boot 4.0 Migration Guide was retrieved and reviewed on 2026-12-29. Its detailed migration topics are summarized locally in `transitions/3-5-to-4-0-detailed-inventory.md`. The page metadata indicated an edit on 2026-12-10. The local document is an original technical summary, not a full verbatim mirror.
+
+The Spring announcement for Spring Boot 4.0.11 (2026-12-17) states that 4.0.11 marks the end of open-source support for the 4.0.x line. Treat 4.0 as a migration/stabilization waypoint when moving onward to 4.1/4.2, not as a long-term open-source landing target. Check the official announcement and support policy at planning time.
