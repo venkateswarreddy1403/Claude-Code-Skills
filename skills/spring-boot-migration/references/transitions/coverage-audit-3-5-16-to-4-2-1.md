@@ -21,7 +21,7 @@ This score is for the explicitly defined, migration-relevant review units below.
 | Reproducible examples and independent review | 15% | 0 / 7 | 0.00% | 0.00 |
 | **Total** | **100%** | — | — | **83.43% → 83.4%** |
 
-Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 69 + 15 + 1,735 + 597 + 136 + 61 + 7 = 2,620. Unrounded result: 83.433000%.
+Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 69 + 15 + 1,735 + 597 + 136 + 61 + 7 = 2,620. Unrounded result: 83.432700%.
 
 ## 2. Review-unit ledger and counting rules
 
