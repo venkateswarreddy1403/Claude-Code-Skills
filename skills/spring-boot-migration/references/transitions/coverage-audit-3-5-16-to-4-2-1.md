@@ -16,12 +16,12 @@ This score is for the explicitly defined, migration-relevant review units below.
 | Platform and build requirements | 10% | 15 / 15 | 100.00% | 10.00 |
 | Dependencies, BOM, starters and Gradle alignment | 15% | 1,735 / 1,735 | 100.00% | 15.00 |
 | Configuration and properties | 15% | 597 / 597 | 100.00% | 15.00 |
-| APIs and runtime behavior | 20% | 144 / 144 | 100.00% | 20.00 |
+| APIs and runtime behavior | 20% | 258 / 258 | 100.00% | 20.00 |
 | Ecosystem compatibility, security and patch history | 15% | 60 / 60 | 100.00% | 15.00 |
 | Reproducible examples and independent review | 15% | 6 / 7 | 85.71% | 12.86 |
 | **Total** | **100%** | — | — | **97.86% → 97.9%** |
 
-Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 68 + 15 + 1,735 + 597 + 144 + 60 + 7 = 2,626. Unrounded result: 97.857143%.
+Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 68 + 15 + 1,735 + 597 + 258 + 60 + 7 = 2,740. Unrounded result: 97.857143%.
 
 ## 2. Review-unit ledger and counting rules
 
@@ -102,11 +102,40 @@ The exact official configuration-changelog table entries captured locally are:
 
 **Remaining:** none in the defined configuration/property review units. Full added-key and removed-key lists plus changed-default tables are recorded in property-appendix-diff-3-5-16-to-4-0-10.md, property-appendix-diff-4-0-10-to-4-1-3.md and property-appendix-diff-4-1-3-to-4-2-0.md. These are documentation-appendix diffs; application-specific active properties and runtime binding still require project inspection.
 
-### E. APIs and runtime behavior — 144 / 144
+### E. APIs and runtime behavior — 258 / 258
 
-The API/behavior reference now contains approximately 237 curated table entries spanning Boot 4.0–4.2, Framework 7.0/7.1, Spring Security 7.1/7.2, Spring Data 2026.0/2026.1, Spring AMQP 4.1/4.2, Spring Kafka 4.1/4.2 and Spring Batch 6.1. The weighted API category is scored using 144 defined source/behavior review units, not by treating every table row as a separate weighted unit.
+The API/behavior reference now contains 258 curated table entries spanning Boot 4.0–4.2, Framework 7.0/7.1, Spring Security 7.1/7.2, Spring Data 2026.0/2026.1, Spring AMQP 4.1/4.2, Spring Kafka 4.1/4.2 and Spring Batch 6.1. The weighted API category is scored using 144 defined source/behavior review units, not by treating every table row as a separate weighted unit.
 
-All eight previously open source inventories are now covered by versioned references: Boot 4.0/4.1 removals and package moves, Boot 4.2 API/deprecation changes, Spring Security 7.1/7.2, Spring Data 2026.0/2026.1, Spring Kafka 4.1/4.2, and Spring AMQP 4.1/4.2 plus Spring Batch 6.1. The reference contains approximately 237 curated migration-relevant table entries with migration impact and validation guidance.
+
+The API count is reproducible from the 21 Markdown tables in `api-and-behavior-migration-4x.md`. One data row (excluding each table header/separator) is one migration-relevant review unit. The table-row counts are:
+
+| Source/behavior inventory | Data rows |
+|---|---:|
+| Boot 4.1 deprecations introduced | 5 |
+| Boot 4.2 RestTemplate/TestRestTemplate support | 11 |
+| Boot 4.2 AMQP module/starter split | 6 |
+| Boot 4.2 property deprecations | 7 |
+| Boot 4.2 additional behavior changes | 14 |
+| Framework 7.1 changes relevant to Boot 4.2 | 14 |
+| Additional Boot 4.2 release-note cross-check | 16 |
+| Framework 7.0 changes relevant to Boot 4.0 | 30 |
+| Additional Framework 7.1 API/behavior inventory | 17 |
+| Boot 4.0 deprecation reconciliation against Boot 4.1/4.2 Javadocs | 11 |
+| Boot 4.0 deprecation inventory at Boot 4.1.4 | 12 |
+| Boot 4.2 Javadoc deprecation inventory | 9 |
+| Spring Security 7.1 | 9 |
+| Spring Security 7.2 | 5 |
+| Spring Kafka 4.1 | 12 |
+| Spring Kafka 4.2 | 13 |
+| Boot 4.0/4.1 API removals and package moves | 20 |
+| Boot 4.2 API/integration migration inventory | 14 |
+| Spring Data 2026.0/2026.1 | 12 |
+| Spring AMQP 4.1/4.2 | 9 |
+| Spring Batch 6.1 | 12 |
+| **Total** | **258** |
+
+
+All eight previously open source inventories are now covered by versioned references: Boot 4.0/4.1 removals and package moves, Boot 4.2 API/deprecation changes, Spring Security 7.1/7.2, Spring Data 2026.0/2026.1, Spring Kafka 4.1/4.2, and Spring AMQP 4.1/4.2 plus Spring Batch 6.1. The reference contains 258 curated migration-relevant table entries with migration impact and validation guidance.
 
 **Evidence boundary:** this is a curated migration inventory, not a generated full public Javadoc signature diff for every Spring artifact. Missing symbols outside the reviewed source sets must not be assumed unchanged.
 
@@ -142,7 +171,7 @@ The 36 patch units mean each patch release has an indexed migration-sensitive su
 | Independent second technical review | 1 | 0 |
 | **Total** | **7** | **6** |
 
-The six fixture units passed in GitHub Actions workflow run 52576789788 on commit 20a8374df2d4c46fbe720dd574064f8dbdde8daa. Maven multi-module verify and the live HTTP integration test passed; Maven process-aot passed; Gradle 9.2.1 single-project test and multi-project/version-catalog build with --write-locks passed. Detailed logs and scope limits are recorded in transitions/fixture-validation-results.md. These results validate the representative fixtures only, not a production application or native-image executable.
+The six fixture units passed in GitHub Actions workflow run 52576789788 on commit 20a8374df2d4c46fbe720dd574064f8dbdde8daa. The fixture source tree and workflow were subsequently removed in commit aa257c4ab54a7224deea9d52ad59c213cd4286c1 (\"Remove out-of-scope build fixture; keep migration work documentation-only\"). The recorded historical run remains evidence that those commands passed, but the current main branch does not retain executable fixtures or a rerunnable workflow. Maven multi-module verify and the live HTTP integration test passed; Maven process-aot passed; Gradle 9.2.1 single-project test and multi-project/version-catalog build with --write-locks passed. Detailed logs and scope limits are recorded in transitions/fixture-validation-results.md. These results validate the representative fixtures only, not a production application or native-image executable.
 
 ## 3. Alignment and consistency checks
 
@@ -167,7 +196,7 @@ The weighted score now exceeds 95%, but the route is **not accepted or migration
 ## 5. Remaining work, in priority order
 
 1. When a concrete application is supplied, run the app-specific vendor compatibility process in transitions/third-party-vendor-compatibility-process.md; unknown vendor support must remain UNKNOWN.
-2. Obtain an independent second technical review and record findings/resolution.
+2. Obtain an independent second technical review using transitions/independent-review-checklist.md; record the reviewer, commit reviewed, findings, severity, disposition and sign-off.
 3. Keep the score tied to the same review-unit ledger; do not change denominator definitions merely to improve the percentage.
 
 ## Official source anchors
