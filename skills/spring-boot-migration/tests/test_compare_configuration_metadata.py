@@ -61,7 +61,7 @@ class MetadataComparisonTests(unittest.TestCase):
             self.assertEqual(rows["demo.changed"]["target_property_type"], "java.lang.Long")
             self.assertEqual(rows["demo.changed"]["target_source_type"], "demo.NewSettings")
             self.assertEqual(rows["demo.added"]["status"], "ADDED")
-            self.assertIn("spring-a || custom-b", rows["demo.duplicate"]["source_artifact"])
+            self.assertIn("custom-b || spring-a", rows["demo.duplicate"]["source_artifact"])
             self.assertIn("1 JAR(s)", run.stderr)
 
     def test_empty_classpath_is_rejected(self):
