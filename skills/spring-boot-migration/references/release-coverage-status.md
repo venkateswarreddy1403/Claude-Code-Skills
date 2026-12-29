@@ -97,4 +97,4 @@ For the scoped Spring Boot 3.5.16 → 4.2.1 route, see `transitions/coverage-aud
 
 ## Selected route score — refreshed 2026-12-29
 
-The itemized audit for 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1 now reports a weighted progress score of **75.9%** over 2,522 defined review units. This is a route-specific documentation progress score, not migration success probability. The validation/independent-review category remains 0/7, so the route is still PARTIAL and not migration-ready. See transitions/coverage-audit-3-5-16-to-4-2-1.md for category numerators, denominators, formula and remaining work.
+The itemized audit for 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1 now reports a weighted progress score of **78.9%** over 2,531 defined review units. This is a route-specific documentation progress score, not migration success probability. The validation/independent-review category remains 0/7, so the route is still PARTIAL and not migration-ready. See transitions/coverage-audit-3-5-16-to-4-2-1.md for category numerators, denominators, formula and remaining work.
