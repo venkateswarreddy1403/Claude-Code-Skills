@@ -8,6 +8,41 @@ Search application.properties and YAML; profile-specific files; config imports a
 
 Do not assume the agent can inspect external secret stores or deployment platforms. Record inaccessible sources as out-of-scope and request sanitized configuration when needed.
 
+## Discover properties from the actual application classpath
+
+The published Spring Boot application-properties appendix is a useful discovery aid, not a complete registry of every property available to an application. Additional properties can be contributed by Spring portfolio modules, third-party JARs and application code. Never use an appendix-only comparison as proof that the application's configuration surface is fully covered.
+
+For each source and target build, inspect the resolved runtime and test classpaths and collect the following evidence where available:
+
+1. Extract every `META-INF/spring-configuration-metadata.json` resource from resolved JARs. Preserve the owning artifact coordinates and version for every group, property, deprecation and default-value record.
+2. Compare source and target metadata by fully qualified property name. Report added, removed, deprecated, renamed (only when an official replacement is documented), type-changed and default-changed entries separately.
+3. Inspect application-owned `@ConfigurationProperties` types, `@Value` expressions, `Environment.getProperty` calls, Binder usage and custom metadata. Metadata files do not reliably represent every dynamic lookup.
+4. Where Actuator is available, inspect `configprops` in a secured, non-production environment to confirm what is actually bound at runtime. Do not expose the endpoint publicly or capture secret values.
+5. Reconcile metadata findings with every active profile, environment variable, deployment manifest and external configuration source that the repository can access.
+6. Record unresolved metadata gaps, absent metadata files and dependencies that contribute properties dynamically. Do not mark them NOT-APPLICABLE without evidence.
+
+A metadata diff is a discovery mechanism, not a substitute for official release notes: metadata can omit semantic changes, conditional behavior and properties created dynamically. For each migration-sensitive finding, retain the exact artifact/version, source evidence and a behavior test.
+
+### Maven-first extraction example
+
+Resolve the actual classpath before comparing metadata; do not compare only the Boot BOM:
+
+```bash
+./mvnw -q -DincludeScope=runtime dependency:build-classpath -Dmdep.outputFile=target/runtime-classpath.txt
+```
+
+Extract matching metadata resources from each resolved JAR with a small local script or archive inspection tool. For multi-module builds, repeat per deployable module and preserve module identity. Use the repository's wrapper and dependency-plugin version; if the command is unsupported, inspect the effective POM and resolved dependency tree instead.
+
+### Gradle extraction example
+
+Use the actual runtime classpath of each deployable project, not only the version catalog:
+
+```bash
+./gradlew :app:dependencies --configuration runtimeClasspath
+```
+
+Inspect resolved JARs on that configuration for the metadata resources. Repeat for each deployable module and relevant test runtime classpath. Adapt `:app:` to the discovered project path; never assume the module name.
+
 ## Property migration procedure
 
 1. Extract property keys and their sources, retaining profile/environment context.
