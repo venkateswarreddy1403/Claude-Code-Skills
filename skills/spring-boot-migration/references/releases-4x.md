@@ -58,3 +58,21 @@ Spring Boot 4.2.0 announcement highlights include AMQP 1.0 support, opt-in OpenT
 - 4.2.0 announcement: https://spring.io/blog/2026/11/19/spring-boot-4-2-0-available-now/
 - Release list: https://github.com/spring-projects/spring-boot/releases
 - System requirements: https://docs.spring.io/spring-boot/system-requirements.html
+
+
+## Completeness warning
+
+The 4.x material in this repository is a migration-oriented summary. It is not a complete local mirror of all 4.0, 4.1 or 4.2 release notes, patch notes, API references, plugin documentation or dependency BOM changes. Treat every 4.x line as PARTIAL until the coverage checklist is completed.
+
+In particular, the current transition notes should be treated as a starting inventory for:
+- starter/module coordinates and optional integration modules;
+- Jackson 3 and serialization behavior;
+- Jakarta EE/Servlet and embedded-container compatibility;
+- test starter and mock annotation changes;
+- Spring Security, Data, Batch, Integration, Kafka, AMQP and Cloud compatibility;
+- configuration property rename/deprecation/removal/default changes;
+- Maven/Gradle plugin parameter and task changes;
+- executable archive, classloader, buildpack and native-image behavior;
+- exact patch-level dependency/security/behavior fixes.
+
+Never treat a highlight list as an exhaustive change list.
