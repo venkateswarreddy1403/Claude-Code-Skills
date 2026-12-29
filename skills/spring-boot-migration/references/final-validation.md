@@ -60,3 +60,8 @@ Report one of:
 - BLOCKED: one or more required checks failed or could not be performed.
 
 Do not use “fully migrated”, “production ready” or “zero deprecations” unless the evidence supports the exact claim.
+
+
+## Scenario-based breakage review
+
+Complete [scenario-based-breakage-review.md](scenario-based-breakage-review.md) before final acceptance. Map each applicable scenario to the migration ledger and retain evidence for profile-specific routes, conditional/programmatic registrations, security matcher ordering, gateway/proxy behavior, historical payload compatibility, database/message coexistence, restartability, packaging, AOT/reflection, graceful shutdown and rollback. If a critical scenario cannot be reproduced or validated, mark it BLOCKED; do not infer a pass from compilation, context startup or unit tests alone. Validate the actual deployment sequence, including old/new coexistence where applicable.
