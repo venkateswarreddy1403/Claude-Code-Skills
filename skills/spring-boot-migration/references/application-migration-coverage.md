@@ -194,3 +194,102 @@ Report:
 - Explicit scope limitations; never imply that an inaccessible environment or external system was validated.
 
 **Important:** A generic skill cannot guarantee 95% migration correctness for an unseen application. It can enforce a measurable process. The percentage becomes meaningful only after the actual application inventory exists and the required validations have been run.
+
+
+## 10. Endpoint-by-endpoint compatibility gate (zero orphaned endpoints)
+
+Treat every externally reachable or internally consumed endpoint as an independent migration obligation. An endpoint is not covered merely because its controller compiles.
+
+### 10.1 Discover the complete endpoint surface
+
+Build an endpoint register from all applicable sources and reconcile them:
+- Spring MVC and WebFlux controllers, functional/router DSL routes, custom HandlerMappings and servlet filters.
+- Actuator and management endpoints, including a separate management port/context path.
+- Spring Cloud Gateway routes, proxy/rewrite/forwarding rules and service-discovery routes.
+- WebSocket/STOMP, RSocket, GraphQL, gRPC and other non-REST entry points where used.
+- Servlet/JAX-RS endpoints, third-party servlet registrations, custom servlets and filters.
+- OpenAPI/Swagger documents, API gateway definitions, ingress routes, service meshes and external API catalogs.
+- Feign/HTTP clients, RestClient/WebClient/RestTemplate callers, scheduled jobs and other internal consumers.
+- Security filter chains, authorization matchers, CORS configuration and public/private route allow-lists.
+
+Use both static discovery and runtime route enumeration in a representative application context. Include profile-conditional routes and routes registered programmatically. If a route is hidden behind unavailable external configuration or a runtime feature flag, mark it BLOCKED until verified; do not silently omit it.
+
+### 10.2 Required endpoint register
+
+Create `migration/endpoint-compatibility-ledger.md` or include these columns in the main ledger:
+
+| Endpoint ID | Method / protocol | Path / route ID | Module | Registration source | Authn/authz policy | Request contract | Response/error contract | Consumers | Source behavior | Target behavior | Test/evidence | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+Record for each endpoint:
+- HTTP method, normalized path, route ID, context path, servlet path and management port where relevant.
+- Path variables, query/header/cookie parameters, content negotiation, consumes/produces, multipart and streaming behavior.
+- Authentication mechanism, roles/authorities, matcher ordering, CSRF/CORS behavior and anonymous access.
+- Request/response schemas, validation rules, serialization names/date/time/null handling, status codes, headers and error body.
+- Timeouts, retry, idempotency, rate limits, caching, forwarded headers, proxy behavior and downstream consumers.
+- Whether the endpoint is public, internal, management-only, deprecated or intentionally removed; removal requires an explicit contract/consumer decision.
+
+### 10.3 Endpoint parity and compatibility tests
+
+Before changing code, capture a source-version baseline where feasible:
+- Export OpenAPI or equivalent contract definitions.
+- Enumerate actual runtime routes and compare them with documented routes and gateway/ingress registrations.
+- Capture representative request/response examples and security outcomes for critical routes.
+- Identify undocumented endpoints and documented-but-unregistered endpoints as discrepancies to resolve.
+
+After migration, repeat the same capture and compare:
+- No required endpoint silently disappears, changes method/path, changes auth policy, or changes request/response schema.
+- No endpoint becomes unintentionally public or inaccessible.
+- Status codes, headers, content types, error contracts, validation, pagination, sorting, streaming and serialization remain compatible unless a versioned contract change is approved.
+- Every known internal client still resolves to a valid route and uses compatible request/response types.
+- Gateway, ingress, context-path, forwarded-header and management-port routing work in the deployed topology.
+- Actuator exposure and authorization are least-privilege and match the intended operations contract.
+
+A diff is a review input, not an automatic approval. Every intentional difference needs a recorded reason, owner, consumer impact, versioning/deprecation plan and explicit approval.
+
+### 10.4 Mandatory endpoint acceptance
+
+- 100% of critical/public/partner-facing endpoints have contract and security tests passing.
+- 100% of registered routes are accounted for as retained, intentionally removed with approval, or NOT-APPLICABLE with evidence.
+- 100% of documented endpoints are reconciled with actual registration; stale docs are corrected or explicitly classified.
+- Every internal endpoint consumer is mapped to its provider route and validated.
+- No unknown, orphaned, accidentally exposed, unexpectedly removed or untested critical endpoint remains.
+- Any endpoint inventory mismatch, unverified route source, unresolved security matcher ambiguity or contract regression is a migration blocker.
+
+## 11. Breaking-change and hidden-coupling sweep
+
+Run a final cross-cutting sweep after all stage migrations. Do not limit it to compiler errors.
+
+Inspect:
+- Removed/renamed APIs, package moves, changed method signatures, default behavior changes and deprecated-for-removal APIs.
+- Auto-configuration ordering/conditions, bean names/types/qualifiers, bean override behavior, proxying and lifecycle changes.
+- Reflection, classpath scanning, ServiceLoader, resource loading, META-INF/spring registrations, factories, AOT/runtime hints and native-image reachability.
+- Serialization/deserialization compatibility, persisted Java-serialized data, polymorphic type metadata and schema evolution.
+- Transaction propagation, isolation, rollback, async/thread boundaries and event ordering.
+- Timeouts, connection pools, retries, circuit breakers, backpressure, thread pools and resource limits.
+- Security matcher precedence, filter ordering, default-deny behavior, CSRF/CORS, session/cookie attributes, OAuth/OIDC redirect and token validation.
+- Database dialect/schema generation, driver changes, migration tool behavior, locking and rolling-deployment compatibility.
+- Message acknowledgements, retries, duplicate delivery, ordering, DLQ, consumer groups and producer idempotence.
+- Configuration precedence, profile activation, environment variable binding, placeholder resolution and changed defaults.
+- Container base images, JDK/JVM flags, TLS/trust stores, DNS, proxy/forwarded headers, health probes, graceful shutdown and deployment rollback.
+- Build plugin behavior, annotation processors, generated sources, test engine discovery, packaging and reproducible artifacts.
+
+For every finding, link it to one or more ledger IDs and a test or evidence artifact. A code search with no match is not sufficient for dynamic/reflection/config-driven behavior; document the limitations and add runtime evidence or keep the item BLOCKED.
+
+## 12. Zero-blocker final sign-off
+
+The phrase **"no breaking points"** is an acceptance goal, not something a generic skill can guarantee before seeing and executing the application. The skill must therefore enforce the following decision:
+
+- **ZERO unresolved Critical findings.**
+- **ZERO unresolved High findings.**
+- **ZERO unexplained endpoint inventory differences.**
+- **ZERO unresolved mandatory breaking changes or security advisories.**
+- **ZERO unvalidated critical data, security, API, messaging or deployment paths.**
+- Every module, endpoint, configuration profile and material external integration is either validated or explicitly proven not applicable.
+- Any unavailable runtime, environment, external service, vendor confirmation or deployment validation remains BLOCKED and prevents a "no known blockers" sign-off when it affects a critical/high path.
+
+Final wording must distinguish:
+- **No known blockers:** all mandatory discovery and validation completed, zero unresolved Critical/High findings; residual Normal/Low risks listed.
+- **Blocked / not accepted:** one or more mandatory inventories or validations are incomplete, unavailable, failed or unresolved.
+
+Never write "zero breaking points guaranteed" or "100% safe". State the exact test scope and residual uncertainty.
