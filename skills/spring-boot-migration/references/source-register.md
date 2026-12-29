@@ -269,3 +269,18 @@ These sources were checked against the exact Boot-managed versions in the route 
 - Apache Pulsar Spring migration: https://pulsar.apache.org/pulsar-spring/reference/migration.html
 
 The six source-verified mapping groups are summarized in transitions/starter-module-mapping-3-5-to-4-2.md. The Apache Pulsar artifacts are not managed by the Boot BOM; their new BOM/version must be managed independently.
+
+
+## Gradle dependency-alignment sources reviewed — 2026-12-29
+
+| Review area | Official source |
+|---|---|
+| Version catalogs | https://docs.gradle.org/current/userguide/version_catalogs.html |
+| Platforms and BOMs | https://docs.gradle.org/current/userguide/platforms.html |
+| Dependency constraints | https://docs.gradle.org/current/userguide/dependency_constraints.html |
+| Dependency locking | https://docs.gradle.org/current/userguide/dependency_locking.html |
+| Plugin management | https://docs.gradle.org/current/userguide/plugins_intermediate.html |
+| Resolution rules | https://docs.gradle.org/current/userguide/resolution_rules.html |
+| Spring Boot Gradle plugin dependency management | https://docs.spring.io/spring-boot/4.2/gradle-plugin/managing-dependencies.html |
+
+The six Gradle alignment checks and route-specific examples are in transitions/gradle-dependency-alignment-3-5-to-4-2.md. The official Spring Boot Gradle plugin documentation is already included in the versioned Gradle plugin source set.
