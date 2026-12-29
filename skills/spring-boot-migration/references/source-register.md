@@ -197,3 +197,20 @@ This is a curated migration inventory, not a complete API signature database. Th
 | CVE-2026-59466 | https://spring.io/security/cve-2026-59466/ | Affected Boot ranges, OSS and enterprise fixes, external Servlet-container WAR/Spring Session precondition. |
 
 The four Boot advisories above are individually reviewed. The Spring Cloud CVE and Spring Kafka CVE summaries elsewhere in this knowledge base are not yet a complete advisory-by-advisory affected-version inventory; do not treat them as fully audited.
+
+
+## Individual Spring Cloud and Kafka security advisories reviewed — 2026-12-29
+
+| Advisory | Official URL |
+|---|---|
+| CVE-2026-123883 | https://spring.io/security/cve-2026-123883/ |
+| CVE-2026-59447 | https://spring.io/security/cve-2026-59447/ |
+| CVE-2026-59453 | https://spring.io/security/cve-2026-59453/ |
+| CVE-2026-123901 | https://spring.io/security/cve-2026-123901/ |
+| CVE-2026-59461 | https://spring.io/security/cve-2026-59461/ |
+| CVE-2026-59482 | https://spring.io/security/cve-2026-59482/ |
+| CVE-2026-59486 | https://spring.io/security/cve-2026-59486/ |
+| CVE-2026-59487 | https://spring.io/security/cve-2026-59487/ |
+| CVE-2026-59498 | https://spring.io/security/cve-2026-59498/ |
+
+These individual advisories have now been reviewed for affected component ranges, fixed versions, severity and application preconditions. Spring Cloud component versions must be checked independently of the Spring Boot version.
