@@ -43,7 +43,7 @@ THIRD_PARTY_NOTICES.md
 | Skill | Best used for |
 |---|---|
 | [Java / Spring Boot Engineering](skills/java-spring-boot/SKILL.md) | Java backend implementation, REST APIs, validation, persistence, configuration, compatibility |
-| [Spring Boot Migration](skills/spring-boot-migration/SKILL.md) | Offline-first Spring Boot version migrations, Maven parent-first and sequential module gates, compatibility and deprecation review |
+| [Spring Boot Migration](skills/spring-boot-migration/SKILL.md) | Version-agnostic Spring Boot migrations between user-selected releases, dynamic route planning, Maven parent-first and sequential module gates, compatibility and deprecation review |
 | [Spring Boot Testing](skills/spring-boot-testing/SKILL.md) | JUnit, Mockito, MVC tests, integration tests, downstream HTTP tests |
 | [BFF / Microservices Engineering](skills/bff-microservices/SKILL.md) | Frontend-specific APIs, downstream service integration, Feign/WebClient, resilience and contracts |
 | [Angular / TypeScript Engineering](skills/angular-typescript/SKILL.md) | Angular features, RxJS, API integration, Material MDC migration |
