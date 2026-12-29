@@ -14,14 +14,14 @@ This score is for the explicitly defined, migration-relevant review units below.
 |---|---:|---:|---:|---:|
 | Official source inventory and provenance | 10% | 63 / 64 | 98.44% | 9.84 |
 | Platform and build requirements | 10% | 15 / 15 | 100.00% | 10.00 |
-| Dependencies, BOM, starters and Gradle alignment | 15% | 1,723 / 1,735 | 99.31% | 14.90 |
+| Dependencies, BOM, starters and Gradle alignment | 15% | 1,729 / 1,735 | 99.65% | 14.95 |
 | Configuration and properties | 15% | 597 / 597 | 100.00% | 15.00 |
 | APIs and runtime behavior | 20% | 117 / 126 | 92.86% | 18.57 |
 | Ecosystem compatibility, security and patch history | 15% | 60 / 61 | 98.36% | 14.75 |
 | Reproducible examples and independent review | 15% | 0 / 7 | 0.00% | 0.00 |
-| **Total** | **100%** | — | — | **83.07% → 83.1%** |
+| **Total** | **100%** | — | — | **83.12% → 83.1%** |
 
-Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 64 + 15 + 1,735 + 597 + 126 + 61 + 7 = 2,605. Unrounded result: 83.065531%.
+Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 64 + 15 + 1,735 + 597 + 126 + 61 + 7 = 2,605. Unrounded result: 83.117404%.
 
 ## 2. Review-unit ledger and counting rules
 
@@ -72,7 +72,7 @@ One unit is one requirement type checked for one of the three transition stages 
 
 The three stage-specific GraalVM and Native Build Tools units are now source-verified in transitions/system-requirements-3-5-to-4-2.md. The selected route requires GraalVM 22.3 → 25 → 25 and Native Build Tools 0.10.6 → 0.11.5 → 1.1.18.
 
-### C. Dependencies, BOM, starters and Gradle alignment — 1,723 / 1,735
+### C. Dependencies, BOM, starters and Gradle alignment — 1,729 / 1,735
 
 The three exact published Maven BOM comparisons contain:
 
@@ -83,9 +83,9 @@ The three exact published Maven BOM comparisons contain:
 | 4.1.4 → 4.2.1 | 68 | 445 |
 | **Total** | **247** | **1,476** |
 
-**Completed:** 247 property-delta units + 1,476 managed-coordinate-delta units = 1,723.
+**Completed:** 247 property-delta units + 1,476 managed-coordinate-delta units + six source-verified starter/module mapping groups = 1,729. The six groups and exact Boot artifact names are documented in transitions/starter-module-mapping-3-5-to-4-2.md.
 
-**Remaining:** six starter/module mapping groups and six Gradle dependency-alignment checks have not yet been reconciled into an explicit source-to-target matrix across all three transitions. The Gradle checks cover version catalogs, platform/BOM import, convention plugins, dependency locks, plugin management and resolution strategy. The BOM tables are Maven evidence; they do not prove Gradle behavior. Application-specific resolved dependency trees are outside this documentation-only audit.
+**Remaining:** six Gradle dependency-alignment checks: version catalogs, platform/BOM import, convention plugins, dependency locks, plugin management and resolution strategy. The BOM tables are Maven evidence; they do not prove Gradle behavior. Application-specific resolved dependency trees are outside this documentation-only audit.
 
 ### D. Configuration and properties — 597 / 597
 
@@ -160,6 +160,7 @@ No fixture builds or tests have been executed as part of this audit. Documentati
 Completed during this pass:
 
 - Exact BOM route is aligned to 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1; each comparison is based on the two named published Maven POMs.
+- Six starter/module mapping groups are source-verified in transitions/starter-module-mapping-3-5-to-4-2.md; six Gradle-specific alignment checks remain open.
 - Java/Maven/Gradle/GraalVM/Native Build Tools baselines are aligned in the route-specific system-requirements matrix; all 15 platform/build review units are now complete.
 - Configuration changelog scopes are explicitly distinct from patch-specific property-appendix scopes; the 3.5.8→4.0.0, 4.0.7→4.1.0 and 4.1.3→4.2.0 source boundaries are retained.
 - Boot 4.2.1's gRPC reflection default change is called out separately from Boot 4.2.0 feature-release behavior.
@@ -178,7 +179,7 @@ The 90–95% acceptance target is not met. The validation/review category is cur
 
 1. Finish the nine remaining API/behavior source inventories, starting with the Boot 4.0 → 4.1 removal inventory and remaining Boot API removals.
 2. Complete the Spring Security, Spring Data, Spring Batch, Spring AMQP, Spring Kafka and Spring Integration exhaustive API-level reviews beyond the curated release-note summaries.
-4. Complete the six starter/module mapping groups and Gradle dependency-alignment checks.
+4. Complete the six Gradle dependency-alignment checks.
 5. Build and execute the six Maven/Gradle/runtime fixtures; record exact toolchain and command output.
 6. Obtain an independent technical review and record findings/resolution.
 7. Recalculate the score from this same ledger; do not change denominator definitions merely to improve the percentage.
