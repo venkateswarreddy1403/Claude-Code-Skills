@@ -3,7 +3,7 @@
 **Audit scope:** 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1  
 **Snapshot:** 2026-12-29  
 **Audit revision:** Itemized review-unit baseline, post-PR-7 main updates  
-**Weighted progress score:** **76.0%**  
+**Weighted progress score:** **75.9%**  
 **Readiness:** PARTIAL — not migration-ready; do not interpret the score as migration success probability.
 
 This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 76.0% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
@@ -14,14 +14,14 @@ This score is for the explicitly defined, migration-relevant review units below.
 |---|---:|---:|---:|---:|
 | Official source inventory and provenance | 10% | 37 / 41 | 90.24% | 9.02 |
 | Platform and build requirements | 10% | 12 / 15 | 80.00% | 8.00 |
-| Dependencies, BOM and starter mapping | 15% | 1,723 / 1,729 | 99.65% | 14.95 |
+| Dependencies, BOM, starters and Gradle alignment | 15% | 1,723 / 1,735 | 99.31% | 14.90 |
 | Configuration and properties | 15% | 591 / 597 | 98.99% | 14.85 |
 | APIs and runtime behavior | 20% | 66 / 78 | 84.62% | 16.92 |
 | Ecosystem, security and patch history | 15% | 40 / 49 | 81.63% | 12.24 |
 | Reproducible examples and independent review | 15% | 0 / 7 | 0.00% | 0.00 |
-| **Total** | **100%** | — | — | **75.99% → 76.0%** |
+| **Total** | **100%** | — | — | **75.94% → 75.9%** |
 
-Calculation: sum(category weight × completed units ÷ applicable units). Unrounded result: 75.989558%.
+Calculation: sum(category weight × completed units ÷ applicable units). Unrounded result: 75.937865%.
 
 ## 2. Review-unit ledger and counting rules
 
@@ -63,7 +63,7 @@ One unit is one requirement type checked for one of the three transition stages 
 
 The outstanding units are exact stage-specific native-image/toolchain reconciliation, not a claim that the ordinary JVM Java/Maven/Gradle minimums are unknown.
 
-### C. Dependencies, BOM and starter mapping — 1,723 / 1,729
+### C. Dependencies, BOM, starters and Gradle alignment — 1,723 / 1,735
 
 The three exact published Maven BOM comparisons contain:
 
@@ -76,7 +76,7 @@ The three exact published Maven BOM comparisons contain:
 
 **Completed:** 247 property-delta units + 1,476 managed-coordinate-delta units = 1,723.
 
-**Remaining:** six starter/module mapping groups have not yet been reconciled into an explicit source-to-target matrix across all three transitions. The BOM tables are Maven evidence; they do not prove Gradle version-catalog, platform, convention-plugin or dependency-lock behavior. Application-specific resolved dependency trees are outside this documentation-only audit.
+**Remaining:** six starter/module mapping groups and six Gradle dependency-alignment checks have not yet been reconciled into an explicit source-to-target matrix across all three transitions. The Gradle checks cover version catalogs, platform/BOM import, convention plugins, dependency locks, plugin management and resolution strategy. The BOM tables are Maven evidence; they do not prove Gradle behavior. Application-specific resolved dependency trees are outside this documentation-only audit.
 
 ### D. Configuration and properties — 591 / 597
 
@@ -155,7 +155,7 @@ Completed during this pass:
 
 ## 4. What the score means
 
-**76.0% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
+**75.9% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
 
 The 90–95% acceptance target is not met. The validation/review category is currently zero, and several critical source inventories remain incomplete. A high BOM/property score cannot offset missing API, security or test evidence.
 
