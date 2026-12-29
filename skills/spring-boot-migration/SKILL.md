@@ -76,6 +76,7 @@ Always read:
    - For the 3.5.0–3.5.16 patch-line migration-sensitive summary, read references/transitions/patch-notes-3-5.md and inspect exact patch release notes when relevant.
 8. references/configuration-property-migration.md
 9. references/dependency-and-bom-migration.md
+10. references/transitions/api-and-behavior-migration-4x.md for Boot 4.x and Framework 7.1 API/behavior changes
 10. references/spring-ecosystem-compatibility.md
 11. references/testing-and-runtime-validation.md
 12. references/maven-gradle-versioned-checklist.md
