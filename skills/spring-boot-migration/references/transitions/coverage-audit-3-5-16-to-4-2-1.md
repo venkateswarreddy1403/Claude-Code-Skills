@@ -3,10 +3,10 @@
 **Audit scope:** 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1  
 **Snapshot:** 2026-12-29  
 **Audit revision:** Itemized review-unit baseline, Framework 7.0 inventory added  
-**Weighted progress score:** **77.4%**  
+**Weighted progress score:** **77.5%**  
 **Readiness:** PARTIAL — not migration-ready; do not interpret the score as migration success probability.
 
-This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 77.4% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
+This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 77.5% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
 
 ## 1. Weighted result
 
@@ -16,12 +16,12 @@ This score is for the explicitly defined, migration-relevant review units below.
 | Platform and build requirements | 10% | 12 / 15 | 80.00% | 8.00 |
 | Dependencies, BOM, starters and Gradle alignment | 15% | 1,723 / 1,735 | 99.31% | 14.90 |
 | Configuration and properties | 15% | 591 / 597 | 98.99% | 14.85 |
-| APIs and runtime behavior | 20% | 106 / 117 | 90.60% | 18.12 |
+| APIs and runtime behavior | 20% | 107 / 117 | 91.45% | 18.29 |
 | Ecosystem compatibility, security and patch history | 15% | 49 / 61 | 80.33% | 12.05 |
 | Reproducible examples and independent review | 15% | 0 / 7 | 0.00% | 0.00 |
-| **Total** | **100%** | — | — | **77.42% → 77.4%** |
+| **Total** | **100%** | — | — | **77.49% → 77.5%** |
 
-Calculation: sum(category weight × completed units ÷ applicable units). Unrounded result: 77.417757%.
+Calculation: sum(category weight × completed units ÷ applicable units). Unrounded result: 77.485278%.
 
 ## 2. Review-unit ledger and counting rules
 
@@ -97,7 +97,7 @@ The exact official configuration-changelog table entries captured locally are:
 
 ### E. APIs and runtime behavior — 106 / 117
 
-The API/behavior reference currently contains 106 distinct table-row change units (66 previously inventoried rows, 25 Framework 7.0 rows and 15 additional Framework 7.1 rows) across Boot 4.1, Boot 4.2, Framework 7.0/7.1, properties and runtime behavior.
+The API/behavior reference currently contains 107 distinct table-row change units (66 previously inventoried rows, 25 Framework 7.0 rows and 16 additional Framework 7.1 rows) across Boot 4.1, Boot 4.2, Framework 7.0/7.1, properties and runtime behavior.
 
 Ten additional source inventories remain uncompleted:
 
@@ -163,7 +163,7 @@ Completed during this pass:
 
 ## 4. What the score means
 
-**77.4% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
+**77.5% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
 
 The 90–95% acceptance target is not met. The validation/review category is currently zero, and several critical source inventories remain incomplete. A high BOM/property score cannot offset missing API, security or test evidence.
 
