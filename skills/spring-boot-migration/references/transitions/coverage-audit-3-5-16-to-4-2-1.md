@@ -87,7 +87,7 @@ The three exact published Maven BOM comparisons contain:
 
 **Remaining:** none in the defined dependency/BOM/starter/Gradle documentation review units. Application-specific Gradle dependency graphs and builds still require implementation validation; a documentation checklist does not establish the actual project's resolved versions.
 
-### D. Configuration and properties — 597 / 597
+### D. Configuration and properties — 597 / 606
 
 The exact official configuration-changelog table entries captured locally are:
 
