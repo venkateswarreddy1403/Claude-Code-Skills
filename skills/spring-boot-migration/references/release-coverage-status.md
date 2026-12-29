@@ -56,7 +56,7 @@ If the user's source-to-target route includes a NOT-COVERED line, do not perform
 - Captured the guide's major removal, modularization/starter, core, build, Jackson, Actuator, web, data, messaging, Batch and testing topics in original wording.
 - Captured the official main/test starter mapping table and explicit property changes named by the guide.
 - Updated the skill's required reading list to include the detailed inventory.
-- **4.0 remains PARTIAL.** The new document does not yet include a complete 3.5-to-4.0 BOM diff, exhaustive configuration metadata diff, exhaustive Maven/Gradle plugin API changes, every 4.0 patch note or full portfolio compatibility matrices. No implementation examples are marked tested.
+- **4.0 remains PARTIAL.** The selected 3.5.16 → 4.0.11 BOM diff and 3.5.8 → 4.0.0 configuration changelog are now captured. Still outstanding are exact-patch configuration metadata comparisons, exhaustive Maven/Gradle plugin API changes, every relevant 4.0 patch note and full portfolio compatibility matrices. No implementation examples are marked tested.
 
 - Added a source-parsed Maven BOM comparison for Boot 3.5.16 → 4.0.11. This improves dependency evidence for those exact patch versions only; other source/target patches require regenerated diffs. The 4.0 line remains PARTIAL.
 - Added the official Boot 4.0 configuration changelog snapshot (3.5.8 → 4.0.0): 10 deprecated, 125 added and 179 removed property entries. These counts describe changelog table rows, not application-level properties affected. Exact patch-level metadata remains to be checked.
