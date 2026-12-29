@@ -40,6 +40,18 @@ Run this after the parent/root build and every module have passed their individu
 
 Before the acceptance decision, reconcile the application's migration inventory and ledger using [application-migration-coverage.md](application-migration-coverage.md). The generic documentation coverage percentage is not an application migration score. Require at least 95% risk-weighted application coverage, 100% of Critical obligations validated or evidenced as not applicable, all mandatory breaking/security/data/contract obligations resolved, every module gate passed, and no unresolved Critical or High finding. If any condition is unmet, report NOT ACCEPTED or BLOCKED even when the numeric score exceeds 95%.
 
+## Endpoint parity and zero-blocker gate
+
+Before the acceptance decision, require the endpoint compatibility ledger from [application-migration-coverage.md](application-migration-coverage.md):
+- Reconcile static and runtime route inventories, OpenAPI/API gateway/ingress definitions, Actuator/management routes and internal clients.
+- Every route must be retained and tested, intentionally removed with documented consumer approval, or proven NOT-APPLICABLE. No unexplained or orphaned endpoints.
+- Verify method/path, request and response schema, status/error behavior, serialization, authentication/authorization, CSRF/CORS, routing/proxy/forwarded headers and downstream consumers.
+- Critical/public endpoints must have passing contract and security tests. No critical route may be untested.
+- Require zero unresolved Critical/High findings, zero unexplained endpoint differences and zero unresolved mandatory breaking changes/security advisories.
+- If route enumeration, external configuration, production-like runtime, vendor support or a critical integration cannot be verified, mark BLOCKED. Do not infer safety from compilation or a successful unit-test subset.
+
+The final statement may say **No known blockers** only when all required inventories and validation gates have completed. It must never claim that zero breakage is guaranteed.
+
 ## Acceptance decision
 
 Report one of:
