@@ -6,7 +6,7 @@
 **Weighted progress score:** **76.0%**  
 **Readiness:** PARTIAL — not migration-ready; do not interpret the score as migration success probability.
 
-This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 75.3% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
+This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 76.0% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
 
 ## 1. Weighted result
 
@@ -93,7 +93,7 @@ The exact official configuration-changelog table entries captured locally are:
 
 **Remaining:** six exact-patch appendix reconciliation units: added keys, removed keys and changed defaults for each of the two later appendix transitions (4.0.10→4.1.3 and 4.1.3→4.2.0). Existing files currently expose summary counts for those comparisons rather than full change rows. The 3.5.16→4.0.10 appendix diff is captured separately and is not counted as a substitute for the later transitions.
 
-### E. APIs and runtime behavior — 51 / 63
+### E. APIs and runtime behavior — 66 / 78
 
 The API/behavior reference currently contains 66 distinct table-row change units (51 previously inventoried rows plus 15 newly added Boot 4.2 rows) across Boot 4.1, Boot 4.2, Framework 7.1, properties and runtime behavior.
 
