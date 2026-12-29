@@ -30,6 +30,7 @@
 | 4.2 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes |
 | 4.2.0 announcement | https://spring.io/blog/2026/11/19/spring-boot-4-2-0-available-now/ |
 | Spring Boot releases | https://github.com/spring-projects/spring-boot/releases |
+| Spring Boot 4.0.x patch releases | https://github.com/spring-projects/spring-boot/releases?q=4.0 |
 
 ## Verified facts used in this snapshot
 
@@ -114,3 +115,6 @@ The Boot 4.0 Release Notes and 3.5/4.0 Maven and Gradle plugin landing pages wer
 
 
 The official Boot 3.5 Configuration Changelog (3.4.6 → 3.5.0) was retrieved on 2026-12-29 and its complete deprecated/added/removed property tables are stored in `transitions/config-property-diff-3-4-6-to-3-5-0.md`. This is not a full patch-by-patch 3.5.x property history.
+
+
+The Spring Boot 4.0.0–4.0.11 GitHub release notes were reviewed as a patch-line index on 2026-12-29. Migration-sensitive themes are summarized in `transitions/patch-notes-4-0.md`; direct links to every patch are included there. The summary is not a full issue-by-issue or CVE database.
