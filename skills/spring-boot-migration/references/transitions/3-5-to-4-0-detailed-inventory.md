@@ -391,3 +391,38 @@ Do not mark the stage complete until all applicable items are evidenced:
 5. Spring Boot 4.0 release announcement: https://spring.io/blog/2025/11/20/spring-boot-4-0-0-available-now/
 6. Spring Boot 4.0 reference: https://docs.spring.io/spring-boot/4.0/
 7. Spring Boot build systems reference: https://docs.spring.io/spring-boot/reference/using/build-systems.html
+
+
+## 20. Spring Boot 3.5 baseline checks before the major upgrade
+
+The official Spring Boot 3.5 release notes (page edited 2026-03-13; reviewed 2026-12-29) contain changes that must be stabilized before starting the Boot 4.0 stage. These are not all Boot 4 changes; they are 3.5 behavior changes that can otherwise be misdiagnosed during the major upgrade.
+
+| 3.5 change | Baseline action before Boot 4 |
+|---|---|
+| `spring-boot-parent` is no longer published | If the application directly inherits from this internal parent, replace it with project-owned dependency management. Do not confuse it with the normal `spring-boot-starter-parent`. |
+| Actuator `heapdump` endpoint defaults to `access=NONE` | If heap dumps are required, configure both endpoint exposure and access deliberately; verify security because heap dumps can contain sensitive data. |
+| Boolean `.enabled` properties accept only `true` or `false` | Remove legacy truthy strings or arbitrary values in properties, environment variables and deployment templates. |
+| Profile names are validated more strictly | Check profile names. Since 3.5.1, dot, plus and at-sign are also allowed; leading/trailing dash or underscore remain disallowed. The validation can be disabled with `spring.profiles.validate=false`, but prefer valid names. |
+| `TestRestTemplate` redirect handling aligns with `RestTemplate` | Review tests that depend on redirect behavior; use `withRedirects(...)` if a different strategy is needed. `HttpOption.ENABLE_REDIRECTS` is deprecated. |
+| Auto-configured task executor is named `applicationTaskExecutor` only | Search for bean lookups by `taskExecutor`; update to `applicationTaskExecutor` or add a deliberate alias. |
+| Groovy template configuration keys under `spring.groovy.template.configuration.*` are deprecated | Move to the replacement `spring.groovy.template.*` properties using the 3.5 configuration changelog. |
+| Redis URL determines database selection | When `spring.data.redis.url` is configured, its database selection takes precedence; the separate `spring.data.redis.database` property is ignored. Check connection URLs. |
+| Prometheus Pushgateway client changed | Replace `io.prometheus:simpleclient_pushgateway` with `io.prometheus:prometheus-metrics-exporter-pushgateway`; migrate `management.prometheus.metrics.export.pushgateway.base-url` to `...address` and review format/scheme/token authentication properties. |
+| Maven `nativeTest` profile behavior is harmonized with `native` | Confirm Spring Boot and Native Build Tools plugins are defined when native tests are expected in multi-module builds. |
+| ECS structured logging JSON uses nested format | Verify downstream log parsers and dashboards. |
+| Apache Pulsar client default moved from 3.3.x to 4.0.x | Validate client compatibility and application behavior before attributing any issue to Boot 4. |
+| Couchbase Capella certificate handling changed | If using Capella's embedded certificate, configure an SSL bundle/truststore explicitly. |
+| `@ConditionalOnMissingBean` conditions consider generic return types | Review custom generic `@Bean` methods and specify the raw target type in the condition when matching any generic variant is intended. |
+| Deprecations from Boot 3.3 marked for removal in 3.5 were removed | Ensure the app has no remaining references before moving to Boot 4. |
+
+### Required baseline evidence
+
+- [ ] Confirm the actual 3.5.x patch and use a supported current patch for the migration baseline.
+- [ ] Build and run the full test suite on 3.5 before changing to 4.0.
+- [ ] Capture existing compiler/deprecation warnings and distinguish pre-existing failures from migration regressions.
+- [ ] Verify heapdump access, profiles, Redis URL behavior, executor bean lookups, test redirects and custom bean conditions.
+- [ ] Verify Pushgateway, Pulsar, Couchbase SSL, ECS logging and native Maven test behavior when those integrations are used.
+- [ ] Resolve 3.5 deprecations and all earlier 3.x deprecations scheduled for removal in 4.0.
+- [ ] Record baseline runtime, packaging and integration test results.
+
+**Important:** The 3.5 release notes also contain new features and other dependency upgrades. This section captures the migration-sensitive items under its “Upgrading from Spring Boot 3.4” heading; it is not a full local copy of all 3.5 release notes or the complete 3.5 configuration changelog.

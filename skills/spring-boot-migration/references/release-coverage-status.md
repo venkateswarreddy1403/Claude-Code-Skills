@@ -20,7 +20,7 @@ This is an honest inventory of the current repository state after the comprehens
 | 3.2 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review complete release notes, patch notes, BOM, plugins and property changes |
 | 3.3 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review complete release notes, patch notes, BOM, plugins and property changes |
 | 3.4 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review complete release notes, patch notes, BOM, plugins and property changes |
-| 3.5 | releases-3x.md, transitions/3x-minor-lines.md, transitions/3-5-to-4-0.md | PARTIAL | Complete exact 3.5 release/patch notes and 4.0 bridge preparation |
+| 3.5 | releases-3x.md, transitions/3x-minor-lines.md, transitions/3-5-to-4-0.md, transitions/3-5-to-4-0-detailed-inventory.md | PARTIAL | Added 3.5 pre-upgrade checks from the official 3.5 release notes; still capture the complete 3.5 release/patch notes, configuration changelog and BOM/plugin diffs |
 | 4.0 | releases-4x.md, transitions/3-5-to-4-0.md, transitions/3-5-to-4-0-detailed-inventory.md | PARTIAL | Detailed migration-guide inventory is now captured; still complete exact BOM diffs, full property metadata comparison, Maven/Gradle plugin change records, patch notes and ecosystem compatibility matrices |
 | 4.1 | releases-4x.md, transitions/4-0-to-4-1.md | PARTIAL | Complete release/patch notes, migration guidance, BOM/plugin/property coverage |
 | 4.2 | releases-4x.md, transitions/4-1-to-4-2.md | PARTIAL | Complete release/patch notes, migration guidance, BOM/plugin/property coverage |

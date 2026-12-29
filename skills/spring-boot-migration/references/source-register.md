@@ -89,3 +89,6 @@ The repository's existing 2.x and parts of 3.x/4.x references contain curated su
 The official Spring Boot 4.0 Migration Guide was retrieved and reviewed on 2026-12-29. Its detailed migration topics are summarized locally in `transitions/3-5-to-4-0-detailed-inventory.md`. The page metadata indicated an edit on 2026-12-10. The local document is an original technical summary, not a full verbatim mirror.
 
 The Spring announcement for Spring Boot 4.0.11 (2026-12-17) states that 4.0.11 marks the end of open-source support for the 4.0.x line. Treat 4.0 as a migration/stabilization waypoint when moving onward to 4.1/4.2, not as a long-term open-source landing target. Check the official announcement and support policy at planning time.
+
+
+The official Spring Boot 3.5 Release Notes were reviewed on 2026-12-29. The page metadata showed an edit on 2026-03-13. Its “Upgrading from Spring Boot 3.4” section is summarized in `transitions/3-5-to-4-0-detailed-inventory.md` as the baseline checklist for the Boot 4.0 major upgrade. This is a selected migration-sensitive capture, not a complete offline mirror of all 3.5 release notes or its configuration changelog.
