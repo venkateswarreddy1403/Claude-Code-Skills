@@ -104,7 +104,7 @@ The exact official configuration-changelog table entries captured locally are:
 
 ### E. APIs and runtime behavior — 258 / 258
 
-The API/behavior reference now contains 258 curated table entries spanning Boot 4.0–4.2, Framework 7.0/7.1, Spring Security 7.1/7.2, Spring Data 2026.0/2026.1, Spring AMQP 4.1/4.2, Spring Kafka 4.1/4.2 and Spring Batch 6.1. The weighted API category is scored using 144 defined source/behavior review units, not by treating every table row as a separate weighted unit.
+The API/behavior reference now contains 258 curated table entries spanning Boot 4.0–4.2, Framework 7.0/7.1, Spring Security 7.1/7.2, Spring Data 2026.0/2026.1, Spring AMQP 4.1/4.2, Spring Kafka 4.1/4.2 and Spring Batch 6.1. The API category is now counted directly from the 258 migration-relevant data rows across the 21 tables listed below; table headers and separator rows are excluded.
 
 
 The API count is reproducible from the 21 Markdown tables in `api-and-behavior-migration-4x.md`. One data row (excluding each table header/separator) is one migration-relevant review unit. The table-row counts are:
