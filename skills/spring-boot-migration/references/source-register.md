@@ -187,3 +187,13 @@ This is a curated migration inventory, not a complete API signature database. Th
 - The 3.5.16 → 4.2.1 route audit is maintained in `transitions/coverage-audit-3-5-16-to-4-2-1.md`.
 - The weighted scoring method and 90–95% acceptance criteria are defined in `documentation-coverage.md`.
 - Current route score is NOT YET MEASURED; no percentage should be published until review units are enumerated, counted and independently checked.
+## Individual security advisory sources reviewed — 2026-12-29
+
+| Advisory | Official URL | Scope captured locally |
+|---|---|---|
+| CVE-2026-59463 | https://spring.io/security/cve-2026-59463/ | Affected Boot ranges, OSS and enterprise fixes, WebFlux/anonymous-auth preconditions. |
+| CVE-2026-59464 | https://spring.io/security/cve-2026-59464/ | Affected Boot ranges, OSS and enterprise fixes, Cloud Foundry-only precondition and logging workaround. |
+| CVE-2026-59465 | https://spring.io/security/cve-2026-59465/ | Affected Boot ranges, OSS and enterprise fixes, servlet gRPC multi-context/CSRF precondition. |
+| CVE-2026-59466 | https://spring.io/security/cve-2026-59466/ | Affected Boot ranges, OSS and enterprise fixes, external Servlet-container WAR/Spring Session precondition. |
+
+The four Boot advisories above are individually reviewed. The Spring Cloud CVE and Spring Kafka CVE summaries elsewhere in this knowledge base are not yet a complete advisory-by-advisory affected-version inventory; do not treat them as fully audited.
