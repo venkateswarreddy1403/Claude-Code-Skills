@@ -61,6 +61,32 @@ Maven and Gradle build-image tasks now support image-based build caches. Cache l
 - Configure the image cache through the versioned Maven/Gradle plugin build-image reference.
 - Ensure CI registry credentials, retention policies and cache image naming are configured.
 
+Maven example:
+
+```xml
+<image>
+    <buildCache>
+        <image>
+            <name>registry.example.com/team/app:build-cache</name>
+        </image>
+    </buildCache>
+</image>
+```
+
+Gradle Kotlin DSL example:
+
+```kotlin
+tasks.named<BootBuildImage>("bootBuildImage") {
+    buildCache {
+        image {
+            name.set("registry.example.com/team/app:build-cache")
+        }
+    }
+}
+```
+
+Use registry authentication in CI and avoid embedding credentials in the build file.
+
 Do not assume the image-based cache applies to buildWorkspace or launchCache.
 
 ## 4. Run-image compatibility checks
