@@ -3,7 +3,7 @@
 **Audit scope:** 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1  
 **Snapshot:** 2026-12-29  
 **Audit revision:** Itemized review-unit baseline, post-PR-7 main updates  
-**Weighted progress score:** **78.9%**  
+**Weighted progress score:** **75.9%**  
 **Readiness:** PARTIAL — not migration-ready; do not interpret the score as migration success probability.
 
 This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 76.0% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
@@ -17,11 +17,11 @@ This score is for the explicitly defined, migration-relevant review units below.
 | Dependencies, BOM, starters and Gradle alignment | 15% | 1,723 / 1,735 | 99.31% | 14.90 |
 | Configuration and properties | 15% | 591 / 597 | 98.99% | 14.85 |
 | APIs and runtime behavior | 20% | 66 / 78 | 84.62% | 16.92 |
-| Ecosystem, security and patch history | 15% | 49 / 49 | 100.00% | 15.00 |
+| Ecosystem compatibility, security and patch history | 15% | 49 / 61 | 80.33% | 12.05 |
 | Reproducible examples and independent review | 15% | 0 / 7 | 0.00% | 0.00 |
-| **Total** | **100%** | — | — | **78.87% → 78.9%** |
+| **Total** | **100%** | — | — | **75.92% → 75.9%** |
 
-Calculation: sum(category weight × completed units ÷ applicable units). Unrounded result: 78.868577%.
+Calculation: sum(category weight × completed units ÷ applicable units). Unrounded result: 75.917757%.
 
 ## 2. Review-unit ledger and counting rules
 
@@ -114,7 +114,7 @@ Twelve additional source inventories remain uncompleted:
 
 The 51 existing entries are curated migration-relevant changes, not a complete Javadoc signature diff. Missing symbols must not be assumed unchanged.
 
-### F. Ecosystem, security and patch history — 49 / 49
+### F. Ecosystem compatibility, security and patch history — 49 / 61
 
 | Review-unit family | Units | Complete | Remaining |
 |---|---:|---:|---|
@@ -122,9 +122,9 @@ The 51 existing entries are curated migration-relevant changes, not a complete J
 | Individual Boot CVE advisories 59463–59466 | 4 | 4 | 0 |
 | Individual Spring Cloud CVE advisory affected-version reviews | 8 | 8 | 0 |
 | Individual Spring Kafka CVE advisory affected-version review | 1 | 1 | 0 |
-| **Total** | **49** | **49** | **0** |
+| Spring Cloud train/module compatibility baseline for Boot 4.2.1 | 1 | 1 | 0 |\n| Spring Security 7.1 and 7.2 compatibility/migration checks | 2 | 0 | 2 |\n| Spring Data 2026.0 and 2026.1 compatibility/migration checks | 2 | 0 | 2 |\n| Spring Batch 6.1 compatibility/migration checks | 1 | 0 | 1 |\n| Spring AMQP 4.1 and 4.2 compatibility/migration checks | 2 | 0 | 2 |\n| Spring Kafka 4.1 and 4.2 compatibility/migration checks | 2 | 0 | 2 |\n| Spring Integration 7.1 and 7.2 compatibility/migration checks | 2 | 0 | 2 |\n| Third-party vendor support matrix for integrations actually used | 1 | 0 | 1 |\n| **Total** | **61** | **49** | **12** |
 
-The 36 patch units mean each patch release has an indexed migration-sensitive summary and source link. They do not mean every GitHub issue in every patch was individually classified. The four Boot CVEs now have affected ranges, fixed OSS versions, enterprise-only backports and preconditions recorded in patch-notes-4-2.md. The eight Cloud CVEs and one Kafka CVE now have individual advisory summaries with affected/fixed component versions and exposure conditions recorded. The Cloud fixes are component-version fixes, not Boot version fixes.
+The 36 patch units mean each patch release has an indexed migration-sensitive summary and source link. They do not mean every GitHub issue in every patch was individually classified. The four Boot CVEs now have affected ranges, fixed OSS versions, enterprise-only backports and preconditions recorded in patch-notes-4-2.md. The eight Cloud CVEs and one Kafka CVE now have individual advisory summaries with affected/fixed component versions and exposure conditions recorded. The Cloud fixes are component-version fixes, not Boot version fixes. The portfolio and vendor compatibility matrix work remains incomplete; the 49/61 score includes those outstanding units rather than hiding them.
 
 ### G. Reproducible examples and independent review — 0 / 7
 
@@ -155,7 +155,7 @@ Completed during this pass:
 
 ## 4. What the score means
 
-**78.9% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
+**75.9% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
 
 The 90–95% acceptance target is not met. The validation/review category is currently zero, and several critical source inventories remain incomplete. A high BOM/property score cannot offset missing API, security or test evidence.
 
