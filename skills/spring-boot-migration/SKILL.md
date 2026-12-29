@@ -43,21 +43,26 @@ This skill is designed for local coding agents whose access to external document
 
 ## Required reference reading
 
-Always start with:
+Always read:
 1. references/version-catalog.md
 2. references/migration-paths.md
 3. references/dynamic-version-engine.md
-4. references/transition-template.md
-5. references/compatibility-matrix.md
-4. references/checklists/pre-migration.md
-5. references/documentation-coverage.md and the applicable release references for every intervening line
-6. The applicable transition guide(s) in references/transitions/
-6. references/maven-parent-first.md for Maven or references/gradle-workflow.md for Gradle
-7. references/module-gates.md
-8. references/checklists/dependency-deprecation.md
-9. references/final-validation.md
+4. references/compatibility-matrix.md
+5. references/documentation-coverage.md
+6. references/release-coverage-status.md
+7. The release reference for every intervening feature line (releases-2x.md, releases-3x.md, releases-4x.md) and applicable transition guide(s) in references/transitions/
+8. references/configuration-property-migration.md
+9. references/dependency-and-bom-migration.md
+10. references/spring-ecosystem-compatibility.md
+11. references/testing-and-runtime-validation.md
+12. references/maven-gradle-versioned-checklist.md
+13. references/maven-parent-first.md for Maven or references/gradle-workflow.md for Gradle
+14. references/module-gates.md
+15. references/checklists/pre-migration.md
+16. references/checklists/dependency-deprecation.md
+17. references/final-validation.md
 
-Read ecosystem-specific references when the repository uses those technologies. Use references/checklists/module-gate-record.md for every parent/module gate. If a reference is marked PARTIAL, NOT READY, NOT-COVERED or not verified for the exact target, do not extrapolate. Record the gap in the migration plan and stop any affected change until reliable evidence is available.
+Read references/transition-template.md when maintaining the knowledge base. Read ecosystem-specific references when the repository uses those technologies. Use references/checklists/module-gate-record.md for every parent/module gate. If a reference is marked PARTIAL, NOT READY, NOT-COVERED or not verified for the exact target, do not extrapolate. Record the gap in the migration plan and stop any affected change until reliable evidence is available.
 
 ## Documentation evidence gate (mandatory, before code changes)
 
