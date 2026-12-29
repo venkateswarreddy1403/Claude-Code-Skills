@@ -22,6 +22,15 @@ Migrate:
 - Choose the narrowest required value. Use all only when test classes must be on the runtime classpath.
 - Review both spring-boot:run and spring-boot:start configuration.
 
+Maven example:
+
+```xml
+<configuration>
+    <testClasspath>dependencies</testClasspath>
+</configuration>
+```
+
+
 ## 2. Buildpack builder and run-image defaults
 
 Boot 4.2 changes the default Cloud Native Buildpacks builder:
