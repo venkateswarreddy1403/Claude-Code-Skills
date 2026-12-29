@@ -126,3 +126,23 @@ The following affected ranges and fixed OSS versions were checked against the in
 - CVE-2026-59466: https://spring.io/security/cve-2026-59466/
 
 **Important:** The route's selected patches (3.5.16 and 4.0.11/4.1.4/4.2.1) are at or beyond the relevant OSS fixed versions for these four Boot CVEs. This does not establish that an application is secure: inspect transitive Spring components, deployment mode, custom security and third-party dependencies, and check for later advisories.
+
+## Spring Kafka CVE-2026-59498 — individual advisory review
+
+**Severity:** LOW  
+**Published:** 2026-12-17  
+**Affected Spring for Apache Kafka versions:** 4.2.0; 4.1.0–4.1.3; 4.0.0–4.0.9.  
+**OSS fixed versions:** 4.2.1, 4.1.4, 4.0.10.  
+**Enterprise-only backports:** 4.2.0.1, 4.1.3.1, 4.0.9.1.
+
+The exception classifier used by DefaultErrorHandler and other error handlers could repeatedly traverse nested exception causes, producing exponential classification time. Affected applications require a listener failure with a deeply nested cause chain that can be influenced by attacker-controlled records. The work occurs on the consumer thread and can exceed max.poll.interval.ms, causing repeated group removal and partition rebalances.
+
+**Detection and action:**
+- Confirm the resolved Spring Kafka version, not only the Spring Boot version.
+- Review listeners that consume attacker-influenced records and wrap exceptions recursively.
+- Prefer preserving the root cause or wrapping once rather than building deeply nested cause chains.
+- If using a custom exception wrapper, consider classifying it explicitly as retryable only after reviewing the changed retry/recovery semantics. The advisory documents addRetryableExceptions() as one possible mitigation; it changes how nested causes are inspected and can affect whether a record is retried or recovered.
+
+**Validation:** Add a focused listener/error-handler test with a representative nested exception and verify classification latency, retry/backoff behavior and consumer liveness. Do not use an artificial timeout benchmark as a substitute for the actual handler integration test.
+
+**Official advisory:** https://spring.io/security/cve-2026-59498/
