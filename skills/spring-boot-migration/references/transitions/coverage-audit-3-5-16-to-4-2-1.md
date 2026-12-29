@@ -6,7 +6,7 @@
 **Weighted progress score:** **75.9%**  
 **Readiness:** PARTIAL — not migration-ready; do not interpret the score as migration success probability.
 
-This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 76.0% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
+This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 75.9% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
 
 ## 1. Weighted result
 
@@ -122,7 +122,15 @@ The 51 existing entries are curated migration-relevant changes, not a complete J
 | Individual Boot CVE advisories 59463–59466 | 4 | 4 | 0 |
 | Individual Spring Cloud CVE advisory affected-version reviews | 8 | 8 | 0 |
 | Individual Spring Kafka CVE advisory affected-version review | 1 | 1 | 0 |
-| Spring Cloud train/module compatibility baseline for Boot 4.2.1 | 1 | 1 | 0 |\n| Spring Security 7.1 and 7.2 compatibility/migration checks | 2 | 0 | 2 |\n| Spring Data 2026.0 and 2026.1 compatibility/migration checks | 2 | 0 | 2 |\n| Spring Batch 6.1 compatibility/migration checks | 1 | 0 | 1 |\n| Spring AMQP 4.1 and 4.2 compatibility/migration checks | 2 | 0 | 2 |\n| Spring Kafka 4.1 and 4.2 compatibility/migration checks | 2 | 0 | 2 |\n| Spring Integration 7.1 and 7.2 compatibility/migration checks | 2 | 0 | 2 |\n| Third-party vendor support matrix for integrations actually used | 1 | 0 | 1 |\n| **Total** | **61** | **49** | **12** |
+| Spring Cloud train/module compatibility baseline for Boot 4.2.1 | 1 | 1 | 0 |
+| Spring Security 7.1 and 7.2 compatibility/migration checks | 2 | 0 | 2 |
+| Spring Data 2026.0 and 2026.1 compatibility/migration checks | 2 | 0 | 2 |
+| Spring Batch 6.1 compatibility/migration checks | 1 | 0 | 1 |
+| Spring AMQP 4.1 and 4.2 compatibility/migration checks | 2 | 0 | 2 |
+| Spring Kafka 4.1 and 4.2 compatibility/migration checks | 2 | 0 | 2 |
+| Spring Integration 7.1 and 7.2 compatibility/migration checks | 2 | 0 | 2 |
+| Third-party vendor support matrix for integrations actually used | 1 | 0 | 1 |
+| **Total** | **61** | **49** | **12** |
 
 The 36 patch units mean each patch release has an indexed migration-sensitive summary and source link. They do not mean every GitHub issue in every patch was individually classified. The four Boot CVEs now have affected ranges, fixed OSS versions, enterprise-only backports and preconditions recorded in patch-notes-4-2.md. The eight Cloud CVEs and one Kafka CVE now have individual advisory summaries with affected/fixed component versions and exposure conditions recorded. The Cloud fixes are component-version fixes, not Boot version fixes. The portfolio and vendor compatibility matrix work remains incomplete; the 49/61 score includes those outstanding units rather than hiding them.
 
