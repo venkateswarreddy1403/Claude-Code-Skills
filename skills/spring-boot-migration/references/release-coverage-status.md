@@ -89,3 +89,8 @@ This is a curated migration inventory, not a complete API signature database. Th
 - https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes
 - https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes
 - https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.1-Release-Notes
+
+
+## Route-specific coverage audit
+
+For the scoped Spring Boot 3.5.16 → 4.2.1 route, see `transitions/coverage-audit-3-5-16-to-4-2-1.md`. The audit defines the current evidence state and blocking gaps. Its percentage is **NOT YET MEASURED** because the complete review-unit denominator has not yet been enumerated and counted. Do not repeat the earlier 55–60% estimate as a measured score. The 90–95% target is governed by the weighted acceptance rubric in `documentation-coverage.md`.
