@@ -6,7 +6,7 @@
 **Weighted progress score:** **97.9%**  
 **Readiness:** PARTIAL — not migration-ready; do not interpret the score as migration success probability.
 
-This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 97.3% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; two application-specific vendor-matrix units are excluded in this audit because no concrete application dependency graph was provided.
+This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 97.9% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; two application-specific vendor-matrix units are excluded in this audit because no concrete application dependency graph was provided.
 
 ## 1. Weighted result
 
