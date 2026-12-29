@@ -319,3 +319,31 @@ https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.1-Re
 - Boot 4.2 Jackson2JmxOperationResponseMapper: https://docs.spring.io/spring-boot/4.2/api/java/org/springframework/boot/actuate/endpoint/jmx/Jackson2JmxOperationResponseMapper.html
 
 **Important reconciliation:** Do not apply the sentence “deprecations from Spring Boot 4.0 have been removed” as a blanket statement for every API. The target Javadocs show that some APIs marked for removal in 4.2.0 remain in 4.2.1 (notably Jackson2JmxOperationResponseMapper), while other APIs are absent. The exact versioned Javadoc status above takes precedence for symbol-level migration decisions. The OperationMethod discrepancy remains explicitly unresolved pending compile-level verification.
+
+
+## Boot 4.0 deprecation inventory at the Boot 4.1.4 waypoint
+
+**Evidence:** SOURCE-VERIFIED by comparing the Boot 4.0 and Boot 4.1 versioned Javadoc deprecated lists, checked 2026-12-29. The selected intermediate target is Boot 4.1.4, whose Framework and Boot patch versions are taken from the route BOM.
+
+The Boot 4.1 release notes contain broad language about removing Boot 4.0 deprecations. The versioned Boot 4.1 Javadocs nevertheless continue to list the following APIs deprecated since 4.0, with their stated future removal versions. For migration decisions, the exact versioned API list is more actionable than a blanket release-note sentence.
+
+| Review unit | Boot 4.1.4 Javadoc status | Removal target shown by Javadoc | Action at the 4.1 waypoint |
+|---|---|---|---|
+| Legacy org.springframework.boot.env.EnvironmentPostProcessor | Still present and deprecated; replacement is org.springframework.boot.EnvironmentPostProcessor. | 4.2.0 | Keep the replacement import in code and service registrations. The legacy type is still present at 4.1; remove reliance before Boot 4.2. |
+| SessionProperties.determineTimeout(Supplier<Duration>) | Still present and deprecated; replacement is SessionTimeout. | 4.2.0 | Migrate custom session timeout resolution to SessionTimeout before moving to Boot 4.2. |
+| ZipkinWithOpenTelemetryTracingAutoConfiguration | Still present and deprecated. | 4.2.0 | Remove direct imports/exclusions and configure tracing through the supported Micrometer/OpenTelemetry path before Boot 4.2. |
+| WebMvcProperties.MatchingStrategy.ANT_PATH_MATCHER | Still present and deprecated; PATH_PATTERN_PARSER is the replacement. | 4.2.0 | Remove the Ant matcher selection before Boot 4.2; review route behavior rather than relying on the old strategy. |
+| HttpMessageConverters | Still present and deprecated; client/server converter customizers are replacements. | 4.2.0 | Migrate converter customization to ClientHttpMessageConvertersCustomizer and ServerHttpMessageConvertersCustomizer before Boot 4.2. |
+| Jackson2JmxOperationResponseMapper | Still present and deprecated; replacement is JacksonJmxOperationResponseMapper. | 4.2.0 | Prefer the Jackson 3 mapper in new code; the old type remains in the 4.1 API. |
+| Jackson2 integration family | Jackson2 auto-configuration, properties, endpoint mapper, JsonComponent/JsonMixin types, serializer/deserializer helpers and Jackson2Tester remain deprecated. | 4.3.0 | Plan the Jackson 3 migration separately; these are not Boot 4.1 removals. |
+| JettyVirtualThreadsWebServerFactoryCustomizer() constructor | Still present and deprecated in favor of the constructor accepting JettyServerProperties. | 4.3.0 | Use the constructor accepting JettyServerProperties in custom Jetty configuration. |
+| OutputCaptureRule | Still present and deprecated in favor of JUnit 5 OutputCaptureExtension. | No removal version stated in the Javadoc entry. | Migrate JUnit 4 Rule usage to the JUnit Jupiter extension; do not claim it was removed in 4.1. |
+| WebServerGracefulShutdownLifecycle.SMART_LIFECYCLE_PHASE | Still present and deprecated in favor of WebServerApplicationContext.GRACEFUL_SHUTDOWN_PHASE. | No removal version stated in the Javadoc entry. | Replace the constant in custom lifecycle ordering; the old constant remains in the 4.1 API. |
+| OperationMethod(Method, OperationType) constructor | Boot 4.0 release notes call it deprecated, but Boot 4.1 Javadocs still expose the two-argument constructor without a Deprecated marker and do not show the stated three-argument replacement. | Not stated consistently in the versioned Javadoc. | Record as a source discrepancy; do not automate a constructor replacement or claim it was removed. Verify the exact compile-time artifact and test custom endpoint infrastructure. |
+
+**Official sources:**
+- Boot 4.0 deprecated API list: https://docs.spring.io/spring-boot/4.0/api/java/deprecated-list.html
+- Boot 4.1 deprecated API list: https://docs.spring.io/spring-boot/4.1/api/java/deprecated-list.html
+- Boot 4.1 release notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes
+
+**Conclusion for the route:** The Boot 4.0 deprecated API inventory has now been checked at the Boot 4.1.4 waypoint. The Javadoc-listed APIs above remain present in 4.1.4; the ones marked for removal in 4.2.0 are handled separately in the Boot 4.2.1 reconciliation table above. The OperationMethod statement remains a documented source discrepancy, not a confirmed removal.
