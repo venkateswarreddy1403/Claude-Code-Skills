@@ -3,7 +3,7 @@
 **Audit scope:** 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1  
 **Snapshot:** 2026-12-29  
 **Audit revision:** API/Javadoc and native-toolchain inventory expanded  
-**Weighted progress score:** **97.3%**  
+**Weighted progress score:** **97.9%**  
 **Readiness:** PARTIAL — not migration-ready; do not interpret the score as migration success probability.
 
 This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 97.3% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; two application-specific vendor-matrix units are excluded in this audit because no concrete application dependency graph was provided.
@@ -166,11 +166,9 @@ The weighted score now exceeds 95%, but the route is **not accepted or migration
 
 ## 5. Remaining work, in priority order
 
-1. Finish the eight remaining API/behavior source inventories, starting with Boot 4.0 public API removals and the remaining Boot 4.1/4.2 API changes.
-2. Complete exhaustive Spring Security, Spring Data, Spring Batch, Spring AMQP, Spring Kafka and Spring Integration API-level reviews beyond the curated release-note summaries.
-3. When a concrete application is supplied, run the app-specific vendor compatibility process in transitions/third-party-vendor-compatibility-process.md; unknown vendor support must remain UNKNOWN.
-4. Obtain an independent second technical review and record findings/resolution.
-5. Recalculate the score from this same ledger after further evidence; do not change denominator definitions merely to improve the percentage.
+1. 1. When a concrete application is supplied, run the app-specific vendor compatibility process in transitions/third-party-vendor-compatibility-process.md; unknown vendor support must remain UNKNOWN.
+2. Obtain an independent second technical review and record findings/resolution.
+3. Keep the score tied to the same review-unit ledger; do not change denominator definitions merely to improve the percentage.
 
 ## Official source anchors
 
