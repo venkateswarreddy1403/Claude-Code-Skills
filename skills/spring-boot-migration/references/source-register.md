@@ -161,3 +161,13 @@ The Boot 4.1 ecosystem compatibility reference uses the 4.0.11 and 4.1.4 publish
 - Spring Cloud compatibility matrix: https://spring.io/projects/spring-cloud
 
 The 4.2 release/configuration/patch notes, exact BOM comparison, property appendix diff, build-plugin notes and ecosystem compatibility status are stored in `references/transitions/` and listed in `SKILL.md`.
+
+
+## API and behavior inventory expansion — 2026-12-29
+
+Added `transitions/api-and-behavior-migration-4x.md` from the official Spring Boot 4.1 and 4.2 release notes and Spring Framework 7.1 release notes. It records selected exact Boot API deprecations, AMQP starter/module split, Pulsar deprecation, forwarded-header and Tomcat property changes, and behavior changes requiring project tests. Framework 7.1 notes include the removal of `HandlerMappingIntrospector`, RestTemplate deprecation, converter changes, ProblemDetail behavior, multipart limits and other migration-sensitive changes.
+
+This is a curated migration inventory, not a complete API signature database. The Boot 4.0-deprecated API set removed in later releases and full patch/CVE review remain open. Sources:
+- https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes
+- https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes
+- https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.1-Release-Notes
