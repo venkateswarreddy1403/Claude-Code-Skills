@@ -8,7 +8,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills/spring-boot-migration/scripts/compare-configuration-metadata.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts/compare-configuration-metadata.py"
 METADATA = "META-INF/spring-configuration-metadata.json"
 
 
@@ -46,14 +46,13 @@ class MetadataComparisonTests(unittest.TestCase):
             target_cp.write_text(str(target_a), encoding="utf-8")
             output = root / "reports" / "comparison.csv"
             run = subprocess.run(
-                [sys.executable, str(SCRIPT), "--source-classpath", str(source_cp),
+                [sys.executable, "-S", str(SCRIPT), "--source-classpath", str(source_cp),
                  "--target-classpath", str(target_cp), "--output", str(output)],
                 text=True, capture_output=True, check=False,
             )
             self.assertEqual(run.returncode, 0, run.stderr)
             with output.open(encoding="utf-8-sig", newline="") as handle:
                 rows = {row["property"]: row for row in csv.DictReader(handle)}
-
             self.assertEqual(rows["demo.unchanged"]["status"], "UNCHANGED")
             self.assertEqual(rows["demo.changed"]["status"],
                              "SOURCE_TYPE_CHANGED+TYPE_CHANGED+DEFAULT_CHANGED")
@@ -72,7 +71,7 @@ class MetadataComparisonTests(unittest.TestCase):
             source_cp.write_text("", encoding="utf-8")
             target_cp.write_text("placeholder.jar", encoding="utf-8")
             run = subprocess.run(
-                [sys.executable, str(SCRIPT), "--source-classpath", str(source_cp),
+                [sys.executable, "-S", str(SCRIPT), "--source-classpath", str(source_cp),
                  "--target-classpath", str(target_cp), "--output", str(root / "out.csv")],
                 text=True, capture_output=True, check=False,
             )
