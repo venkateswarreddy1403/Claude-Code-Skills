@@ -77,14 +77,14 @@ Always read:
 8. references/configuration-property-migration.md
 9. references/dependency-and-bom-migration.md
 10. references/transitions/api-and-behavior-migration-4x.md for Boot 4.x and Framework 7.1 API/behavior changes
-10. references/spring-ecosystem-compatibility.md
-11. references/testing-and-runtime-validation.md
-12. references/maven-gradle-versioned-checklist.md
-13. references/maven-parent-first.md for Maven or references/gradle-workflow.md for Gradle
-14. references/module-gates.md
-15. references/checklists/pre-migration.md
-16. references/checklists/dependency-deprecation.md
-17. references/final-validation.md
+11. references/spring-ecosystem-compatibility.md
+12. references/testing-and-runtime-validation.md
+13. references/maven-gradle-versioned-checklist.md
+14. references/maven-parent-first.md for Maven or references/gradle-workflow.md for Gradle
+15. references/module-gates.md
+16. references/checklists/pre-migration.md
+17. references/checklists/dependency-deprecation.md
+18. references/final-validation.md
 
 Read references/transition-template.md when maintaining the knowledge base. Read ecosystem-specific references when the repository uses those technologies. Use references/checklists/module-gate-record.md for every parent/module gate. If a reference is marked PARTIAL, NOT READY, NOT-COVERED or not verified for the exact target, do not extrapolate. Record the gap in the migration plan and stop any affected change until reliable evidence is available.
 
