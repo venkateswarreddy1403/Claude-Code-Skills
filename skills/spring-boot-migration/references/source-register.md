@@ -131,3 +131,16 @@ Official Spring portfolio sources reviewed for Boot 4.0 ecosystem coverage on 20
 
 
 The official versioned application-properties appendices were retrieved and their HTML metadata confirmed Boot 3.5.16 and Boot 4.0.10. A key/default diff (134 added, 134 removed, 17 changed defaults) is stored in `transitions/property-appendix-diff-3-5-16-to-4-0-10.md`. The documentation itself notes that additional JARs can contribute properties, so this is not a complete application-specific effective property inventory.
+
+
+## Spring Boot 4.1 sources reviewed — 2026-12-29
+
+- Release notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes
+- Configuration changelog (4.0.7 → 4.1.0): https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Configuration-Changelog
+- System requirements (versioned docs currently identify 4.1.3): https://docs.spring.io/spring-boot/4.1/system-requirements.html
+- Spring gRPC 1.1 migration guide: https://github.com/spring-projects/spring-grpc/wiki/Spring-gRPC-1.1-Migration-Guide
+- Versioned application properties (4.1.3): https://docs.spring.io/spring-boot/4.1/appendix/application-properties/index.html
+- Exact Maven BOM 4.1.4: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.1.4/spring-boot-dependencies-4.1.4.pom
+- GitHub patch releases: https://github.com/spring-projects/spring-boot/releases?q=4.1
+
+Offline summaries and exact comparisons are stored under `references/transitions/` with the corresponding filenames listed in `SKILL.md` and `release-coverage-status.md`.
