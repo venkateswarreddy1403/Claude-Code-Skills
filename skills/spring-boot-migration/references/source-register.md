@@ -240,3 +240,22 @@ The symbol-by-symbol comparison and documented release-note/Javadoc discrepancie
 - The exact Java, Maven, Gradle, GraalVM and Native Build Tools matrix for Boot 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1 is stored in transitions/system-requirements-3-5-to-4-2.md.
 - GraalVM baseline: 22.3 → 25 → 25. Native Build Tools: 0.10.6 → 0.11.5 → 1.1.18.
 - Official versioned system-requirements pages are recorded in that matrix. No application build/native-image execution is claimed.
+
+
+## Spring portfolio release/migration sources reviewed — 2026-12-29
+
+| Project/version | Official source | Local summary |
+|---|---|---|
+| Spring Security 7.1 | https://docs.spring.io/spring-security/reference/7.1/whats-new.html | transitions/ecosystem-compatibility-4-0-to-4-1.md |
+| Spring Security 7.2 | https://docs.spring.io/spring-security/reference/7.2/whats-new.html | transitions/ecosystem-compatibility-4-1-to-4-2.md |
+| Spring Data 2026.0 | https://github.com/spring-projects/spring-data-commons/wiki/Spring-Data-2026.0-Release-Notes | transitions/ecosystem-compatibility-4-0-to-4-1.md |
+| Spring Data 2026.1 | https://github.com/spring-projects/spring-data-commons/wiki/Spring-Data-2026.1-Release-Notes | transitions/ecosystem-compatibility-4-1-to-4-2.md |
+| Spring Batch 6.1 | https://docs.spring.io/spring-batch/reference/6.1/whatsnew.html | transitions/ecosystem-compatibility-4-1-to-4-2.md |
+| Spring AMQP 4.1 | https://docs.spring.io/spring-amqp/reference/4.1/whats-new.html | transitions/ecosystem-compatibility-4-0-to-4-1.md |
+| Spring AMQP 4.2 | https://docs.spring.io/spring-amqp/reference/appendix/previous-whats-new/changes-in-4-2-since-4-1.html | transitions/ecosystem-compatibility-4-1-to-4-2.md |
+| Spring Kafka 4.1 | https://docs.spring.io/spring-kafka/reference/4.1/whats-new.html | transitions/ecosystem-compatibility-4-0-to-4-1.md |
+| Spring Kafka 4.2 | https://docs.spring.io/spring-kafka/reference/4.2/whats-new.html | transitions/ecosystem-compatibility-4-1-to-4-2.md |
+| Spring Integration 7.1 | https://docs.spring.io/spring-integration/reference/7.1/whats-new.html | transitions/ecosystem-compatibility-4-0-to-4-1.md |
+| Spring Integration 7.2 | https://docs.spring.io/spring-integration/reference/7.2/whats-new.html | transitions/ecosystem-compatibility-4-1-to-4-2.md |
+
+These sources were checked against the exact Boot-managed versions in the route BOM comparisons. They support version-specific compatibility summaries, not an exhaustive API signature diff or third-party vendor certification.
