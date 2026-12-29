@@ -10,8 +10,9 @@ The collection is weighted toward Java 17, Spring Boot, BFF development, microse
 skills/
   code-reviewer/
   java-spring-boot/
-  bff-microservices/
   spring-boot-testing/
+  spring-boot-migration/
+  bff-microservices/
   angular-typescript/
   playwright-e2e/
   creative-design/
@@ -42,8 +43,9 @@ THIRD_PARTY_NOTICES.md
 | Skill | Best used for |
 |---|---|
 | [Java / Spring Boot Engineering](skills/java-spring-boot/SKILL.md) | Java backend implementation, REST APIs, validation, persistence, configuration, compatibility |
-| [BFF / Microservices Engineering](skills/bff-microservices/SKILL.md) | Frontend-specific APIs, downstream service integration, Feign/WebClient, resilience and contracts |
+| [Spring Boot Migration](skills/spring-boot-migration/SKILL.md) | Offline-first Spring Boot version migrations, Maven parent-first and sequential module gates, compatibility and deprecation review |
 | [Spring Boot Testing](skills/spring-boot-testing/SKILL.md) | JUnit, Mockito, MVC tests, integration tests, downstream HTTP tests |
+| [BFF / Microservices Engineering](skills/bff-microservices/SKILL.md) | Frontend-specific APIs, downstream service integration, Feign/WebClient, resilience and contracts |
 | [Angular / TypeScript Engineering](skills/angular-typescript/SKILL.md) | Angular features, RxJS, API integration, Material MDC migration |
 | [Playwright E2E Testing](skills/playwright-e2e/SKILL.md) | TypeScript E2E, Cucumber BDD, multi-tab flows, stable assertions |
 | [Code Reviewer](skills/development/code-reviewer/SKILL.md) | Diff-first review with verified, severity-ranked findings |
@@ -55,7 +57,7 @@ THIRD_PARTY_NOTICES.md
 
 ### Stack compatibility notes
 
-The six aitmpl skills are mirrored in the same category-based folder layout used by the upstream catalog, with their original `SKILL.md` files and bundled resources. Their original technology focus is not identical to this repository's primary stack:
+The six aitmpl skills are mirrored in the same category-based folder layout used by the upstream catalog, with their original SKILL.md files and bundled resources. Their original technology focus is not identical to this repository's primary stack:
 
 - **Senior Backend** is oriented toward Node.js/Express, Go, Python, PostgreSQL, GraphQL and REST. For Java 17/Spring Boot implementation, use [Java / Spring Boot Engineering](skills/java-spring-boot/SKILL.md) as the primary guide and consult Senior Backend for general backend concepts.
 - **Senior Architect** lists React/Next.js, Node.js, mobile frameworks, PostgreSQL, GraphQL, Go and Python. Use its system-design methods, but validate technology decisions against the actual Java/Spring/Angular stack.
@@ -82,13 +84,13 @@ See [MCP setup and security notes](mcp/README.md). Context7 and Playwright are i
 
 ## Using the skills
 
-- **Claude Code:** copy a skill folder into `.claude/skills/` in a project or `~/.claude/skills/` for your user profile. Keep the folder name and `SKILL.md` together, including any bundled `references/`, `scripts/`, `agents/`, `assets/` and `eval-viewer/` directories.
-- **Other Agent Skills-compatible tools:** use the same `SKILL.md` folders where the client supports the Agent Skills format. Client-specific discovery paths may differ.
+- **Claude Code:** copy a skill folder into .claude/skills/ in a project or ~/.claude/skills/ for your user profile. Keep the folder name and SKILL.md together, including any bundled references/, scripts/, agents/, assets/ and eval-viewer/ directories.
+- **Other Agent Skills-compatible tools:** use the same SKILL.md folders where the client supports the Agent Skills format. Client-specific discovery paths may differ.
 - Read each skill before enabling it. Skills guide behavior; they do not install dependencies or execute themselves.
 
 ## Using the agents
 
-The Markdown files in `agents/` are Claude Code subagent definitions. Copy selected files into `.claude/agents/` for project scope or `~/.claude/agents/` for user scope. Other coding agents may require adapting the frontmatter and tool permissions.
+The Markdown files in agents/ are Claude Code subagent definitions. Copy selected files into .claude/agents/ for project scope or ~/.claude/agents/ for user scope. Other coding agents may require adapting the frontmatter and tool permissions.
 
 ## Curation principles
 
