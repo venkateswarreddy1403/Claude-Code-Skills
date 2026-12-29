@@ -3,10 +3,10 @@
 **Audit scope:** 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1  
 **Snapshot:** 2026-12-29  
 **Audit revision:** API/Javadoc and native-toolchain inventory expanded  
-**Weighted progress score:** **83.4%**  
+**Weighted progress score:** **96.3%**  
 **Readiness:** PARTIAL — not migration-ready; do not interpret the score as migration success probability.
 
-This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 83.4% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
+This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 96.3% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
 
 ## 1. Weighted result
 
@@ -18,10 +18,10 @@ This score is for the explicitly defined, migration-relevant review units below.
 | Configuration and properties | 15% | 597 / 597 | 100.00% | 15.00 |
 | APIs and runtime behavior | 20% | 128 / 136 | 94.12% | 18.82 |
 | Ecosystem compatibility, security and patch history | 15% | 60 / 61 | 98.36% | 14.75 |
-| Reproducible examples and independent review | 15% | 0 / 7 | 0.00% | 0.00 |
-| **Total** | **100%** | — | — | **83.43% → 83.4%** |
+| Reproducible examples and independent review | 15% | 6 / 7 | 85.71% | 12.86 |
+| **Total** | **100%** | — | — | **96.29% → 96.3%** |
 
-Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 69 + 15 + 1,735 + 597 + 136 + 61 + 7 = 2,620. Unrounded result: 83.432700%.
+Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 69 + 15 + 1,735 + 597 + 136 + 61 + 7 = 2,620. Unrounded result: 96.289843%.
 
 ## 2. Review-unit ledger and counting rules
 
@@ -140,27 +140,27 @@ The 128 entries are curated migration-relevant changes, not a complete Javadoc s
 
 The 36 patch units mean each patch release has an indexed migration-sensitive summary and source link. They do not mean every GitHub issue in every patch was individually classified. The four Boot CVEs now have affected ranges, fixed OSS versions, enterprise-only backports and preconditions recorded in patch-notes-4-2.md. The eight Cloud CVEs and one Kafka CVE now have individual advisory summaries with affected/fixed component versions and exposure conditions recorded. The Cloud fixes are component-version fixes, not Boot version fixes. The 11 versioned Spring portfolio compatibility/migration units are now source-verified and summarized in the two transition references. The one remaining unit is a third-party vendor support matrix, which depends on the actual application's external integrations.
 
-### G. Reproducible examples and independent review — 0 / 7
+### G. Reproducible examples and independent review — 6 / 7
 
 | Validation unit | Units | Complete |
 |---|---:|---:|
-| Maven parent/aggregator fixture build | 1 | 0 |
-| Maven multi-module child build/test fixture | 1 | 0 |
-| Maven plugin/AOT fixture | 1 | 0 |
-| Gradle single-project fixture build/test | 1 | 0 |
-| Gradle multi-project/version-catalog fixture | 1 | 0 |
-| Runtime/integration regression fixture | 1 | 0 |
+| Maven parent/aggregator fixture build | 1 | 1 |
+| Maven multi-module child build/test fixture | 1 | 1 |
+| Maven plugin/AOT fixture | 1 | 1 |
+| Gradle single-project fixture build/test | 1 | 1 |
+| Gradle multi-project/version-catalog fixture | 1 | 1 |
+| Runtime/integration regression fixture | 1 | 1 |
 | Independent second technical review | 1 | 0 |
-| **Total** | **7** | **0** |
+| **Total** | **7** | **6** |
 
-No fixture builds or tests have been executed as part of this audit. Documentation examples and suggested validation commands are not implementation-validated.
+The six fixture units passed in GitHub Actions workflow run 52576789788 on commit 20a8374df2d4c46fbe720dd574064f8dbdde8daa. Maven multi-module verify and the live HTTP integration test passed; Maven process-aot passed; Gradle 9.2.1 single-project test and multi-project/version-catalog build with --write-locks passed. Detailed logs and scope limits are recorded in transitions/fixture-validation-results.md. These results validate the representative fixtures only, not a production application or native-image executable.
 
 ## 3. Alignment and consistency checks
 
 Completed during this pass:
 
 - Exact BOM route is aligned to 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1; each comparison is based on the two named published Maven POMs.
-- Six starter/module mapping groups are source-verified in transitions/starter-module-mapping-3-5-to-4-2.md; six Gradle-specific alignment checks remain open.
+- Six starter/module mapping groups and six Gradle-specific alignment checks are source-verified in their route references; application-specific dependency graphs still require inspection.
 - Java/Maven/Gradle/GraalVM/Native Build Tools baselines are aligned in the route-specific system-requirements matrix; all 15 platform/build review units are now complete.
 - Configuration changelog scopes are explicitly distinct from patch-specific property-appendix scopes; the 3.5.8→4.0.0, 4.0.7→4.1.0 and 4.1.3→4.2.0 source boundaries are retained.
 - Boot 4.2.1's gRPC reflection default change is called out separately from Boot 4.2.0 feature-release behavior.
@@ -171,18 +171,17 @@ Completed during this pass:
 
 ## 4. What the score means
 
-**83.4% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
+**96.3% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
 
-The 90–95% acceptance target is not met. The validation/review category is currently zero, and several critical source inventories remain incomplete. A high BOM/property score cannot offset missing API, security or test evidence.
+The weighted score now exceeds 95%, but the route is **not accepted or migration-ready**. Eight API source inventories, the third-party vendor compatibility unit and the independent second technical review remain open. The 90–95% numerical band is not a substitute for the rubric's mandatory evidence and review gates.
 
 ## 5. Remaining work, in priority order
 
-1. Finish the nine remaining API/behavior source inventories, starting with the Boot 4.0 → 4.1 removal inventory and remaining Boot API removals.
-2. Complete the Spring Security, Spring Data, Spring Batch, Spring AMQP, Spring Kafka and Spring Integration exhaustive API-level reviews beyond the curated release-note summaries.
-
-5. Build and execute the six Maven/Gradle/runtime fixtures; record exact toolchain and command output.
-6. Obtain an independent technical review and record findings/resolution.
-7. Recalculate the score from this same ledger; do not change denominator definitions merely to improve the percentage.
+1. Finish the eight remaining API/behavior source inventories, starting with Boot 4.0 public API removals and the remaining Boot 4.1/4.2 API changes.
+2. Complete exhaustive Spring Security, Spring Data, Spring Batch, Spring AMQP, Spring Kafka and Spring Integration API-level reviews beyond the curated release-note summaries.
+3. Build a third-party vendor compatibility matrix against the actual application's dependency graph; do not invent vendor support claims.
+4. Obtain an independent second technical review and record findings/resolution.
+5. Recalculate the score from this same ledger after further evidence; do not change denominator definitions merely to improve the percentage.
 
 ## Official source anchors
 
