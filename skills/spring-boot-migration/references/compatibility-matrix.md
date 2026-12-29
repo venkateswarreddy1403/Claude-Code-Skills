@@ -55,3 +55,27 @@ Do not use this abbreviated table to validate a specific older 2.x/3.x patch. Co
 ## Official source
 
 https://docs.spring.io/spring-boot/system-requirements.html
+
+
+## Per-release compatibility capture requirements
+
+The table at the top of this file is a snapshot for Boot 4.2.0 and must not be generalized to earlier or later releases. For every supported feature line, maintain a separate row or linked version sheet with:
+- Java minimum and documented compatible range.
+- Required Spring Framework version.
+- Maven minimum and Gradle minimum/range.
+- Embedded servlet container versions and servlet API level.
+- Kotlin/Groovy versions where documented.
+- GraalVM/native-image and Native Build Tools requirements.
+- Maven/Gradle plugin compatibility.
+- Exact official source URL, section and checked date.
+
+Do not fill older release rows by extrapolating from the current system requirements page.
+
+## Project-level compatibility matrix
+
+For each actual dependency, record:
+
+| Component/artifact | Current version | Target managed version | Official compatibility evidence | Project build/test result | Outcome |
+|---|---|---|---|---|---|
+
+Keep official support and observed build success as separate columns. A successful resolution/build does not establish vendor support.
