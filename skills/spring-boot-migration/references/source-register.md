@@ -222,3 +222,14 @@ These individual advisories have now been reviewed for affected component ranges
 - Scope captured locally: migration from Framework 6.2; platform baseline changes; removed APIs; breaking behavior; deprecations; JSpecify/null-safety; Jackson 3; HTTP client, JMS, JPA, SpEL, testing and resource-hint changes.
 - The migration-oriented 25-unit summary is in transitions/api-and-behavior-migration-4x.md.
 - Evidence label: SOURCE-VERIFIED. The local reference is an original concise summary, not a full verbatim copy or complete Javadoc signature diff.
+
+
+## Versioned Spring Boot API deprecation inventories reviewed — 2026-12-29
+
+| Source | URL | Review scope |
+|---|---|---|
+| Spring Boot 4.0 Javadoc deprecated list | https://docs.spring.io/spring-boot/4.0/api/java/deprecated-list.html | Boot 4.0 deprecation baseline. |
+| Spring Boot 4.1 Javadoc deprecated list | https://docs.spring.io/spring-boot/4.1/api/java/deprecated-list.html | Intermediate status and for-removal version metadata. |
+| Spring Boot 4.2 Javadoc deprecated list | https://docs.spring.io/spring-boot/4.2/api/java/deprecated-list.html | Target Boot 4.2.1 symbol presence/deprecation cross-check. |
+
+The symbol-by-symbol comparison and documented release-note/Javadoc discrepancies are in transitions/api-and-behavior-migration-4x.md. Javadoc presence/absence is recorded separately from runtime or application-level implementation validation.
