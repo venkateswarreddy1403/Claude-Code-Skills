@@ -70,6 +70,33 @@ Do not confuse this removal with `PropertiesLauncher`. The Boot 4.0 Gradle packa
 
 The Boot 4.0 Gradle plugin continues to provide `bootJar` and `bootWar`, and the regular executable archive workflow remains available. Review archive classifiers, WAR deployment, provided dependencies and custom layer configuration separately.
 
+## 3.1. Additional Maven plugin reference comparisons
+
+The following versioned Maven plugin reference pages were compared for 3.5.16 and 4.0.10:
+
+- `run.html`: no documented goal-parameter heading differences found.
+- `build-info.html`: no documented goal-parameter heading differences found.
+- `goals.html`: the listed goal set and descriptions are the same in the compared pages.
+- `integration-tests.html`: `spring-boot:start` / `spring-boot:stop` parameter headings remain the same, including `useTestClasspath`.
+- `aot.html`: `process-aot` and `process-test-aot` parameter headings/default output directories remain the same in the compared pages.
+- `build-image.html`: `loaderImplementation` is removed from the Boot 4.0 reference.
+- `packaging.html`: launch-script/executable/classic-loader parameters are removed; `includeOptional` default changes true → false.
+- `using.html`: Boot 4.0 adds documentation for customizing repackage execution and specifying the main class; these are additional guidance sections, not a removal of the existing plugin workflow.
+
+## 3.2. Gradle public task API comparison
+
+The versioned Gradle API references were compared for `BootJar`, `BootWar` and `BootBuildImage`:
+
+| API | Boot 3.5 | Boot 4.0 | Migration action |
+|---|---|---|---|
+| `BootJar.launchScript(...)` | Present | Removed | Remove custom launch-script DSL. |
+| `BootJar.getLaunchScript()` | Present | Removed | Remove code that reads the launch-script configuration from a task. |
+| `BootWar.launchScript(...)` | Present | Removed | Remove custom launch-script DSL from WAR packaging. |
+| `BootWar.getLaunchScript()` | Present | Removed | Remove code that reads the launch-script configuration from a task. |
+| `BootBuildImage` public methods in the compared API summary | No additions/removals detected | Same | No change detected in the compared public method list; still check exact task properties used by the build. |
+
+Additional versioned Gradle guide comparisons found the same documented task/configuration sections for `packaging-oci-image`, `running`, `integrating-with-actuator`, `publishing`, `aot`, `managing-dependencies` and `reacting`, apart from the Gradle minimum-version and Native Build Tools version changes already documented above. The Gradle `packaging.html` page no longer includes the “Making an Archive Fully Executable” feature section.
+
 ## 4. Maven AOT and native tests
 
 The Boot 3.5.16 and 4.0.10 Maven AOT references document the same main goals and the same core parameter names/default output directories for `process-aot` and `process-test-aot`.
