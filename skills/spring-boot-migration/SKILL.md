@@ -258,6 +258,7 @@ Stop and ask for a decision when:
 - references/transitions/starter-module-mapping-3-5-to-4-2.md — Boot 4.0/4.1/4.2 starter and module mapping.
 - references/transitions/gradle-dependency-alignment-3-5-to-4-2.md — six Gradle dependency alignment checks.
 - references/transitions/fixture-validation-results.md — successful Maven/Gradle fixture CI results and validation boundaries.
+- references/transitions/third-party-vendor-compatibility-process.md — application-specific vendor dependency assessment workflow.
 - references/releases-2x.md, releases-3x.md, releases-4x.md — feature-line context.
 - references/transitions/ — transition-specific migration notes and official links.
 - references/maven-parent-first.md — Maven parent/aggregator gate.
