@@ -125,3 +125,89 @@ The Spring Cloud compatibility table lists the 2025.1.x release train for Boot 4
 - Spring Integration 7.1 What's New: https://docs.spring.io/spring-integration/reference/7.1/whats-new.html
 - Spring Security 7.1 Migration: https://docs.spring.io/spring-security/reference/7.1/migration/
 - Spring Cloud compatibility: https://spring.io/projects/spring-cloud
+
+
+## 12. Source-verified Spring Security 7.1 changes
+
+**Managed version:** 7.1.4 in the Boot 4.1.4 BOM.  
+**Official sources:**  
+- https://docs.spring.io/spring-security/reference/7.1/whats-new.html
+- https://docs.spring.io/spring-security/reference/7.1/migration/index.html
+
+The 7.1 What's New page adds the following migration-relevant capabilities:
+
+| Area | Change | Project review / validation |
+|---|---|---|
+| IP-based authorization | New InetAddressMatcher. | Review IP-based request matching and trusted-proxy address handling; test IPv4/IPv6, CIDR/range and spoofed forwarded addresses as relevant. |
+| Composable MFA | AllRequiredFactorsAuthorizationManager.anyOf and ConditionalAuthorizationManager. | Review factor-composition logic and access rules; test each allowed factor combination and denied incomplete combinations. |
+| Programmatic MFA | when and withWhen conditions for AuthorizationManagerFactories.multiFactor(). | Verify the condition order and factor authorities in existing custom authorization managers. |
+| WebAuthn/MFA | MultiFactorCondition.WEBAUTHN_REGISTERED for conditionally requiring MFA for registered WebAuthn users. | Test registered and unregistered users, enrollment transitions and fallback authentication. |
+| CORS preflight | PreFlightRequestFilter support. | Review filter-chain ordering; verify OPTIONS preflight requests do not require credentials but actual requests remain protected. |
+| OAuth2 opaque token | RestClientOpaqueTokenIntrospector added. | Replace custom RestTemplate-based introspection only after validating endpoint URI, client authentication, timeouts, error handling and response mapping. |
+| WWW-Authenticate | charset is included in the WWW-Authenticate header. | Update exact-header tests and any clients/proxies that compare the full header string. |
+| WebAuthn events | Authentication event publishing added for WebAuthn. | Review audit/event listeners and ensure event handling is idempotent and does not leak credential details. |
+
+The 7.1 migration index points to the Security 7 migration path, including the Jackson 2 → Jackson 3 transition. It instructs applications to start from the latest compatible Boot 4.0 patch before the Security 7 update. For Boot 4.1, use the 7.1 patch managed by the Boot BOM and re-check servlet/reactive feature-specific migration sections.
+
+## 13. Source-verified Spring Data 2026.0 changes
+
+**Managed version:** 2026.0.4 in the Boot 4.1.4 BOM.  
+**Official source:** https://github.com/spring-projects/spring-data-commons/wiki/Spring-Data-2026.0-Release-Notes
+
+| Module | Change | Project review / validation |
+|---|---|---|
+| Data Commons | Type-safe PropertyPath and PropertyReference APIs. | Prefer method references for new property-path code; compile custom sort/query builders and Kotlin property references. |
+| Projection discovery | Projection parameter types require explicit @ProjectedPayload opt-in; the release train initially logs non-annotated usage to ease migration. | Annotate projection interfaces/types or the parameter as documented; run controller and projection integration tests. Do not depend on the temporary warning after the next train. |
+| JDBC/R2DBC | Aggregate-root upsert can use one dialect-specific statement when the root identifier is already known. | Test each production dialect. Optimistic locking via @Version is not applied to this upsert path; do not use it where version checks are required. SQL Server may require IDENTITY_INSERT. |
+| MongoDB | MongoOperations.bulkWrite supports mixed insert/update/delete operations across multiple collections on MongoDB 8.0+, or one collection on older server versions. | Gate multi-collection use on MongoDB server version and test ordered/unordered semantics and partial failures. |
+| Redis | Annotation-driven Pub/Sub listener endpoints and compare-and-set operations for SET/DEL are added. | Review listener-container auto-configuration to avoid duplicate containers; test subscription lifecycle and atomic compare/update behavior. |
+| Redis cache | Option to use FLUSHDB for RedisCacheManager.resetCaches(). | Check Redis ACL permissions and whether cache reset is allowed to clear the entire logical database; prefer targeted deletion where required. |
+| Jedis | Spring Data Redis uses UnifiedJedis, RedisClient and RedisClusterClient by default instead of older Jedis/JedisCluster types. | Update constructors and custom connection-factory code. UnifiedJedis manages pool state, transactions and pipelines internally; test connection lifecycle, transaction and pipeline behavior. |
+
+The release train contains store-specific module versions (Commons 4.1, JPA/Relational/Redis 4.1, MongoDB 5.1, Neo4j 8.1, Elasticsearch 6.1 and related modules). Review only the modules the application actually uses, but do not treat the train as a single API surface.
+
+## 14. Source-verified Spring AMQP 4.1 changes
+
+**Managed version:** 4.1.4 in the Boot 4.1.4 BOM.  
+**Official source:** https://docs.spring.io/spring-amqp/reference/4.1/whats-new.html
+
+Spring AMQP 4.1 adds the generic AMQP 1.0 client module, spring-amqp-client, for applications using AMQP 1.0 without RabbitMQ-specific APIs. This is distinct from RabbitMQ AMQP 0-9-1 and the RabbitMQ-specific AMQP 1.0 client. Boot 4.1's managed RabbitMQ Streams support and SSL-bundle integration are separate again.
+
+Validation:
+- Confirm protocol and client implementation from the broker/application configuration, not merely the dependency name.
+- Test connection authentication, TLS/SSL bundles, connection recovery, listener acknowledgement, retry and message conversion.
+- Ensure only the intended client module is present; do not mix generic AMQP 1.0 and RabbitMQ-specific client APIs accidentally.
+
+## 15. Source-verified Spring Kafka 4.1 changes
+
+**Managed version:** 4.1.4 in the Boot 4.1.4 BOM.  
+**Official source:** https://docs.spring.io/spring-kafka/reference/4.1/whats-new.html
+
+| Area | Change | Project review / validation |
+|---|---|---|
+| Listener acknowledgement | @KafkaListener gains listener-level ackMode, with SpEL/property placeholder support. | Test per-listener overrides against the container factory's default and verify commit timing. |
+| Share consumers | Boolean explicit-share-ack setting is replaced by ShareAckMode (EXPLICIT, MANUAL, IMPLICIT); old method remains deprecated. | Migrate custom configuration and test acknowledgement, lock renewal and recovery paths. |
+| Share consumer commits | syncShareCommits controls sync vs async acknowledgement commits; sync is default. | Test throughput vs durability expectations and shutdown behavior before opting into async commits. |
+| Share consumer recovery | Poll-level and listener-level error handling can ACCEPT, RELEASE or REJECT. | Test corrupt/undeserializable records and custom recoverer decisions. |
+| Lifecycle | Share-consumer stopping, stopped and failed-to-start events are published. | Update lifecycle listeners and ensure event handling is idempotent. |
+| Retry topics | sameIntervalTopicReuseStrategy default changes to SINGLE_TOPIC. | Review topic naming, retry-topic provisioning, retention and consumer-group behavior. |
+| Kafka Streams | Native DLQ handlers and group-protocol configuration are added. | Test dead-letter destination resolution, exception handlers and broker support for the selected protocol. |
+| Batch error handling | FailedBatchProcessor adds BackOffFunction and reset-state controls; resetStateOnExceptionChange defaults false for batch processing. | Set true only if matching FailedRecordProcessor behavior is intended; test exception classification and retry state. |
+| KafkaAdmin | clusterIdRetryInterval defaults to five minutes after a failed cluster-id lookup. | Set Duration.ZERO only when the old every-call retry behavior is deliberately required; test startup when the broker is unavailable. |
+
+## 16. Source-verified Spring Integration 7.1 changes
+
+**Managed version:** 7.1.4 in the Boot 4.1.4 BOM.  
+**Official source:** https://docs.spring.io/spring-integration/reference/7.1/whats-new.html
+
+| Area | Change | Project review / validation |
+|---|---|---|
+| CloudEvents | New CloudEvents support. | Check module coordinates and payload/header mapping for the CloudEvents version in use. |
+| gRPC | New spring-integration-grpc module. | Review generated stubs, channel lifecycle, TLS and error mapping. |
+| Transformer | MessageTransformingHandler.requiresReply cannot be modified; setRequiresReply throws UnsupportedOperationException. | Remove runtime mutation of this flag and test transformer output/reply behavior. |
+| Test utilities | TestUtils.getPropertyValue with Class argument is deprecated; generic return type is added to the Object overload. | Update tests and helper wrappers to avoid raw casts. |
+| Redis | RedisMessageStore removal uses GETDEL rather than GET + UNLINK by default on Redis 6.2+. A Redis Java DSL factory is added. | Verify Redis server version and ACL command permissions; test atomic removal and message-store cleanup. |
+| HTTP | RestTemplate-based outbound endpoint configuration is deprecated in favor of RestClient. | Plan a RestClient migration and re-test timeouts, proxy, error handling and message mapping. |
+| MQTT v5 | Custom converter invocation order changes to align with Spring Messaging converter contract. | Update custom converters that relied on the reversed method-call order and test inbound/outbound mapping. |
+
+**Evidence boundary:** These are official release-note changes and migration checks, not an exhaustive Javadoc/API diff or a claim that the application's custom integrations have been validated.
