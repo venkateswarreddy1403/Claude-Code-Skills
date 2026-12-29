@@ -120,6 +120,33 @@ dependencyManagement {
 
 Official announcement: https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released
 
+### 8.1 Spring Cloud 2026.0.1 security and module notes
+
+The official 2026.0.1 announcement also lists security fixes. Review the linked advisories and the application's exposure before selecting the Cloud patch:
+
+| Area | Advisory | Required review |
+|---|---|---|
+| Spring Cloud Commons | CVE-2026-123883: environment key allow-list not applied to the Spring Cloud Bus busenv endpoint | Review Bus exposure, environment-key allow-list configuration and authorization. |
+| Spring Cloud Config | CVE-2026-59447: webhook signature validation bypass when the monitor endpoint path is customized | Review customized monitor paths and webhook signature verification. |
+| Spring Cloud Config | CVE-2026-59453: log injection | Review untrusted input in Config Server logging and log consumers. |
+| Spring Cloud Gateway | CVE-2026-123901: LocalResponseCache may expose response data to other clients | Review cache keying, shared-cache behavior and sensitive response caching. |
+| Spring Cloud Gateway | CVE-2026-59461: forwarded-header injection through Host header | Review trusted proxy configuration and Host/forwarded-header handling. |
+| Spring Cloud Gateway | CVE-2026-59482: privileged-user information exposure | Review privileged endpoint access and information disclosure. |
+| Spring Cloud Gateway | CVE-2026-59486: path traversal with gRPC | Review gRPC route matching, path normalization and gateway exposure. |
+| Spring Cloud Gateway | CVE-2026-59487: denial of service through excessive memory use | Review request size/rate controls and gateway resource limits. |
+
+This table summarizes the official release announcement only. Follow each linked CVE advisory for affected versions, severity, exploitability and remediation; do not infer exposure from the title alone.
+
+Official release: https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released
+
+### 8.2 Spring Kafka 4.2.1 security and patch note
+
+Spring for Apache Kafka 4.2.1 (2026-12-24) fixes CVE-2026-59498. The official announcement describes a denial-of-service risk in exception-cause classification: repeated traversal of deeply nested causes could grow exponentially and stall a consumer thread. The fix makes cause traversal linear.
+
+**Project check:** Applications using Spring Kafka error handlers should review the advisory's affected-version range, inspect custom exception cause construction and retry/error-handler behavior, and upgrade to a fixed release. Do not assume all Kafka consumers are equally exposed.
+
+Official announcement: https://spring.io/blog/2026/12/24/spring-kafka-4/
+
 ## 9. Validation checklist
 
 - [ ] RestTemplate/TestRestTemplate support is migrated to RestClient/RestTestClient or explicitly accepted as deprecated.
