@@ -51,7 +51,7 @@ One unit is one required official source artifact for this route, not one URL me
 
 The 4.0.10 → 4.1.3 and 4.1.3 → 4.2.0 property-appendix files contain summary counts, not a complete row-level appendix diff; they are therefore not counted as complete source captures. Framework 7.0 and 7.1 release-note sources have now both been reviewed and summarized; a third-party vendor compatibility matrix remains outstanding. Vendor-specific compatibility can only be finalized for an application's actual integrations.
 
-### B. Platform and build requirements — 12 / 15
+### B. Platform and build requirements — 15 / 15
 
 One unit is one requirement type checked for one of the three transition stages (3.5→4.0, 4.0→4.1, 4.1→4.2).
 
@@ -170,8 +170,8 @@ The 90–95% acceptance target is not met. The validation/review category is cur
 
 ## 5. Remaining work, in priority order
 
-1. Finish the 12 API/behavior source inventories, starting with Boot 4.0 deprecation removals and Framework 7.0/7.1.
-2. Review all eight Spring Cloud advisories and the Spring Kafka advisory individually; add affected/fixed ranges and project preconditions.
+1. Finish the nine remaining API/behavior source inventories, starting with the Boot 4.0 → 4.1 removal inventory and remaining Boot API removals.
+2. Complete the Spring Security, Spring Data, Spring Batch, Spring AMQP, Spring Kafka and Spring Integration compatibility/migration reviews.
 3. Expand the two later property-appendix comparisons into row-level added/removed/default-change records.
 4. Complete the six starter/module mapping groups and Gradle dependency-alignment checks.
 5. Build and execute the six Maven/Gradle/runtime fixtures; record exact toolchain and command output.
