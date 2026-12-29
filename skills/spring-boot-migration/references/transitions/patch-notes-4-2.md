@@ -49,6 +49,48 @@ The 4.2.1 release updates, among others:
 
 Use bom-diff-4-1-4-to-4-2-1.md for the complete managed dependency delta.
 
+### Security advisories addressed in 4.2.1
+
+The official Spring Boot 4.2.1 announcement dated 2026-12-17 lists these CVEs as addressed:
+
+| CVE | Affected area | Migration/security action |
+|---|---|---|
+| CVE-2026-59463 | Anonymous WebFlux Actuator request could expose values under `when-authorized` | Review Actuator endpoint exposure and authorization configuration; upgrade to a fixed patch. |
+| CVE-2026-59464 | Spring Boot Cloud Foundry JWT header allowed unauthenticated log injection | Review Cloud Foundry deployment and JWT/header processing; upgrade to a fixed patch. |
+| CVE-2026-59465 | Servlet-based gRPC matcher could leak state across application contexts and disable CSRF for a non-gRPC endpoint at the same path in another context | Review servlet gRPC security matchers, context paths and CSRF rules; test multi-context deployments. |
+| CVE-2026-59466 | Spring Session cookie could lack the Secure flag when deployed as a WAR | Review WAR deployments, session cookie settings and HTTPS termination; verify Secure is present in the emitted cookie. |
+
+These are release-announcement summaries, not full vulnerability advisories. For each CVE, inspect the linked official advisory for affected versions, severity, exploit preconditions and any workaround before assessing exposure.
+
+Official announcement: https://spring.io/blog/2026/12/17/spring-boot-4-2-1-available-now/
+
+### Additional 4.2.1 fixes requiring targeted regression tests
+
+The official v4.2.1 GitHub release record lists the following additional fixes. These are not all new migration instructions; include the tests only when the corresponding feature is used.
+
+| Area | Fix recorded in v4.2.1 | Suggested regression test |
+|---|---|---|
+| In-memory HTTP exchange repository | Reversing an active repository no longer leaves existing entries in the old order | Verify actuator HTTP exchange ordering if the repository is used. |
+| Property loading | Escaped property keys with whitespace are handled correctly | Test escaped keys in properties/config-tree inputs. |
+| Stack traces | Standard stack trace printer no longer truncates at certain length boundaries | Test long exception output in log/diagnostic pipelines. |
+| Couchbase | Auto-configured templates honor a user-defined TranslationService | Verify custom translation/conversion behavior. |
+| MessageSource | List syntax for spring.messages.basename no longer incorrectly causes auto-configuration to back off; context-classloader behavior corrected | Test multiple message bundles and application/test classloaders. |
+| JPA/Hibernate | EntityManagerFactoryBuilder uses the DataSource passed to it for auto-commit handling rather than always the primary DataSource | Test multiple DataSources and transaction/DDL behavior. |
+| OAuth2 client | OAuth2ClientProperties remain available when a custom ReactiveClientRegistrationRepository is supplied | Test custom reactive registration repository plus property-based client configuration. |
+| Properties migrator | Additional Boot 4 renamed properties are now migrated | Re-run migration diagnostics; remove temporary migrator after resolving all findings. |
+| OpenTelemetry | A timeout of zero no longer causes a long-overflow ArithmeticException | Test zero timeout semantics and exporter startup. |
+| Binding restrictions | Bindable.withAnnotations preserves bind restrictions | Test configuration binding with validation/allowed-field constraints. |
+| Maven plugin | StopMojo closes the file resource after reading the password | Check plugin execution in CI and credential-file lifecycle. |
+| Jetty | server.jetty.max-connections applies to reactive Jetty and SSL | Test connection cap with the actual server mode and TLS. |
+| Resource chain | A custom ResourceHandlerRegistrationCustomizer no longer creates a NoUniqueBeanDefinitionException with an auto-configured resource chain | Test custom resource handler plus resource chain startup. |
+| MongoDB | Database names are encoded correctly in connection strings and empty options are avoided | Test database names containing reserved characters and URI option combinations. |
+| Docker Compose | Port mapping selection handles multiple protocols; MySQL and ClickHouse database names in JDBC URLs are encoded | Test compose services with multiple protocols and special characters in database names. |
+| AMQP 1.0 | URI values are decoded when no port is specified | Test AMQP 1.0 connection URI parsing with omitted port and escaped values. |
+| Caffeine | Async cache mode uses an AsyncCacheLoader bean | Test async cache wiring and loader invocation. |
+| OAuth/observability | OpenTelemetry exporter timeout and user-defined reactive registration repository scenarios are fixed | Run focused startup and integration tests with the project's actual beans. |
+
+Official issue-level release record: https://github.com/spring-projects/spring-boot/releases/tag/v4.2.1
+
 ## Required patch validation
 
 - [ ] Explicitly enable gRPC reflection if required.

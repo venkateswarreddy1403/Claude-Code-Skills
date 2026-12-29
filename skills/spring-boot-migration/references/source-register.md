@@ -161,3 +161,29 @@ The Boot 4.1 ecosystem compatibility reference uses the 4.0.11 and 4.1.4 publish
 - Spring Cloud compatibility matrix: https://spring.io/projects/spring-cloud
 
 The 4.2 release/configuration/patch notes, exact BOM comparison, property appendix diff, build-plugin notes and ecosystem compatibility status are stored in `references/transitions/` and listed in `SKILL.md`.
+
+
+## Fresh 4.2.1 patch/security and Spring Cloud compatibility sources — 2026-12-29
+
+- Spring Boot 4.2.1 release announcement (2026-12-17), including 78 fixes and the four CVEs addressed: https://spring.io/blog/2026/12/17/spring-boot-4-2-1-available-now/
+- Spring Cloud 2026.0.1 release announcement (2026-12-18), explicitly based on Spring Boot 4.2.1 and listing the included modules and BOM coordinates: https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released
+- Spring for Apache Kafka 4.2.1 release announcement (2026-12-24), including CVE-2026-59498 and dependency upgrades: https://spring.io/blog/2026/12/24/spring-kafka-4/
+- Current Spring project release mapping page: https://spring.io/projects/
+
+The earlier statement that no Spring Cloud train was listed for Boot 4.2.x is superseded for Boot 4.2.1 by the 2026.0.1 announcement. Keep patch-level qualification: do not assume the same Cloud compatibility for every Boot 4.2 patch without checking the official matrix/release mapping.
+
+## API and behavior inventory expansion — 2026-12-29
+
+Added `transitions/api-and-behavior-migration-4x.md` from the official Spring Boot 4.1 and 4.2 release notes and Spring Framework 7.1 release notes. It records selected exact Boot API deprecations, AMQP starter/module split, Pulsar deprecation, forwarded-header and Tomcat property changes, and behavior changes requiring project tests. Framework 7.1 notes include the removal of `HandlerMappingIntrospector`, RestTemplate deprecation, converter changes, ProblemDetail behavior, multipart limits and other migration-sensitive changes.
+
+This is a curated migration inventory, not a complete API signature database. The Boot 4.0-deprecated API set removed in later releases and full patch/CVE review remain open. Sources:
+- https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes
+- https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes
+- https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.1-Release-Notes
+
+
+## Route-specific audit and coverage scoring
+
+- The 3.5.16 → 4.2.1 route audit is maintained in `transitions/coverage-audit-3-5-16-to-4-2-1.md`.
+- The weighted scoring method and 90–95% acceptance criteria are defined in `documentation-coverage.md`.
+- Current route score is NOT YET MEASURED; no percentage should be published until review units are enumerated, counted and independently checked.

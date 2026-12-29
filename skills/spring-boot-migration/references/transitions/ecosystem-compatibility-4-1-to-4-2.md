@@ -86,16 +86,66 @@ Boot manages Spring Data 2026.1.1. Review the Spring Data 2026.1 release notes f
 - MongoDB stored UUID/numeric representations and custom conversions.
 - Redis cache/listener behavior.
 
-## 8. Spring Cloud compatibility is not yet confirmed
+## 8. Spring Cloud 2026.0.1 compatibility with Boot 4.2.1
 
-**Official source:** https://spring.io/projects/spring-cloud
+**Status:** SOURCE-VERIFIED for the Spring Cloud 2026.0.1 release train and Spring Boot 4.2.1, based on the official release announcement dated 2026-12-18.
 
-The current official Spring Cloud compatibility table retrieved on 2026-12-29 lists:
-- Spring Cloud 2025.1.x for Boot 4.0.x.
-- Spring Cloud 2025.1.x for Boot 4.1.x starting with 2025.1.2.
-- It does not list a Spring Cloud release train compatible with Boot 4.2.x.
+The Spring Cloud 2026.0.1 announcement explicitly states that this train is based on Spring Boot 4.2.1. It includes Spring Cloud Commons, Config, Consul, Function, Gateway, Kubernetes, Netflix, OpenFeign, Stream, Vault and Zookeeper modules at 5.1.1, with the release-train BOM at 2026.0.1.
 
-Therefore, if the application uses Spring Cloud, treat Boot 4.2 compatibility as **NOT-COVERED / STOP FOR VERIFICATION** until Spring Cloud publishes an updated official compatibility matrix. Do not assume 2026.0.x is compatible merely because it is the latest Cloud train.
+Maven BOM:
+```xml
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.cloud</groupId>
+      <artifactId>spring-cloud-dependencies</artifactId>
+      <version>2026.0.1</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
+```
+
+Gradle with the Spring dependency-management plugin:
+```groovy
+dependencyManagement {
+  imports {
+    mavenBom 'org.springframework.cloud:spring-cloud-dependencies:2026.0.1'
+  }
+}
+```
+
+**Migration rule:** For Boot 4.2.1, use the Spring Cloud 2026.0.1 train as the documented compatible baseline. Do not assume every Cloud module or third-party integration is automatically safe: inspect the actual modules used, review their 2026.0.1 release notes and security advisories, and run integration tests. For Boot 4.2.0 or another patch, verify the exact matrix and compatibility policy instead of extrapolating from 4.2.1.
+
+Official announcement: https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released
+
+### 8.1 Spring Cloud 2026.0.1 security and module notes
+
+The official 2026.0.1 announcement also lists security fixes. Review the linked advisories and the application's exposure before selecting the Cloud patch:
+
+| Area | Advisory | Required review |
+|---|---|---|
+| Spring Cloud Commons | CVE-2026-123883: environment key allow-list not applied to the Spring Cloud Bus busenv endpoint | Review Bus exposure, environment-key allow-list configuration and authorization. |
+| Spring Cloud Config | CVE-2026-59447: webhook signature validation bypass when the monitor endpoint path is customized | Review customized monitor paths and webhook signature verification. |
+| Spring Cloud Config | CVE-2026-59453: log injection | Review untrusted input in Config Server logging and log consumers. |
+| Spring Cloud Gateway | CVE-2026-123901: LocalResponseCache may expose response data to other clients | Review cache keying, shared-cache behavior and sensitive response caching. |
+| Spring Cloud Gateway | CVE-2026-59461: forwarded-header injection through Host header | Review trusted proxy configuration and Host/forwarded-header handling. |
+| Spring Cloud Gateway | CVE-2026-59482: privileged-user information exposure | Review privileged endpoint access and information disclosure. |
+| Spring Cloud Gateway | CVE-2026-59486: path traversal with gRPC | Review gRPC route matching, path normalization and gateway exposure. |
+| Spring Cloud Gateway | CVE-2026-59487: denial of service through excessive memory use | Review request size/rate controls and gateway resource limits. |
+
+This table summarizes the official release announcement only. Follow each linked CVE advisory for affected versions, severity, exploitability and remediation; do not infer exposure from the title alone.
+
+Official release: https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released
+
+### 8.2 Spring Kafka 4.2.1 security and patch note
+
+Spring for Apache Kafka 4.2.1 (2026-12-24) fixes CVE-2026-59498. The official announcement describes a denial-of-service risk in exception-cause classification: repeated traversal of deeply nested causes could grow exponentially and stall a consumer thread. The fix makes cause traversal linear.
+
+**Project check:** Applications using Spring Kafka error handlers should review the advisory's affected-version range, inspect custom exception cause construction and retry/error-handler behavior, and upgrade to a fixed release. Do not assume all Kafka consumers are equally exposed.
+
+Official announcement: https://spring.io/blog/2026/12/24/spring-kafka-4/
 
 ## 9. Validation checklist
 
@@ -116,7 +166,7 @@ Therefore, if the application uses Spring Cloud, treat Boot 4.2 compatibility as
 ## 10. Evidence limitations
 
 - **SOURCE-VERIFIED:** exact managed versions are from the published Boot 4.1.4 and 4.2.1 BOMs; major changes are from Boot 4.2 release notes and official Spring Cloud compatibility page retrieved 2026-12-29.
-- **NOT-COVERED:** official Spring Cloud compatibility for Boot 4.2.x was not listed in the current matrix.
+- **SOURCE-VERIFIED:** Spring Cloud 2026.0.1 is based on Spring Boot 4.2.1. Exact compatibility for other Boot 4.2 patch versions must be checked independently.
 - **NOT-YET-VERIFIED:** full API-level migration inventories for every Spring Security 7.2, Data 2026.1, Batch 6.1, AMQP 4.2, Kafka 4.2 and Integration 7.2 change.
 - **IMPLEMENTATION-VALIDATED:** no application-specific code, data migration or integration test is claimed.
 

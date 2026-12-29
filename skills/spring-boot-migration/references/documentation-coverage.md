@@ -100,3 +100,37 @@ A release line can be marked **MIGRATION-READY** only when every required source
 ## Maintenance rule
 
 For each release refresh: review official notes and relevant patch notes; compare requirements and BOM; update transition guides and compatibility matrices; run link/internal-reference checks; validate examples; update snapshot dates only for facts rechecked. The agent must read coverage status before making changes. Any material NOT-COVERED topic blocks the affected migration decision.
+
+## 90–95% coverage target: measurable acceptance rubric
+
+The target percentage applies to the explicitly scoped migration route (for example, Spring Boot 3.5.x → 4.2.x), not to every historical Boot release in the repository. Do not combine a narrow route score with unrelated 2.x/3.x release coverage.
+
+### Build the denominator first
+
+For the selected route, create a finite checklist of source-backed review units before calculating a percentage. A review unit is one required source section, dependency coordinate change, property change, API/behavior change, build-plugin behavior, patch/security advisory, or validation example. Split large tables into individually checkable units; do not count a 100-row BOM as one item. Deduplicate repeated facts across documents.
+
+### Score by category
+
+| Category | Weight | What counts as complete |
+|---|---:|---|
+| Official source inventory and provenance | 10% | Required official sources identified, captured or summarized, versioned, dated and linked to exact sections. |
+| Release/platform/build requirements | 10% | GA/patch scope, Java, Framework, Maven/Gradle, plugins, wrappers and native/AOT requirements checked. |
+| Dependencies, BOM and starters | 15% | Exact source/target managed coordinates, added/removed/changed dependencies, starter/module moves and overrides checked. |
+| Configuration and properties | 15% | Added/renamed/deprecated/removed keys, defaults, types, environment mapping and behavior reviewed. |
+| APIs and runtime behavior | 20% | Relevant class/member/package changes, removals, defaults, behavior changes and migration actions captured. |
+| Ecosystem, security and patch history | 15% | Used Spring portfolio/third-party integrations checked; relevant patch notes and security advisories reviewed. |
+| Reproducible examples and independent review | 15% | Maven and Gradle examples/build fixtures executed on stated versions; results recorded; second technical review completed. |
+
+Within each category, calculate completed review units divided by applicable review units. Apply the category weight to that ratio and sum the weighted category scores. Exclude a unit only when its NOT-APPLICABLE rationale is documented. NOT-COVERED and NOT-YET-VERIFIED units remain in the denominator and score zero.
+
+### Conditions for reporting 90–95%
+
+- The route, source/target patch versions, retrieval date and denominator are published in a coverage audit file.
+- The weighted score is at least 90%, and each critical category (dependencies, configuration, APIs/behavior, ecosystem/security) is at least 85%.
+- Every mandatory breaking change, security advisory, dependency/starter move and removed API/property is covered, regardless of the aggregate score.
+- No unresolved high-risk compatibility question is hidden by averaging.
+- Maven and Gradle examples are validated separately when both build systems are in scope; an untested build system cannot be described as implementation-validated.
+- A second technical review is recorded.
+- Coverage percentage is explicitly documentation coverage. It is not a probability that a real application will migrate successfully.
+
+Do not estimate the score from document count, lines of Markdown, number of links or model confidence. If the inventory has not been enumerated and counted, report NOT YET MEASURED rather than a percentage.

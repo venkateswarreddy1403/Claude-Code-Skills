@@ -22,8 +22,8 @@
 | 3.4 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review full release/patch notes, BOM, plugins and property changes. |
 | 3.5 | releases-3x.md, transitions/3x-minor-lines.md, transitions/3-5-to-4-0.md, transitions/3-5-to-4-0-detailed-inventory.md, transitions/config-property-diff-3-4-6-to-3-5-0.md, transitions/patch-notes-3-5.md, transitions/bom-diff-3-5-16-to-4-0-11.md, transitions/build-plugin-diff-3-5-to-4-0.md | PARTIAL | Captured 3.5.0 property changelog, 3.5.0–3.5.16 patch index and 3.5.16 → 4.0.11 BOM/build-plugin comparison. Still need full patch issue/security detail and complete ecosystem compatibility. |
 | 4.0 | releases-4x.md, transitions/3-5-to-4-0.md, transitions/3-5-to-4-0-detailed-inventory.md, transitions/config-property-diff-3-5-8-to-4-0-0.md, transitions/property-appendix-diff-3-5-16-to-4-0-10.md, transitions/bom-diff-3-5-16-to-4-0-11.md, transitions/release-notes-4-0.md, transitions/patch-notes-4-0.md, transitions/build-plugin-diff-3-5-to-4-0.md, transitions/ecosystem-compatibility-3-5-to-4-0.md | PARTIAL | Captured official 4.0 migration/configuration/release notes, 3.5.16 → 4.0.11 BOM, 3.5.16 → 4.0.10 property appendix, patch index and selected plugin APIs. Still need application-classpath metadata, full issue/security review and broader ecosystem matrices. |
-| 4.1 | releases-4x.md, transitions/4-0-to-4-1.md, transitions/release-notes-4-1.md, transitions/patch-notes-4-1.md, transitions/config-property-diff-4-0-7-to-4-1-0.md, transitions/property-appendix-diff-4-0-10-to-4-1-3.md, transitions/bom-diff-4-0-11-to-4-1-4.md, transitions/build-plugin-diff-4-0-to-4-1.md, transitions/spring-grpc-1-0-to-1-1.md, transitions/ecosystem-compatibility-4-0-to-4-1.md | PARTIAL | Captured 4.1.0 release/configuration notes, 4.1.0–4.1.4 patch index, exact BOM/property appendix diffs, build-plugin changes and gRPC 1.1 migration. Full portfolio API inventories, complete patch issue/security review and build/test validation remain. |
-| 4.2 | releases-4x.md, transitions/4-1-to-4-2.md, transitions/release-notes-4-2.md, transitions/patch-notes-4-2.md, transitions/config-property-diff-4-1-3-to-4-2-0.md, transitions/property-appendix-diff-4-1-3-to-4-2-0.md, transitions/bom-diff-4-1-4-to-4-2-1.md, transitions/build-plugin-diff-4-1-to-4-2.md, transitions/ecosystem-compatibility-4-1-to-4-2.md | PARTIAL | Captured 4.2.0 release/configuration notes, 4.2.1 patch notes, exact BOM/property appendix diffs and build-plugin/ecosystem checks. Current Spring Cloud matrix does not list Boot 4.2.x compatibility; verify before migration. Full portfolio API and build validation remain. |
+| 4.1 | releases-4x.md, transitions/api-and-behavior-migration-4x.md, transitions/4-0-to-4-1.md, transitions/release-notes-4-1.md, transitions/patch-notes-4-1.md, transitions/config-property-diff-4-0-7-to-4-1-0.md, transitions/property-appendix-diff-4-0-10-to-4-1-3.md, transitions/bom-diff-4-0-11-to-4-1-4.md, transitions/build-plugin-diff-4-0-to-4-1.md, transitions/spring-grpc-1-0-to-1-1.md, transitions/ecosystem-compatibility-4-0-to-4-1.md | PARTIAL | Captured 4.1.0 release/configuration notes, 4.1.0–4.1.4 patch index, exact BOM/property appendix diffs, build-plugin changes and gRPC 1.1 migration. Full portfolio API inventories, complete patch issue/security review and build/test validation remain. |
+| 4.2 | releases-4x.md, transitions/api-and-behavior-migration-4x.md, transitions/4-1-to-4-2.md, transitions/release-notes-4-2.md, transitions/patch-notes-4-2.md, transitions/config-property-diff-4-1-3-to-4-2-0.md, transitions/property-appendix-diff-4-1-3-to-4-2-0.md, transitions/bom-diff-4-1-4-to-4-2-1.md, transitions/build-plugin-diff-4-1-to-4-2.md, transitions/ecosystem-compatibility-4-1-to-4-2.md | PARTIAL | Captured 4.2.0 release/configuration notes, 4.2.1 patch notes, exact BOM/property appendix diffs and build-plugin/ecosystem checks. Spring Cloud 2026.0.1 is documented as based on Boot 4.2.1; verify exact patch/module compatibility. Added a source-verified but curated API/behavior inventory for Boot 4.1/4.2 and Framework 7.1. Full Boot 4.0 deprecation-removal enumeration, complete portfolio API inventories, patch/security review and reproducible build/test validation remain. |
 
 ## What this status means
 
@@ -61,7 +61,7 @@ No full feature line is being declared MIGRATION-READY at this snapshot. This is
 - Compared versioned property appendices for 4.1.3 and 4.2.0.
 - Compared published Maven BOMs for 4.1.4 and 4.2.1.
 - Added Maven/Gradle plugin and curated ecosystem compatibility notes.
-- Identified a hard compatibility gap: the current official Spring Cloud matrix retrieved 2026-12-29 does not list a Boot 4.2.x-compatible train. Stop and verify this before migrating an application that uses Spring Cloud.
+- Updated the compatibility evidence: Spring Cloud 2026.0.1 (released 2026-12-18) explicitly states it is based on Spring Boot 4.2.1. Exact compatibility for other Boot 4.2 patches and individual Cloud modules still requires checking.
 - Remaining: complete portfolio API inventories, patch/security review, exact app classpath checks and reproducible build/test validation.
 
 ## Completion workflow
@@ -79,3 +79,18 @@ For each release line:
 ## Migration-agent rule
 
 If the user's source-to-target route includes a NOT-COVERED line, do not perform migration edits that depend on that line's undocumented behavior. If the route includes a PARTIAL line, inspect the actual project and block only the affected migration decisions that rely on missing evidence; do not claim the route is fully evidenced. Explain the limitation and the exact missing documentation needed.
+
+
+## API and behavior inventory expansion — 2026-12-29
+
+Added `transitions/api-and-behavior-migration-4x.md` from the official Spring Boot 4.1 and 4.2 release notes and Spring Framework 7.1 release notes. It records selected exact Boot API deprecations, AMQP starter/module split, Pulsar deprecation, forwarded-header and Tomcat property changes, and behavior changes requiring project tests. Framework 7.1 notes include the removal of `HandlerMappingIntrospector`, RestTemplate deprecation, converter changes, ProblemDetail behavior, multipart limits and other migration-sensitive changes.
+
+This is a curated migration inventory, not a complete API signature database. The Boot 4.0-deprecated API set removed in later releases and full patch/CVE review remain open. Sources:
+- https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes
+- https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes
+- https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.1-Release-Notes
+
+
+## Route-specific coverage audit
+
+For the scoped Spring Boot 3.5.16 → 4.2.1 route, see `transitions/coverage-audit-3-5-16-to-4-2-1.md`. The audit defines the current evidence state and blocking gaps. Its percentage is **NOT YET MEASURED** because the complete review-unit denominator has not yet been enumerated and counted. Do not repeat the earlier 55–60% estimate as a measured score. The 90–95% target is governed by the weighted acceptance rubric in `documentation-coverage.md`.
