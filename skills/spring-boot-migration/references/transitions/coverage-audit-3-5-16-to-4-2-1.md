@@ -3,29 +3,29 @@
 **Audit scope:** 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1  
 **Snapshot:** 2026-12-29  
 **Audit revision:** API/Javadoc and native-toolchain inventory expanded  
-**Weighted progress score:** **79.8%**  
+**Weighted progress score:** **82.6%**  
 **Readiness:** PARTIAL — not migration-ready; do not interpret the score as migration success probability.
 
-This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 79.8% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
+This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 82.6% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
 
 ## 1. Weighted result
 
 | Category | Weight | Complete / denominator | Category coverage | Weighted contribution |
 |---|---:|---:|---:|---:|
-| Official source inventory and provenance | 10% | 50 / 53 | 94.34% | 9.43 |
+| Official source inventory and provenance | 10% | 61 / 64 | 95.31% | 9.53 |
 | Platform and build requirements | 10% | 15 / 15 | 100.00% | 10.00 |
 | Dependencies, BOM, starters and Gradle alignment | 15% | 1,723 / 1,735 | 99.31% | 14.90 |
 | Configuration and properties | 15% | 591 / 597 | 98.99% | 14.85 |
 | APIs and runtime behavior | 20% | 117 / 126 | 92.86% | 18.57 |
-| Ecosystem compatibility, security and patch history | 15% | 49 / 61 | 80.33% | 12.05 |
+| Ecosystem compatibility, security and patch history | 15% | 60 / 61 | 98.36% | 14.75 |
 | Reproducible examples and independent review | 15% | 0 / 7 | 0.00% | 0.00 |
-| **Total** | **100%** | — | — | **79.80% → 79.8%** |
+| **Total** | **100%** | — | — | **82.60% → 82.6%** |
 
-Calculation: sum(category weight × completed units ÷ applicable units). Unrounded result: 79.800071%.
+Calculation: sum(category weight × completed units ÷ applicable units). Unrounded result: 82.602277%.
 
 ## 2. Review-unit ledger and counting rules
 
-### A. Official source inventory and provenance — 50 / 53
+### A. Official source inventory and provenance — 61 / 64
 
 One unit is one required official source artifact for this route, not one URL mention.
 
@@ -46,8 +46,14 @@ One unit is one required official source artifact for this route, not one URL me
 | Individual Spring Kafka CVE advisory | 1 | 1 | 0 |
 | Individual Boot security advisories CVE-2026-59463 through 59466 | 4 | 4 | 0 |
 | Versioned Boot API deprecated lists (4.0, 4.1, 4.2) | 3 | 3 | 0 |
+| Spring Security What's New source pages (7.1, 7.2) | 2 | 2 | 0 |
+| Spring Data release notes (2026.0, 2026.1) | 2 | 2 | 0 |
+| Spring Batch 6.1 What's New/release source | 1 | 1 | 0 |
+| Spring AMQP What's New source pages (4.1, 4.2) | 2 | 2 | 0 |
+| Spring Kafka What's New source pages (4.1, 4.2) | 2 | 2 | 0 |
+| Spring Integration What's New source pages (7.1, 7.2) | 2 | 2 | 0 |
 | Third-party vendor support-matrix source set | 1 | 0 | 1 |
-| **Total** | **53** | **50** | **3** |
+| **Total** | **64** | **61** | **3** |
 
 The 4.0.10 → 4.1.3 and 4.1.3 → 4.2.0 property-appendix files contain summary counts, not a complete row-level appendix diff; they are therefore not counted as complete source captures. Framework 7.0 and 7.1 release-note sources have now both been reviewed and summarized; a third-party vendor compatibility matrix remains outstanding. Vendor-specific compatibility can only be finalized for an application's actual integrations.
 
@@ -114,7 +120,7 @@ Nine additional source inventories remain uncompleted:
 
 The 117 entries are curated migration-relevant changes, not a complete Javadoc signature diff. Missing symbols must not be assumed unchanged.
 
-### F. Ecosystem compatibility, security and patch history — 49 / 61
+### F. Ecosystem compatibility, security and patch history — 60 / 61
 
 | Review-unit family | Units | Complete | Remaining |
 |---|---:|---:|---|
@@ -123,16 +129,16 @@ The 117 entries are curated migration-relevant changes, not a complete Javadoc s
 | Individual Spring Cloud CVE advisory affected-version reviews | 8 | 8 | 0 |
 | Individual Spring Kafka CVE advisory affected-version review | 1 | 1 | 0 |
 | Spring Cloud train/module compatibility baseline for Boot 4.2.1 | 1 | 1 | 0 |
-| Spring Security 7.1 and 7.2 compatibility/migration checks | 2 | 0 | 2 |
-| Spring Data 2026.0 and 2026.1 compatibility/migration checks | 2 | 0 | 2 |
-| Spring Batch 6.1 compatibility/migration checks | 1 | 0 | 1 |
-| Spring AMQP 4.1 and 4.2 compatibility/migration checks | 2 | 0 | 2 |
-| Spring Kafka 4.1 and 4.2 compatibility/migration checks | 2 | 0 | 2 |
-| Spring Integration 7.1 and 7.2 compatibility/migration checks | 2 | 0 | 2 |
+| Spring Security 7.1 and 7.2 compatibility/migration checks | 2 | 2 | 0 |
+| Spring Data 2026.0 and 2026.1 compatibility/migration checks | 2 | 2 | 0 |
+| Spring Batch 6.1 compatibility/migration checks | 1 | 1 | 0 |
+| Spring AMQP 4.1 and 4.2 compatibility/migration checks | 2 | 2 | 0 |
+| Spring Kafka 4.1 and 4.2 compatibility/migration checks | 2 | 2 | 0 |
+| Spring Integration 7.1 and 7.2 compatibility/migration checks | 2 | 2 | 0 |
 | Third-party vendor support matrix for integrations actually used | 1 | 0 | 1 |
-| **Total** | **61** | **49** | **12** |
+| **Total** | **61** | **60** | **1** |
 
-The 36 patch units mean each patch release has an indexed migration-sensitive summary and source link. They do not mean every GitHub issue in every patch was individually classified. The four Boot CVEs now have affected ranges, fixed OSS versions, enterprise-only backports and preconditions recorded in patch-notes-4-2.md. The eight Cloud CVEs and one Kafka CVE now have individual advisory summaries with affected/fixed component versions and exposure conditions recorded. The Cloud fixes are component-version fixes, not Boot version fixes. The portfolio and vendor compatibility matrix work remains incomplete; the 49/61 score includes those outstanding units rather than hiding them.
+The 36 patch units mean each patch release has an indexed migration-sensitive summary and source link. They do not mean every GitHub issue in every patch was individually classified. The four Boot CVEs now have affected ranges, fixed OSS versions, enterprise-only backports and preconditions recorded in patch-notes-4-2.md. The eight Cloud CVEs and one Kafka CVE now have individual advisory summaries with affected/fixed component versions and exposure conditions recorded. The Cloud fixes are component-version fixes, not Boot version fixes. The 11 versioned Spring portfolio compatibility/migration units are now source-verified and summarized in the two transition references. The one remaining unit is a third-party vendor support matrix, which depends on the actual application's external integrations.
 
 ### G. Reproducible examples and independent review — 0 / 7
 
@@ -164,7 +170,7 @@ Completed during this pass:
 
 ## 4. What the score means
 
-**79.8% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
+**82.6% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
 
 The 90–95% acceptance target is not met. The validation/review category is currently zero, and several critical source inventories remain incomplete. A high BOM/property score cannot offset missing API, security or test evidence.
 
