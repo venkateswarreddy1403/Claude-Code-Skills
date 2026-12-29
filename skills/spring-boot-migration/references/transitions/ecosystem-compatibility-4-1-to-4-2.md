@@ -181,3 +181,30 @@ Official announcement: https://spring.io/blog/2026/12/24/spring-kafka-4/
 - Spring AMQP 4.2: https://github.com/spring-projects/spring-amqp/releases/tag/v4.2.1
 - Spring Kafka 4.2: https://github.com/spring-projects/spring-kafka/releases/tag/v4.2.1
 - Spring Integration 7.2: https://github.com/spring-projects/spring-integration/releases/tag/v7.2.1
+
+## Individual Spring Cloud security advisories — checked 2026-12-29
+
+Spring Cloud 2026.0.1 is explicitly based on Spring Boot 4.2.1 and updates the Spring Cloud modules listed in its announcement to 5.1.1. The eight advisories below were individually checked. The affected ranges are component versions, not Spring Boot versions; use the resolved Spring Cloud component version from the application's dependency graph.
+
+| CVE | Component | Severity | Affected component versions | OSS fixed version(s) | Enterprise-only backports | Exposure condition / action |
+|---|---|---|---|---|---|---|
+| CVE-2026-123883 | Spring Cloud Commons | High | 5.1.0; 5.0.3–5.0.5; 4.3.4; 4.2.7; 3.1.11 | 5.1.1; 5.0.6 | 5.1.0.1; 5.0.5.1; 4.3.5; 4.2.8; 3.1.12 | Spring Cloud Bus busenv endpoint did not apply the environment key allow-list. If upgrade is blocked, authenticate and authorize busenv/busrefresh and expose only required actuator endpoints. |
+| CVE-2026-59447 | Spring Cloud Config | Medium | 5.1.0; 5.0.5–5.0.7; 4.3.5–4.3.6; 4.2.9–4.2.10; 3.1.15–3.1.16 | 5.1.1; 5.0.8 | 5.1.0.1; 5.0.7.1; 4.3.7; 4.2.11; 3.1.17 | Webhook signature validation is bypassed when the monitor endpoint path is customized. Review both current and legacy monitor path properties and verify unsigned requests receive HTTP 403. |
+| CVE-2026-59453 | Spring Cloud Config | Medium | 5.1.0; 5.0.0–5.0.7; 4.3.0–4.3.6; 4.0.0–4.2.10; 3.1.0–3.1.16 | 5.1.1; 5.0.8 | 5.1.0.1; 5.0.7.1; 4.3.7; 4.2.11; 3.1.17 | Unsanitized application/profile/label request parameters can forge log entries. Upgrade; verify log output and ensure untrusted values are safely encoded. |
+| CVE-2026-123901 | Spring Cloud Gateway | Medium | 5.1.0; 5.0.0–5.0.5; 4.3.0–4.3.7; 4.0.0–4.2.11 | 5.1.1; 5.0.6 | 5.1.0.1; 5.0.5.1; 4.3.8; 4.2.12 | LocalResponseCache may return one client's cached response to another. If upgrade is blocked, disable route/global local response caching for client-specific responses or send Cache-Control: no-store. |
+| CVE-2026-59461 | Spring Cloud Gateway | Medium | 5.1.0; 5.0.0–5.0.5; 4.3.0–4.3.7; 4.0.0–4.2.11; 3.1.0–3.1.15 | 5.1.1; 5.0.6 | 5.1.0.1; 5.0.5.1; 4.3.8; 4.2.12; 3.1.16 | Host-header delimiters can inject Forwarded parameters despite trusted-proxies. Review trusted edge and backend reliance on Forwarded; do not treat trusted-proxies alone as sufficient before the fix. |
+| CVE-2026-59482 | Spring Cloud Gateway | Medium | 5.1.0; 5.0.0–5.0.5; 4.3.0–4.3.7; 4.0.0–4.2.11; 3.1.0–3.1.15 | 5.1.1; 5.0.6 | 5.1.0.1; 5.0.5.1; 4.3.8; 4.2.12; 3.1.16 | Sensitive information may be exposed to privileged users only when the Gateway actuator endpoint is exposed and enabled. Upgrade or disable/restrict that endpoint. |
+| CVE-2026-59486 | Spring Cloud Gateway | High | 5.1.0; 5.0.3–5.0.5; 4.3.6–4.3.7; 4.2.10–4.2.11; 3.1.14–3.1.15 | 5.1.1; 5.0.6 | 5.1.0.1; 5.0.5.1; 4.3.8; 4.2.12; 3.1.16 | JsonToGrpcGatewayFilterFactory did not fully validate proto descriptor resource locations. Review use of this filter and restrict descriptor resources to approved locations. |
+| CVE-2026-59487 | Spring Cloud Gateway | Medium | 5.1.0; 5.0.0–5.0.5; 4.3.0–4.3.7; 4.0.0–4.2.11; 3.1.0–3.1.15 | 5.1.1; 5.0.6 | 5.1.0.1; 5.0.5.1; 4.3.8; 4.2.12; 3.1.16 | Response-body rewriting can allow excessive memory use when proxying attacker-influenced upstream responses. Review response rewrite filters and upstream trust boundaries. |
+
+**Official individual advisory sources:**
+- https://spring.io/security/cve-2026-123883/
+- https://spring.io/security/cve-2026-59447/
+- https://spring.io/security/cve-2026-59453/
+- https://spring.io/security/cve-2026-123901/
+- https://spring.io/security/cve-2026-59461/
+- https://spring.io/security/cve-2026-59482/
+- https://spring.io/security/cve-2026-59486/
+- https://spring.io/security/cve-2026-59487/
+
+**Route interpretation:** The selected Spring Cloud 2026.0.1 train uses component version 5.1.1 for the listed modules, which is the OSS fixed version for these eight advisories. This alignment is directly announced for Boot 4.2.1 only. Do not infer compatibility with other Boot 4.2 patches or other Cloud trains. Confirm the actual resolved component version and the modules used by the application.
