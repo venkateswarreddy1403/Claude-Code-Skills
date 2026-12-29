@@ -2,30 +2,30 @@
 
 **Audit scope:** 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1  
 **Snapshot:** 2026-12-29  
-**Audit revision:** Itemized review-unit baseline, post-PR-7 main updates  
-**Weighted progress score:** **75.9%**  
+**Audit revision:** Itemized review-unit baseline, Framework 7.0 inventory added  
+**Weighted progress score:** **77.0%**  
 **Readiness:** PARTIAL — not migration-ready; do not interpret the score as migration success probability.
 
-This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 75.9% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
+This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 77.0% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
 
 ## 1. Weighted result
 
 | Category | Weight | Complete / denominator | Category coverage | Weighted contribution |
 |---|---:|---:|---:|---:|
-| Official source inventory and provenance | 10% | 46 / 50 | 92.00% | 9.20 |
+| Official source inventory and provenance | 10% | 47 / 50 | 94.00% | 9.40 |
 | Platform and build requirements | 10% | 12 / 15 | 80.00% | 8.00 |
 | Dependencies, BOM, starters and Gradle alignment | 15% | 1,723 / 1,735 | 99.31% | 14.90 |
 | Configuration and properties | 15% | 591 / 597 | 98.99% | 14.85 |
-| APIs and runtime behavior | 20% | 66 / 78 | 84.62% | 16.92 |
+| APIs and runtime behavior | 20% | 91 / 102 | 89.22% | 17.84 |
 | Ecosystem compatibility, security and patch history | 15% | 49 / 61 | 80.33% | 12.05 |
 | Reproducible examples and independent review | 15% | 0 / 7 | 0.00% | 0.00 |
-| **Total** | **100%** | — | — | **75.92% → 75.9%** |
+| **Total** | **100%** | — | — | **77.04% → 77.0%** |
 
-Calculation: sum(category weight × completed units ÷ applicable units). Unrounded result: 75.917757%.
+Calculation: sum(category weight × completed units ÷ applicable units). Unrounded result: 77.037817%.
 
 ## 2. Review-unit ledger and counting rules
 
-### A. Official source inventory and provenance — 46 / 50
+### A. Official source inventory and provenance — 47 / 50
 
 One unit is one required official source artifact for this route, not one URL mention.
 
@@ -39,7 +39,7 @@ One unit is one required official source artifact for this route, not one URL me
 | Property-appendix transition comparisons | 3 | 1 | 2 |
 | Maven plugin versioned source references, two endpoints per transition | 6 | 6 | 0 |
 | Gradle plugin versioned source references, two endpoints per transition | 6 | 6 | 0 |
-| Framework 7.0 and 7.1 release/migration source sets | 2 | 1 | 1 |
+| Framework 7.0 and 7.1 release/migration source sets | 2 | 2 | 0 |
 | Spring Cloud compatibility source for the selected Boot 4.2.1 baseline | 1 | 1 | 0 |
 | Individual Spring Cloud CVE advisories listed in the 2026.0.1 train announcement | 8 | 8 | 0 |
 | Spring Kafka 4.2.1 release source | 1 | 1 | 0 |
@@ -48,7 +48,7 @@ One unit is one required official source artifact for this route, not one URL me
 | Third-party vendor support-matrix source set | 1 | 0 | 1 |
 | **Total** | **50** | **46** | **4** |
 
-The 4.0.10 → 4.1.3 and 4.1.3 → 4.2.0 property-appendix files contain summary counts, not a complete row-level appendix diff; they are therefore not counted as complete source captures. Framework 7.0's full release/migration source set and a third-party vendor compatibility matrix remain outstanding. Vendor-specific compatibility can only be finalized for an application's actual integrations.
+The 4.0.10 → 4.1.3 and 4.1.3 → 4.2.0 property-appendix files contain summary counts, not a complete row-level appendix diff; they are therefore not counted as complete source captures. Framework 7.0 and 7.1 release-note sources have now both been reviewed and summarized; a third-party vendor compatibility matrix remains outstanding. Vendor-specific compatibility can only be finalized for an application's actual integrations.
 
 ### B. Platform and build requirements — 12 / 15
 
@@ -95,16 +95,15 @@ The exact official configuration-changelog table entries captured locally are:
 
 **Remaining:** six exact-patch appendix reconciliation units: added keys, removed keys and changed defaults for each of the two later appendix transitions (4.0.10→4.1.3 and 4.1.3→4.2.0). Existing files currently expose summary counts for those comparisons rather than full change rows. The 3.5.16→4.0.10 appendix diff is captured separately and is not counted as a substitute for the later transitions.
 
-### E. APIs and runtime behavior — 66 / 78
+### E. APIs and runtime behavior — 91 / 102
 
-The API/behavior reference currently contains 66 distinct table-row change units (51 previously inventoried rows plus 15 newly added Boot 4.2 rows) across Boot 4.1, Boot 4.2, Framework 7.1, properties and runtime behavior.
+The API/behavior reference currently contains 91 distinct table-row change units (66 previously inventoried rows plus 25 newly added Framework 7.0 rows) across Boot 4.1, Boot 4.2, Framework 7.0/7.1, properties and runtime behavior.
 
-Twelve additional source inventories remain uncompleted:
+Eleven additional source inventories remain uncompleted:
 
 1. Boot 4.0 deprecations removed in 4.1 — exact class/member/property inventory.
 2. Boot 4.0 deprecations removed in 4.2 — exact class/member/property inventory.
 3. Boot 4.0 public API removals and package moves beyond the curated migration guide.
-4. Spring Framework 7.0 API and behavior changes.
 5. Complete Framework 7.1 API/deprecation inventory.
 6. Boot 4.1 public API additions/removals beyond the summarized release notes.
 7. Boot 4.2 public API additions/removals beyond the summarized release notes.
@@ -114,7 +113,7 @@ Twelve additional source inventories remain uncompleted:
 11. Spring Kafka 4.1/4.2 API and behavior changes.
 12. Spring AMQP 4.1/4.2 and Spring Batch 6.1 API/behavior changes.
 
-The 51 existing entries are curated migration-relevant changes, not a complete Javadoc signature diff. Missing symbols must not be assumed unchanged.
+The 91 entries are curated migration-relevant changes, not a complete Javadoc signature diff. Missing symbols must not be assumed unchanged.
 
 ### F. Ecosystem compatibility, security and patch history — 49 / 61
 
@@ -165,7 +164,7 @@ Completed during this pass:
 
 ## 4. What the score means
 
-**75.9% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
+**77.0% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
 
 The 90–95% acceptance target is not met. The validation/review category is currently zero, and several critical source inventories remain incomplete. A high BOM/property score cannot offset missing API, security or test evidence.
 
