@@ -75,3 +75,21 @@ A downgrade is a separate risk-managed operation, not a normal forward migration
 - Check whether application data written by the newer version can be read by the older version.
 - Check deployment rollback and mixed-version operation.
 - Present the risks and obtain explicit approval before changing files.
+
+
+## Mandatory documentation coverage gate
+
+Before approving a generated route, read documentation-coverage.md and check every feature line and transition in the route. Build a route coverage table:
+
+| Release/transition | Release notes | Upgrade/migration guide | Requirements | Dependency/BOM | Properties/API changes | Patch notes | Status |
+|---|---|---|---|---|---|---|---|
+
+Each cell must be VERIFIED, PARTIAL, NOT-COVERED or NOT-APPLICABLE with a reason. A route is not ready for code edits if a material category remains NOT-COVERED.
+
+## Evidence-aware route behavior
+
+- A release line can be a review-only checkpoint for code execution, but it is never a review-only documentation checkpoint: its migration-relevant release notes still need to be reviewed.
+- Do not assume a direct version jump eliminates the need to understand intervening releases.
+- If a target's local references are less complete than the source line, use the weakest coverage status for the route.
+- When the requested project does not use a technology mentioned in a release note, record the technology as not applicable only after checking the project's dependency/build/source inventory.
+- The route report must list the actual local reference files read and all uncovered topics.
