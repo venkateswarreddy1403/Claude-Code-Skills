@@ -61,6 +61,7 @@ No full feature line is being declared MIGRATION-READY at this snapshot. This is
 - Compared versioned property appendices for 4.1.3 and 4.2.0.
 - Compared published Maven BOMs for 4.1.4 and 4.2.1.
 - Added Maven/Gradle plugin and curated ecosystem compatibility notes.
+- Added the exact route system-requirements matrix; GraalVM and Native Build Tools requirements are now source-verified for all three transition stages.
 - Updated the compatibility evidence: Spring Cloud 2026.0.1 (released 2026-12-18) explicitly states it is based on Spring Boot 4.2.1. Exact compatibility for other Boot 4.2 patches and individual Cloud modules still requires checking.
 - Remaining: complete portfolio API inventories, patch/security review, exact app classpath checks and reproducible build/test validation.
 
