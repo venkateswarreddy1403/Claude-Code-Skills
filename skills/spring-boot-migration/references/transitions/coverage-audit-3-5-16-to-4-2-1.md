@@ -36,7 +36,7 @@ One unit is one required official source artifact for this route, not one URL me
 | System-requirements source snapshots for the three transition stages | 3 | 3 | 0 |
 | Source/target published Maven BOM POMs for the three transitions | 6 | 6 | 0 |
 | Configuration changelogs for 4.0, 4.1 and 4.2 | 3 | 3 | 0 |
-| Property-appendix transition comparisons | 3 | 3 | 0 |
+| Selected adjacent-patch property-appendix discovery baselines | 3 | 3 | 0 |
 | Maven plugin versioned source references, two endpoints per transition | 6 | 6 | 0 |
 | Gradle plugin versioned source references, two endpoints per transition | 6 | 6 | 0 |
 | Framework 7.0 and 7.1 release/migration source sets | 2 | 2 | 0 |
@@ -55,7 +55,7 @@ One unit is one required official source artifact for this route, not one URL me
 | Gradle reference sources for version catalogs, platforms, locking, plugin management and resolution | 5 | 5 | 0 |
 | **Total** | **68** | **68** | **0** |
 
-All three versioned property-appendix comparisons are captured with full added-key and removed-key lists plus changed-default tables. Framework 7.0 and 7.1 release-note sources and the five Gradle documentation sources are also reviewed. One potential source-inventory unit for a third-party vendor matrix is N/A in this generic repository audit because no application dependency graph was supplied; the project-specific assessment workflow is in transitions/third-party-vendor-compatibility-process.md.
+All three versioned property-appendix discovery baselines are captured with full added-key and removed-key lists plus changed-default tables. They are adjacent-patch comparisons, not exact endpoints for the selected migration route; the nine exact-route comparison units remain NOT-COVERED as recorded in category D. Framework 7.0 and 7.1 release-note sources and the five Gradle documentation sources are also reviewed. One potential source-inventory unit for a third-party vendor matrix is N/A in this generic repository audit because no application dependency graph was supplied; the project-specific assessment workflow is in transitions/third-party-vendor-compatibility-process.md.
 
 ### B. Platform and build requirements — 15 / 15
 
