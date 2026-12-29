@@ -52,10 +52,11 @@ One unit is one required official source artifact for this route, not one URL me
 | Spring AMQP What's New source pages (4.1, 4.2) | 2 | 2 | 0 |
 | Spring Kafka What's New source pages (4.1, 4.2) | 2 | 2 | 0 |
 | Spring Integration What's New source pages (7.1, 7.2) | 2 | 2 | 0 |
-| Gradle reference sources for version catalogs, platforms, locking, plugin management and resolution | 5 | 5 | 0 |\n| Third-party vendor support-matrix source set | 1 | 0 | 1 |
+| Gradle reference sources for version catalogs, platforms, locking, plugin management and resolution | 5 | 5 | 0 |
+| Third-party vendor support-matrix source set | 1 | 0 | 1 |
 | **Total** | **69** | **68** | **1** |
 
-The 4.0.10 → 4.1.3 and 4.1.3 → 4.2.0 property-appendix files contain summary counts, not a complete row-level appendix diff; they are therefore not counted as complete source captures. Framework 7.0 and 7.1 release-note sources have now both been reviewed and summarized; a third-party vendor compatibility matrix remains outstanding. Vendor-specific compatibility can only be finalized for an application's actual integrations.
+All three versioned property-appendix comparisons are captured with full added-key and removed-key lists plus changed-default tables. Framework 7.0 and 7.1 release-note sources and the five Gradle documentation sources are also reviewed. The only remaining source-inventory unit is a third-party vendor compatibility matrix, which can be finalized only against the application's actual integrations.
 
 ### B. Platform and build requirements — 15 / 15
 
