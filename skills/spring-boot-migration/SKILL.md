@@ -254,6 +254,7 @@ Stop and ask for a decision when:
 - references/dynamic-version-engine.md — source/target-agnostic version parsing, route generation and evidence rules.
 - references/transition-template.md — reusable checklist for any Boot release transition.
 - references/compatibility-matrix.md — Java, Spring Framework and build requirements.
+- references/transitions/system-requirements-3-5-to-4-2.md — exact Java, Maven, Gradle, GraalVM and Native Build Tools route matrix.
 - references/releases-2x.md, releases-3x.md, releases-4x.md — feature-line context.
 - references/transitions/ — transition-specific migration notes and official links.
 - references/maven-parent-first.md — Maven parent/aggregator gate.
