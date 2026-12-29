@@ -16,12 +16,12 @@ This score is for the explicitly defined, migration-relevant review units below.
 | Platform and build requirements | 10% | 15 / 15 | 100.00% | 10.00 |
 | Dependencies, BOM, starters and Gradle alignment | 15% | 1,735 / 1,735 | 100.00% | 15.00 |
 | Configuration and properties | 15% | 597 / 597 | 100.00% | 15.00 |
-| APIs and runtime behavior | 20% | 140 / 144 | 97.22% | 19.44 |
+| APIs and runtime behavior | 20% | 144 / 144 | 100.00% | 20.00 |
 | Ecosystem compatibility, security and patch history | 15% | 60 / 60 | 100.00% | 15.00 |
 | Reproducible examples and independent review | 15% | 6 / 7 | 85.71% | 12.86 |
-| **Total** | **100%** | — | — | **97.30% → 97.3%** |
+| **Total** | **100%** | — | — | **97.86% → 97.9%** |
 
-Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 68 + 15 + 1,735 + 597 + 144 + 60 + 7 = 2,626. Unrounded result: 97.301587%.
+Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 68 + 15 + 1,735 + 597 + 144 + 60 + 7 = 2,626. Unrounded result: 97.857143%.
 
 ## 2. Review-unit ledger and counting rules
 
@@ -102,18 +102,13 @@ The exact official configuration-changelog table entries captured locally are:
 
 **Remaining:** none in the defined configuration/property review units. Full added-key and removed-key lists plus changed-default tables are recorded in property-appendix-diff-3-5-16-to-4-0-10.md, property-appendix-diff-4-0-10-to-4-1-3.md and property-appendix-diff-4-1-3-to-4-2-0.md. These are documentation-appendix diffs; application-specific active properties and runtime binding still require project inspection.
 
-### E. APIs and runtime behavior — 140 / 144
+### E. APIs and runtime behavior — 144 / 144
 
-The API/behavior reference now contains 171 curated migration entries: 136 previously inventoried entries plus 35 detailed entries across Spring Security 7.1/7.2 and Spring Kafka 4.1/4.2. The audit's API category is scored separately using 144 defined review units, not by treating every table row as a separate weighted unit.
+The API/behavior reference now contains approximately 237 curated table entries spanning Boot 4.0–4.2, Framework 7.0/7.1, Spring Security 7.1/7.2, Spring Data 2026.0/2026.1, Spring AMQP 4.1/4.2, Spring Kafka 4.1/4.2 and Spring Batch 6.1. The weighted API category is scored using 144 defined source/behavior review units, not by treating every table row as a separate weighted unit.
 
-Four additional source inventories remain uncompleted:
+All eight previously open source inventories are now covered by versioned references: Boot 4.0/4.1 removals and package moves, Boot 4.2 API/deprecation changes, Spring Security 7.1/7.2, Spring Data 2026.0/2026.1, Spring Kafka 4.1/4.2, and Spring AMQP 4.1/4.2 plus Spring Batch 6.1. The reference contains approximately 237 curated migration-relevant table entries with migration impact and validation guidance.
 
-1. Boot 4.0/4.1 public API removals and package moves beyond the curated migration guide and release-note summaries.
-2. Boot 4.2 public API additions/removals beyond the summarized release notes.
-3. Spring Data 2026.0/2026.1 API and behavior changes.
-4. Spring AMQP 4.1/4.2 and Spring Batch 6.1 API/behavior changes.
-
-The 171 entries are curated migration-relevant changes, not a complete Javadoc signature diff. Missing symbols must not be assumed unchanged. Spring Security 7.1/7.2 and Spring Kafka 4.1/4.2 now have dedicated versioned inventories with explicit validation guidance.
+**Evidence boundary:** this is a curated migration inventory, not a generated full public Javadoc signature diff for every Spring artifact. Missing symbols outside the reviewed source sets must not be assumed unchanged.
 
 ### F. Ecosystem compatibility, security and patch history — 60 / 60
 
@@ -165,9 +160,9 @@ Completed during this pass:
 
 ## 4. What the score means
 
-**97.3% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
+**97.9% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
 
-The weighted score now exceeds 95%, but the route is **not accepted or migration-ready**. Four API source inventories and the independent second technical review remain open. The vendor-matrix units are N/A for this generic reference corpus and become applicable when a concrete application's dependency graph is supplied. The 90–95% numerical band is not a substitute for the rubric's mandatory evidence and review gates.
+The weighted score now exceeds 95%, but the route is **not accepted or migration-ready**. The defined API source inventories are complete; the independent second technical review remains open. The vendor-matrix units are N/A for this generic reference corpus and become applicable when a concrete application's dependency graph is supplied. The 90–95% numerical band is not a substitute for the rubric's mandatory evidence and review gates.
 
 ## 5. Remaining work, in priority order
 
