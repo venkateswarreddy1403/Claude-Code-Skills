@@ -115,3 +115,11 @@ Use only when the exact Boot version supports it and the relevant migration guid
 ## Safety rules
 
 Never log secrets. Never replace an unknown property with a guessed similar name. Do not change operational defaults without assessing behavior and obtaining approval where production behavior may change. Treat actuator exposure, security, CORS, CSRF, TLS, forwarded headers, cookies, sessions and management ports as security-sensitive. If property provenance or precedence is unclear, stop and request effective configuration or safe diagnostics.
+
+## Verify the exact version served by a property-appendix URL
+
+Do not trust the requested URL path or HTTP 200 response alone. Spring's documentation site can resolve a patch URL to an appendix whose page metadata identifies an earlier patch. Before generating or accepting an appendix diff, record the requested URL, HTTP status, final URL, page metadata `version`, `versioned-url`, `canonicalUrl`, retrieval date and a content hash. Treat the page as exact-patch evidence only when its returned version metadata matches the requested patch.
+
+For the 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1 route, see `transitions/property-appendix-version-resolution-audit.md`. The 4.0.11, 4.1.4 and 4.2.1 appendix requests returned pages identified as 4.0.10, 4.1.3 and 4.2.0 respectively. The existing adjacent-patch appendix comparisons are discovery baselines only. Do not promote them to exact-route evidence or close added-key, removed-key or changed-default review units on that basis.
+
+When exact patch appendices are not available, obtain exact-version application classpaths for each deployable module and compare packaged configuration metadata. This requires the actual application build graph and dependencies. Preserve the effective POM/build files, dependency tree, classpath, artifact coordinates, script revision and CSV. If those inputs are unavailable, leave the affected exact-route review units NOT-COVERED; do not manufacture an exact comparison from the BOM or adjacent patch documentation.
