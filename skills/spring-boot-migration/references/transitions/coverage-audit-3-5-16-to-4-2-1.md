@@ -166,7 +166,7 @@ The weighted score now exceeds 95%, but the route is **not accepted or migration
 
 ## 5. Remaining work, in priority order
 
-1. 1. When a concrete application is supplied, run the app-specific vendor compatibility process in transitions/third-party-vendor-compatibility-process.md; unknown vendor support must remain UNKNOWN.
+1. When a concrete application is supplied, run the app-specific vendor compatibility process in transitions/third-party-vendor-compatibility-process.md; unknown vendor support must remain UNKNOWN.
 2. Obtain an independent second technical review and record findings/resolution.
 3. Keep the score tied to the same review-unit ledger; do not change denominator definitions merely to improve the percentage.
 
