@@ -53,3 +53,32 @@ For each added source:
 - Separate migration-breaking changes, deprecations, new features and bug fixes.
 - Include before/after examples only when validated against the source.
 - Record any source disagreement and resolve it using the most authoritative version-specific source.
+
+
+## Local knowledge-base coverage policy (added 2026-12-29)
+
+The links above identify official provenance. They do not mean that the full content of those pages is stored in this repository. The existing release and transition documents are authored migration summaries, and must not be described as 95–99% complete until their topic-by-topic coverage has been measured against the official source set.
+
+Use documentation-coverage.md for the required source inventory, topic checklist, evidence labels and release acceptance criteria. Use release-reference-template.md for new or refreshed version snapshots.
+
+### Source hierarchy
+
+1. Exact-version Spring Boot reference documentation, upgrading instructions, migration guides and release notes.
+2. Official Spring project release notes and compatibility matrices for separately versioned projects.
+3. Official dependency BOMs and plugin documentation for exact build/runtime versions.
+4. Official third-party vendor documentation for integrations outside Spring's release train.
+5. Reproducible project builds/tests for implementation validation.
+
+Community posts may help identify a possible issue, but they are not proof of official support or a replacement for a missing migration guide.
+
+### Offline use
+
+At migration time, the model must not assume external URL access. It should use only the locally captured facts and clearly marked evidence. If the exact official source content was not captured and the fact is material, mark it NOT-COVERED and stop the affected change. A URL alone is not enough to proceed offline.
+
+### Copyright and fidelity
+
+Maintain high technical coverage through concise original explanations, change tables, examples and precise citations to official sections. Do not bulk-copy or reproduce substantial official documentation verbatim. Preserve short technical identifiers and configuration/API names as necessary for accuracy.
+
+### Known state at this revision
+
+The repository's existing 2.x and parts of 3.x/4.x references contain curated summaries, not complete source snapshots. This update adds a formal completeness system and reusable technical references; it does not retroactively verify every historical patch note or mark all release lines MIGRATION-READY. The coverage status must remain PARTIAL until maintainers complete the per-release review.
