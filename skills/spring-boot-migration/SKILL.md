@@ -28,20 +28,25 @@ This skill is designed for models whose training data may predate the target rel
 
 ## Target and release selection
 
-- Default target: **4.2.0**.
-- Accept an explicit target version from the user.
-- Read references/version-catalog.md and references/migration-paths.md before planning.
-- The catalog records the state of the bundled knowledge base, not a live release feed. Do not infer that its last-listed version is still the newest.
-- The target 4.2.0 is a specific release, not a synonym for the latest 4.2.x patch. The bundled catalog records 4.2.1 as a later patch observed on 2026-12-29. Use 4.2.0 when the default is requested; use 4.2.1 only when the user chooses it or asks for the latest patch represented by the catalog.
-- If the user says “latest” and the model has no web access, explain that latest can only mean the latest version documented in the bundled catalog's verified_as_of field. Ask whether to use that catalog version if the distinction changes the target.
-- Do not select milestone, snapshot, or release-candidate builds for production migration unless explicitly requested.
+- Default target: **4.2.0**. This default applies only when the user does not provide a target.
+- Accept any explicit GA source and target version, including patch-to-patch, minor-to-minor, minor-to-major, major-to-major, and supported downgrade requests. Do not restrict the engine to the example paths in the catalog.
+- Parse and normalize the exact version from the project and user request. Preserve the requested target exactly; never silently substitute a newer patch, a bridge version, or the latest release.
+- Read references/version-catalog.md, references/migration-paths.md and references/dynamic-version-engine.md before planning.
+- The catalog is a snapshot of locally bundled knowledge, not a live release feed. A version missing from the catalog may still be supported when official version-specific documentation can be retrieved and verified.
+- If web access is available, use official Spring Boot documentation, release notes, migration guides, system requirements and official project repositories to fill missing version data. Record the exact URLs and retrieval date in the migration plan. Prefer official sources over blogs and model memory.
+- If web access is unavailable and the required source/target/intermediate release documentation is not bundled, stop at planning and report the exact knowledge gap. Never invent migration facts.
+- For “latest”, resolve the latest GA version from an authoritative live source when online. Offline, explain the catalog snapshot date and ask whether to use the latest catalogued version.
+- Do not select milestones, snapshots or release candidates for production migration unless explicitly requested.
+- A request to downgrade is not automatically rejected, but must trigger a data/configuration/API compatibility risk assessment and explicit confirmation before changes.
 
 ## Required reference reading
 
 Always start with:
 1. references/version-catalog.md
 2. references/migration-paths.md
-3. references/compatibility-matrix.md
+3. references/dynamic-version-engine.md
+4. references/transition-template.md
+5. references/compatibility-matrix.md
 4. references/checklists/pre-migration.md
 5. The applicable transition guide(s) in references/transitions/
 6. references/maven-parent-first.md for Maven or references/gradle-workflow.md for Gradle
@@ -69,16 +74,16 @@ Produce a migration inventory and risk register. Do not change files until the b
 
 ## Phase 1 — Select and justify the migration path
 
-- Follow references/migration-paths.md.
-- For old 2.x applications, use the latest suitable 2.7.x bridge before 3.0. For 3.x applications earlier than 3.5, first reach the latest suitable 3.5.x line before 4.0.
-- For 3.5 to 4.x, use the official 4.0 migration guide as the major boundary.
-- For 4.0 to 4.2, review the 4.1 and 4.2 transition notes and each applicable release's release notes.
-- Use the latest patch of the current feature line as a stabilization point when it is available in the bundled catalog and compatible with the project. Do not needlessly edit every patch number in sequence; patch releases are handled according to their release notes and security/bug-fix content.
-- Do not skip a feature-release migration note. Review every intervening minor release even if the actual version jump is performed directly where official guidance permits.
-- Confirm Java, build-tool, Spring Framework, Jakarta EE, servlet container and third-party compatibility before selecting the next step.
-- If a required intermediate release or official migration guide is absent from this knowledge base, stop and mark the path as not fully evidenced.
+- Follow references/migration-paths.md and references/dynamic-version-engine.md. Generate the path from the exact source and target versions; do not rely on a hardcoded pairwise list.
+- Build the ordered sequence of every intervening GA feature/minor line and identify relevant patch notes. Use official upgrade guidance to determine whether intermediate code-change stages are mandatory, recommended stabilization points, or review-only checkpoints.
+- For known historical routes, respect official bridge recommendations (for example, 2.7 before 3.0 and 3.5 before 4.0) when applicable. These are evidence-based bridge recommendations, not a limitation on supported source/target combinations.
+- Review every intervening feature-release migration guide/release note, even when official guidance permits a direct version jump. Inspect patch notes for the selected current and target patches, security fixes, and migration-sensitive behavior.
+- Do not mechanically upgrade every patch in sequence. Select suitable stable patch checkpoints based on official guidance, project compatibility and risk.
+- For downgrades, evaluate removed APIs, configuration, serialized data, database schema, dependency versions and runtime behavior. Require explicit user approval before making downgrade changes.
+- Confirm Java, build-tool, Spring Framework, Jakarta EE, servlet container and third-party compatibility at every stage.
+- If online official sources are available, acquire and cite missing version-specific facts into the migration plan. If offline and required documentation is absent, stop and mark the path as not fully evidenced.
 
-Create a transition plan with current version, each target stage, prerequisites, expected changes, validation commands, risks and rollback point.
+Create a transition plan with source version, exact target version, every intervening release line, stage classification, prerequisites, expected changes, validation commands, risks, evidence URLs/snapshot references and rollback point.
 
 ## Phase 2 — Maven parent POM first
 
@@ -202,7 +207,9 @@ Stop and ask for a decision when:
 ## Bundled references
 
 - references/version-catalog.md — release-line inventory and knowledge freshness.
-- references/migration-paths.md — conservative version path selection.
+- references/migration-paths.md — conservative path examples and route-selection principles.
+- references/dynamic-version-engine.md — source/target-agnostic version parsing, route generation and evidence rules.
+- references/transition-template.md — reusable checklist for any Boot release transition.
 - references/compatibility-matrix.md — Java, Spring Framework and build requirements.
 - references/releases-2x.md, releases-3x.md, releases-4x.md — feature-line context.
 - references/transitions/ — transition-specific migration notes and official links.
