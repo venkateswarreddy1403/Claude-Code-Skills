@@ -52,6 +52,7 @@ No full feature line is being declared MIGRATION-READY at this snapshot. This is
 - Compared published Maven BOMs for 4.0.11 and 4.1.4.
 - Added Maven/Gradle plugin changes, Spring gRPC 1.0 → 1.1 migration notes and curated Spring portfolio compatibility notes.
 - Captured the 4.1.4 gRPC server-reflection default change.
+- Added source-verified Spring Security 7.1, Spring Data 2026.0, Spring AMQP 4.1, Spring Kafka 4.1 and Spring Integration 7.1 migration/compatibility notes.
 - Remaining: complete project-specific API inventories, full patch issue/security review and reproducible build/test validation.
 
 ## Phase 3 progress — 4.1 → 4.2
@@ -63,7 +64,8 @@ No full feature line is being declared MIGRATION-READY at this snapshot. This is
 - Added Maven/Gradle plugin and curated ecosystem compatibility notes.
 - Added the exact route system-requirements matrix; GraalVM and Native Build Tools requirements are now source-verified for all three transition stages.
 - Updated the compatibility evidence: Spring Cloud 2026.0.1 (released 2026-12-18) explicitly states it is based on Spring Boot 4.2.1. Exact compatibility for other Boot 4.2 patches and individual Cloud modules still requires checking.
-- Remaining: complete portfolio API inventories, patch/security review, exact app classpath checks and reproducible build/test validation.
+- Added source-verified Spring Security 7.2, Spring Data 2026.1, Spring Batch 6.1, Spring AMQP 4.2, Spring Kafka 4.2 and Spring Integration 7.2 migration/compatibility notes.
+- Remaining: exhaustive API signature inventories, third-party vendor compatibility for actual project dependencies, exact app classpath checks and reproducible build/test validation.
 
 ## Completion workflow
 
@@ -94,7 +96,7 @@ This is a curated migration inventory, not a complete API signature database. Th
 
 ## Route-specific coverage audit
 
-For the scoped Spring Boot 3.5.16 → 4.2.1 route, see `transitions/coverage-audit-3-5-16-to-4-2-1.md`. The audit now reports a measured weighted progress score of **79.8% across 2,594 defined review units**. This is documentation coverage, not migration success probability. The 90–95% target and acceptance conditions are governed by `documentation-coverage.md`.
+For the scoped Spring Boot 3.5.16 → 4.2.1 route, see `transitions/coverage-audit-3-5-16-to-4-2-1.md`. The audit now reports a measured weighted progress score of **82.6% across 2,605 defined review units**. This is documentation coverage, not migration success probability. The 90–95% target and acceptance conditions are governed by `documentation-coverage.md`.
 
 ## Selected route score — refreshed 2026-12-29
 
