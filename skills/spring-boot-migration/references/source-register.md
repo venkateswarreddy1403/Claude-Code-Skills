@@ -146,3 +146,5 @@ The official versioned application-properties appendices were retrieved and thei
 Offline summaries and exact comparisons are stored under `references/transitions/` with the corresponding filenames listed in `SKILL.md` and `release-coverage-status.md`.
 
 The Boot 4.1 Maven/Gradle build-plugin changes are summarized in `transitions/build-plugin-diff-4-0-to-4-1.md`, based on the official 4.1 release notes and versioned plugin/system-requirement pages retrieved 2026-12-29.
+
+The Boot 4.1 ecosystem compatibility reference uses the 4.0.11 and 4.1.4 published BOMs and official Spring Data 2026.0, Security 7.1, AMQP 4.1, Kafka 4.1, Integration 7.1 and Spring Cloud compatibility sources. See `transitions/ecosystem-compatibility-4-0-to-4-1.md`.

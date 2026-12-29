@@ -57,6 +57,7 @@ Always read:
    - For the exact 4.0.11 → 4.1.4 Maven BOM comparison, read references/transitions/bom-diff-4-0-11-to-4-1-4.md.
    - For Maven/Gradle plugin changes from 4.0 to 4.1, read references/transitions/build-plugin-diff-4-0-to-4-1.md.
    - If using Spring gRPC, read references/transitions/spring-grpc-1-0-to-1-1.md.
+   - For Boot 4.1 portfolio version alignment and migration checks, read references/transitions/ecosystem-compatibility-4-0-to-4-1.md.
    - For the Spring Boot 3.5 → 4.0 transition, also read references/transitions/3-5-to-4-0-detailed-inventory.md.
    - For the exact 3.5.16 → 4.0.11 Maven BOM comparison, read references/transitions/bom-diff-3-5-16-to-4-0-11.md; regenerate for other exact patch versions.
    - For the official 3.5.8 → 4.0.0 configuration-property tables, read references/transitions/config-property-diff-3-5-8-to-4-0-0.md; check patch-specific changes separately.
