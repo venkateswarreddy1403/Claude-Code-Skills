@@ -81,8 +81,8 @@ Boot 4.2 changes what spring-boot-starter-amqp means. The previous RabbitMQ AMQP
 | Intended protocol | Boot 4.2 module/starter | Important details |
 |---|---|---|
 | RabbitMQ AMQP 0-9-1 | spring-boot-rabbitmq / spring-boot-starter-rabbitmq | Replacement for the old use of spring-boot-starter-amqp. Classes move from org.springframework.boot.amqp to org.springframework.boot.rabbitmq. |
-| Generic AMQP 1.0 | spring-boot-amqp-client / spring-boot-starter-amqp | Uses Qpid ProtonJ2 and is suitable for AMQP 1.0-compliant brokers. |
-| RabbitMQ-specific AMQP 1.0 | spring-boot-amqp-rabbitmq / spring-boot-starter-amqp-rabbitmq | Use when RabbitMQ-specific AMQP 1.0 APIs/features are required. |
+| Generic AMQP 1.0 | spring-boot-starter-amqp | Uses the generic AMQP 1.0 client (Spring AMQP's spring-amqp-client module) and is suitable for AMQP 1.0-compliant brokers. The Boot release notes do not name a separate Boot module coordinate for this starter. |
+| RabbitMQ-specific AMQP 1.0 | spring-boot-starter-amqp-rabbitmq | Use when RabbitMQ-specific AMQP 1.0 APIs/features are required. The Boot release notes do not name a separate Boot module coordinate for this starter. |
 
 The spring.rabbitmq.* properties remain for AMQP 0-9-1. RabbitMQ AMQP 1.0 uses spring.amqp.rabbitmq.*. Its username/password properties have no default; verify whether anonymous authentication is allowed by the broker rather than assuming the old guest credentials.
 
