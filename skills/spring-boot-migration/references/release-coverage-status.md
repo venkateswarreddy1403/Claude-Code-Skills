@@ -21,7 +21,7 @@ This is an honest inventory of the current repository state after the comprehens
 | 3.3 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review complete release notes, patch notes, BOM, plugins and property changes |
 | 3.4 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review complete release notes, patch notes, BOM, plugins and property changes |
 | 3.5 | releases-3x.md, transitions/3x-minor-lines.md, transitions/3-5-to-4-0.md, transitions/3-5-to-4-0-detailed-inventory.md | PARTIAL | Added 3.5 pre-upgrade checks from the official 3.5 release notes; still capture the complete 3.5 release/patch notes, configuration changelog and BOM/plugin diffs |
-| 4.0 | releases-4x.md, transitions/3-5-to-4-0.md, transitions/3-5-to-4-0-detailed-inventory.md | PARTIAL | Detailed migration-guide inventory is now captured; still complete exact BOM diffs, full property metadata comparison, Maven/Gradle plugin change records, patch notes and ecosystem compatibility matrices |
+| 4.0 | releases-4x.md, transitions/3-5-to-4-0.md, transitions/3-5-to-4-0-detailed-inventory.md, transitions/bom-diff-3-5-16-to-4-0-11.md | PARTIAL | Added exact 3.5.16 → 4.0.11 BOM property and managed-coordinate diff; still compare full configuration metadata, Maven/Gradle plugin changes, all patch notes and ecosystem compatibility matrices |
 | 4.1 | releases-4x.md, transitions/4-0-to-4-1.md | PARTIAL | Complete release/patch notes, migration guidance, BOM/plugin/property coverage |
 | 4.2 | releases-4x.md, transitions/4-1-to-4-2.md | PARTIAL | Complete release/patch notes, migration guidance, BOM/plugin/property coverage |
 
@@ -57,3 +57,5 @@ If the user's source-to-target route includes a NOT-COVERED line, do not perform
 - Captured the official main/test starter mapping table and explicit property changes named by the guide.
 - Updated the skill's required reading list to include the detailed inventory.
 - **4.0 remains PARTIAL.** The new document does not yet include a complete 3.5-to-4.0 BOM diff, exhaustive configuration metadata diff, exhaustive Maven/Gradle plugin API changes, every 4.0 patch note or full portfolio compatibility matrices. No implementation examples are marked tested.
+
+- Added a source-parsed Maven BOM comparison for Boot 3.5.16 → 4.0.11. This improves dependency evidence for those exact patch versions only; other source/target patches require regenerated diffs. The 4.0 line remains PARTIAL.

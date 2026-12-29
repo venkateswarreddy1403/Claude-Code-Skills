@@ -92,3 +92,10 @@ The Spring announcement for Spring Boot 4.0.11 (2026-12-17) states that 4.0.11 m
 
 
 The official Spring Boot 3.5 Release Notes were reviewed on 2026-12-29. The page metadata showed an edit on 2026-03-13. Its “Upgrading from Spring Boot 3.4” section is summarized in `transitions/3-5-to-4-0-detailed-inventory.md` as the baseline checklist for the Boot 4.0 major upgrade. This is a selected migration-sensitive capture, not a complete offline mirror of all 3.5 release notes or its configuration changelog.
+
+
+## Exact Maven BOM snapshots captured — 2026-12-29
+
+- Spring Boot 3.5.16 dependency BOM: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/3.5.16/spring-boot-dependencies-3.5.16.pom
+- Spring Boot 4.0.11 dependency BOM: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.0.11/spring-boot-dependencies-4.0.11.pom
+- Their property and managed-dependency coordinate differences are recorded in `transitions/bom-diff-3-5-16-to-4-0-11.md`. The comparison was generated from the published XML POMs. It does not validate an application-specific dependency graph or build.
