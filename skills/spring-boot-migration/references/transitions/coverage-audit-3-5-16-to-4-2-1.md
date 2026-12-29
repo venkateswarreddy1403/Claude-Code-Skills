@@ -3,10 +3,10 @@
 **Audit scope:** 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1  
 **Snapshot:** 2026-12-29  
 **Audit revision:** API/Javadoc and native-toolchain inventory expanded  
-**Weighted progress score:** **97.9%**  
+**Weighted progress score:** **97.6%**  
 **Readiness:** PARTIAL — not migration-ready; do not interpret the score as migration success probability.
 
-This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 97.9% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; two application-specific vendor-matrix units are excluded in this audit because no concrete application dependency graph was provided.
+This score is for the explicitly defined, migration-relevant review units below. It is not a claim that the same percentage of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; two application-specific vendor-matrix units are excluded in this audit because no concrete application dependency graph was provided.
 
 ## 1. Weighted result
 
@@ -15,13 +15,13 @@ This score is for the explicitly defined, migration-relevant review units below.
 | Official source inventory and provenance | 10% | 68 / 68 | 100.00% | 10.00 |
 | Platform and build requirements | 10% | 15 / 15 | 100.00% | 10.00 |
 | Dependencies, BOM, starters and Gradle alignment | 15% | 1,735 / 1,735 | 100.00% | 15.00 |
-| Configuration and properties | 15% | 597 / 597 | 100.00% | 15.00 |
+| Configuration and properties | 15% | 597 / 606 | 98.51% | 14.78 |
 | APIs and runtime behavior | 20% | 258 / 258 | 100.00% | 20.00 |
 | Ecosystem compatibility, security and patch history | 15% | 60 / 60 | 100.00% | 15.00 |
 | Reproducible examples and independent review | 15% | 6 / 7 | 85.71% | 12.86 |
-| **Total** | **100%** | — | — | **97.86% → 97.9%** |
+| **Total** | **100%** | — | — | **97.63% → 97.6%** |
 
-Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 68 + 15 + 1,735 + 597 + 258 + 60 + 7 = 2,740. Unrounded result: 97.857143%.
+Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 68 + 15 + 1,735 + 606 + 258 + 60 + 7 = 2,749. Unrounded result: 97.6343%.
 
 ## 2. Review-unit ledger and counting rules
 
@@ -36,7 +36,7 @@ One unit is one required official source artifact for this route, not one URL me
 | System-requirements source snapshots for the three transition stages | 3 | 3 | 0 |
 | Source/target published Maven BOM POMs for the three transitions | 6 | 6 | 0 |
 | Configuration changelogs for 4.0, 4.1 and 4.2 | 3 | 3 | 0 |
-| Property-appendix transition comparisons | 3 | 3 | 0 |
+| Selected adjacent-patch property-appendix discovery baselines | 3 | 3 | 0 |
 | Maven plugin versioned source references, two endpoints per transition | 6 | 6 | 0 |
 | Gradle plugin versioned source references, two endpoints per transition | 6 | 6 | 0 |
 | Framework 7.0 and 7.1 release/migration source sets | 2 | 2 | 0 |
@@ -55,7 +55,7 @@ One unit is one required official source artifact for this route, not one URL me
 | Gradle reference sources for version catalogs, platforms, locking, plugin management and resolution | 5 | 5 | 0 |
 | **Total** | **68** | **68** | **0** |
 
-All three versioned property-appendix comparisons are captured with full added-key and removed-key lists plus changed-default tables. Framework 7.0 and 7.1 release-note sources and the five Gradle documentation sources are also reviewed. One potential source-inventory unit for a third-party vendor matrix is N/A in this generic repository audit because no application dependency graph was supplied; the project-specific assessment workflow is in transitions/third-party-vendor-compatibility-process.md.
+All three versioned property-appendix discovery baselines are captured with full added-key and removed-key lists plus changed-default tables. They are adjacent-patch comparisons, not exact endpoints for the selected migration route; the nine exact-route comparison units remain NOT-COVERED as recorded in category D. Framework 7.0 and 7.1 release-note sources and the five Gradle documentation sources are also reviewed. One potential source-inventory unit for a third-party vendor matrix is N/A in this generic repository audit because no application dependency graph was supplied; the project-specific assessment workflow is in transitions/third-party-vendor-compatibility-process.md.
 
 ### B. Platform and build requirements — 15 / 15
 
@@ -87,7 +87,7 @@ The three exact published Maven BOM comparisons contain:
 
 **Remaining:** none in the defined dependency/BOM/starter/Gradle documentation review units. Application-specific Gradle dependency graphs and builds still require implementation validation; a documentation checklist does not establish the actual project's resolved versions.
 
-### D. Configuration and properties — 597 / 597
+### D. Configuration and properties — 597 / 606
 
 The exact official configuration-changelog table entries captured locally are:
 
@@ -98,9 +98,9 @@ The exact official configuration-changelog table entries captured locally are:
 | 4.1.3 → 4.2.0 | 2 | 70 | 86 | 1 | 159 |
 | **Total** | **3** | **85** | **316** | **187** | **591** |
 
-**Completed:** all 591 captured configuration-changelog entries plus all six exact-patch property-appendix review units (added keys, removed keys and changed defaults for 4.0.10→4.1.3 and 4.1.3→4.2.0).
+**Completed:** 591 captured configuration-changelog entries plus six property-appendix discovery-baseline units (added keys, removed keys and changed defaults for 4.0.10→4.1.3 and 4.1.3→4.2.0). These are useful adjacent-patch discovery baselines, but neither comparison uses the exact selected route endpoints.
 
-**Remaining:** none in the defined configuration/property review units. Full added-key and removed-key lists plus changed-default tables are recorded in property-appendix-diff-3-5-16-to-4-0-10.md, property-appendix-diff-4-0-10-to-4-1-3.md and property-appendix-diff-4-1-3-to-4-2-0.md. These are documentation-appendix diffs; application-specific active properties and runtime binding still require project inspection.
+**Remaining:** nine exact-route property-appendix review units are NOT-COVERED and score zero: added keys, removed keys and changed defaults for each of 3.5.16→4.0.11, 4.0.11→4.1.4 and 4.1.4→4.2.1. The current appendix comparisons (3.5.16→4.0.10, 4.0.10→4.1.3 and 4.1.3→4.2.0) must not be represented as exact route-patch comparisons. The exact-route metadata comparisons still need to be generated from the matching versioned artifacts. Application-specific active properties and runtime binding also require project inspection.
 
 ### E. APIs and runtime behavior — 258 / 258
 
@@ -180,7 +180,7 @@ Completed during this pass:
 - Exact BOM route is aligned to 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1; each comparison is based on the two named published Maven POMs.
 - Six starter/module mapping groups and six Gradle-specific alignment checks are source-verified in their route references; application-specific dependency graphs still require inspection.
 - Java/Maven/Gradle/GraalVM/Native Build Tools baselines are aligned in the route-specific system-requirements matrix; all 15 platform/build review units are now complete.
-- Configuration changelog scopes are explicitly distinct from patch-specific property-appendix scopes; the 3.5.8→4.0.0, 4.0.7→4.1.0 and 4.1.3→4.2.0 source boundaries are retained.
+- Configuration changelog scopes are explicitly distinct from patch-specific property-appendix scopes; the 3.5.8→4.0.0, 4.0.7→4.1.0 and 4.1.3→4.2.0 source boundaries are retained. The nine exact-route property-appendix units remain NOT-COVERED and are included in the denominator.
 - Boot 4.2.1's gRPC reflection default change is called out separately from Boot 4.2.0 feature-release behavior.
 - Four Boot CVEs now list exact affected ranges and distinguish OSS fixes from enterprise-only backports.
 - Spring Cloud 2026.0.1 compatibility is stated only for the explicitly announced Boot 4.2.1 baseline; it is not generalized to every 4.2 patch.
@@ -189,15 +189,16 @@ Completed during this pass:
 
 ## 4. What the score means
 
-**97.9% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
+**97.6% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
 
 The weighted score now exceeds 95%, but the route is **not accepted or migration-ready**. The defined API source inventories are complete; the independent second technical review remains open. The vendor-matrix units are N/A for this generic reference corpus and become applicable when a concrete application's dependency graph is supplied. The 90–95% numerical band is not a substitute for the rubric's mandatory evidence and review gates.
 
 ## 5. Remaining work, in priority order
 
-1. When a concrete application is supplied, run the app-specific vendor compatibility process in transitions/third-party-vendor-compatibility-process.md; unknown vendor support must remain UNKNOWN.
-2. Obtain an independent second technical review using transitions/independent-review-checklist.md; record the reviewer, commit reviewed, findings, severity, disposition and sign-off.
-3. Keep the score tied to the same review-unit ledger; do not change denominator definitions merely to improve the percentage.
+1. Generate exact-route property metadata comparisons for 3.5.16→4.0.11, 4.0.11→4.1.4 and 4.1.4→4.2.1; do not substitute adjacent-patch appendix diffs.
+2. When a concrete application is supplied, run the app-specific vendor compatibility process in transitions/third-party-vendor-compatibility-process.md; unknown vendor support must remain UNKNOWN.
+3. Obtain an independent second technical review using transitions/independent-review-checklist.md; record the reviewer, commit reviewed, findings, severity, disposition and sign-off.
+4. Keep the score tied to the same review-unit ledger; do not change denominator definitions merely to improve the percentage.
 
 ## Official source anchors
 
@@ -211,3 +212,10 @@ The weighted score now exceeds 95%, but the route is **not accepted or migration
 - Spring Framework 7.1 release notes: https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.1-Release-Notes
 - Boot system requirements matrix: transitions/system-requirements-3-5-to-4-2.md
 - Boot CVE advisories: https://spring.io/security/cve-2026-59463/ ; https://spring.io/security/cve-2026-59464/ ; https://spring.io/security/cve-2026-59465/ ; https://spring.io/security/cve-2026-59466/
+
+
+## Official appendix endpoint verification — 2026-12-30
+
+The requested official appendix URLs were retrieved and their returned HTML metadata checked. Boot 3.5.16 returned metadata version 3.5.16. The requested 4.0.11, 4.1.4 and 4.2.1 URLs returned metadata versions 4.0.10, 4.1.3 and 4.2.0 respectively. See `property-appendix-version-resolution-audit.md` for requested URLs, returned versions and the exact evidence boundary. This confirms why the three existing appendix diffs are adjacent-patch discovery baselines rather than exact selected-route comparisons.
+
+The nine exact-route review units (added keys, removed keys and changed defaults for each of the three route transitions) remain NOT-COVERED and continue to score zero. No score increase is claimed. Exact application-classpath metadata comparisons also remain pending because no concrete application/module dependency graph or resolved source/target classpaths were supplied.

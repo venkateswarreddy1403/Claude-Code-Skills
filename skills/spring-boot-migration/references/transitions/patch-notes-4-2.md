@@ -3,7 +3,7 @@
 **Patch range reviewed:** 4.2.0 → 4.2.1  
 **Snapshot date:** 2026-12-29
 
-## 4.2.1 — published 2026-12-18
+## 4.2.1 — published 2026-12-17
 
 **Official release:** https://github.com/spring-projects/spring-boot/releases/tag/v4.2.1
 

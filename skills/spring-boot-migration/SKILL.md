@@ -21,10 +21,10 @@ This skill is designed for local coding agents whose access to external document
 6. If a blocker cannot be resolved safely, stop at that gate, explain the evidence and ask for a decision. Never bypass a failed gate to keep moving.
 7. Never claim tests, builds, scans, runtime checks, or deprecation scans passed unless you actually ran them and observed the result.
 8. Do not hide warnings by suppressing compiler output, disabling tests, weakening assertions, excluding relevant dependencies, or globally downgrading severity.
-10. Remove deprecated APIs/configuration that are deprecated before or in the target version when a supported replacement exists. Do not introduce APIs deprecated in the target version. If a third-party deprecation has no supported replacement, document it as an explicit exception; do not claim zero deprecations.
-11. Preserve application behavior, public API contracts, data compatibility, security posture and deployment assumptions. Do not combine unrelated refactoring with migration.
-12. Treat source documents as authoritative only for the versions they cover. Distinguish verified facts, repository observations, and assumptions.
-13. Internet access is not required at migration time. If a required fact is absent from bundled references, stop and report the knowledge gap rather than inventing an answer.
+9. Remove deprecated APIs/configuration that are deprecated before or in the target version when a supported replacement exists. Do not introduce APIs deprecated in the target version. If a third-party deprecation has no supported replacement, document it as an explicit exception; do not claim zero deprecations.
+10. Preserve application behavior, public API contracts, data compatibility, security posture and deployment assumptions. Do not combine unrelated refactoring with migration.
+11. Treat source documents as authoritative only for the versions they cover. Distinguish verified facts, repository observations, and assumptions.
+12. Internet access is not required at migration time. If a required fact is absent from bundled references, stop and report the knowledge gap rather than inventing an answer.
 
 ## Target and release selection
 
@@ -78,6 +78,8 @@ Always read:
 9. references/application-migration-coverage.md — mandatory application-specific inventory, risk-weighted ledger, 95% coverage calculation and hard acceptance gates; includes endpoint-by-endpoint parity and zero-blocker gates
 10. references/scenario-based-breakage-review.md — mandatory scenario matrix for hidden routes, profiles, security, proxy, serialization, database/message compatibility, rolling deployment, rollback and false-confidence test gaps.
 11. references/configuration-property-migration.md
+   - Read references/transitions/property-appendix-version-resolution-audit.md before relying on a patch-version application-properties appendix URL. Verify the returned page's version metadata; a successful HTTP response or release-line canonical URL does not prove the requested patch was served.
+   - When comparing source/target configuration metadata, use `scripts/compare-configuration-metadata.py` as a discovery aid; follow the exact-classpath evidence procedure in the reference and do not treat metadata absence as proof of no property contribution.
 12. references/dependency-and-bom-migration.md
 13. references/transitions/api-and-behavior-migration-4x.md for Boot 4.x and Framework 7.1 API/behavior changes
 14. references/spring-ecosystem-compatibility.md
