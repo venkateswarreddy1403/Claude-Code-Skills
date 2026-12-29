@@ -46,3 +46,10 @@ Do not copy versions from another Boot feature line; do not manually align Sprin
 
 ## Dependency migration record
 For each material change, record coordinate, old/new version, management source, reason, API/behavior impact, transitive impact, required configuration, validation command, test coverage and exception status.
+
+## Route-specific starter/module mapping
+
+Use the source-verified six-group mapping inventory for Boot 3.5.16 → 4.2.1:
+- transitions/starter-module-mapping-3-5-to-4-2.md
+
+It covers the Boot 4.0 modular starter architecture, renamed starter aliases, per-technology test starters, classic transitional starters, module/package moves and Undertow removal, the Boot 4.1 Batch Mongo module, and the Boot 4.2 AMQP/Pulsar starter changes. Confirm the actual application's dependency graph before changing coordinates.
