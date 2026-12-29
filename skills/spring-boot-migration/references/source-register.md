@@ -188,7 +188,7 @@ This is a curated migration inventory, not a complete API signature database. Th
 
 - The 3.5.16 → 4.2.1 route audit is maintained in `transitions/coverage-audit-3-5-16-to-4-2-1.md`.
 - The weighted scoring method and 90–95% acceptance criteria are defined in `documentation-coverage.md`.
-- The current route audit reports a measured weighted score of 97.9% across 2,740 review units. This is documentation progress, not migration success probability; the route remains PARTIAL.
+- The current route audit reports a measured weighted score of 97.6% across 2,749 review units. This is documentation progress, not migration success probability; the route remains PARTIAL.
 ## Individual security advisory sources reviewed — 2026-12-29
 
 | Advisory | Official URL | Scope captured locally |
