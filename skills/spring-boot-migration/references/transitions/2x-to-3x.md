@@ -67,3 +67,8 @@ Before leaving 3.0:
 https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide
 
 For any 2.x starting version, also read the 2.x release notes for every intervening minor release and use the official 2.7 bridge before 3.0 where possible.
+
+
+## Completeness status
+
+This transition guide records important 2.x-to-3.0 migration themes, but is not an exhaustive offline capture of every 2.x patch and 3.0 migration-guide section. Consult release-coverage-status.md and documentation-coverage.md. In particular, do not assume that every 2.x feature line has the same configuration, dependency, Java, build-plugin or servlet-container requirements. Review every intervening 2.x release line and the exact 2.7 bridge patch before applying changes. Any missing source-backed replacement or compatibility fact blocks the affected edit.
