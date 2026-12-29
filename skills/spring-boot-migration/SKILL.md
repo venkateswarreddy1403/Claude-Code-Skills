@@ -50,7 +50,8 @@ Always read:
 4. references/compatibility-matrix.md
 5. references/documentation-coverage.md
 6. references/release-coverage-status.md
-7. The release reference for every intervening feature line (releases-2x.md, releases-3x.md, releases-4x.md) and applicable transition guide(s) in references/transitions/
+7. For the 3.5.16 → 4.2.1 route, references/transitions/coverage-audit-3-5-16-to-4-2-1.md
+8. The release reference for every intervening feature line (releases-2x.md, releases-3x.md, releases-4x.md) and applicable transition guide(s) in references/transitions/
    - For Boot 4.1 feature/deprecation and build changes, read references/transitions/release-notes-4-1.md and references/transitions/patch-notes-4-1.md.
    - For the 4.0.7 → 4.1.0 property changelog, read references/transitions/config-property-diff-4-0-7-to-4-1-0.md.
    - For the 4.0.10 → 4.1.3 property appendix comparison, read references/transitions/property-appendix-diff-4-0-10-to-4-1-3.md.
@@ -74,17 +75,17 @@ Always read:
    - For Boot 4.0 Spring portfolio compatibility and migration checks, read references/transitions/ecosystem-compatibility-3-5-to-4-0.md.
    - For the official 3.4.6 → 3.5.0 configuration-property tables, read references/transitions/config-property-diff-3-4-6-to-3-5-0.md.
    - For the 3.5.0–3.5.16 patch-line migration-sensitive summary, read references/transitions/patch-notes-3-5.md and inspect exact patch release notes when relevant.
-8. references/configuration-property-migration.md
-9. references/dependency-and-bom-migration.md
-10. references/transitions/api-and-behavior-migration-4x.md for Boot 4.x and Framework 7.1 API/behavior changes
-11. references/spring-ecosystem-compatibility.md
-12. references/testing-and-runtime-validation.md
-13. references/maven-gradle-versioned-checklist.md
-14. references/maven-parent-first.md for Maven or references/gradle-workflow.md for Gradle
-15. references/module-gates.md
-16. references/checklists/pre-migration.md
-17. references/checklists/dependency-deprecation.md
-18. references/final-validation.md
+9. references/configuration-property-migration.md
+10. references/dependency-and-bom-migration.md
+11. references/transitions/api-and-behavior-migration-4x.md for Boot 4.x and Framework 7.1 API/behavior changes
+12. references/spring-ecosystem-compatibility.md
+13. references/testing-and-runtime-validation.md
+14. references/maven-gradle-versioned-checklist.md
+15. references/maven-parent-first.md for Maven or references/gradle-workflow.md for Gradle
+16. references/module-gates.md
+17. references/checklists/pre-migration.md
+18. references/checklists/dependency-deprecation.md
+19. references/final-validation.md
 
 Read references/transition-template.md when maintaining the knowledge base. Read ecosystem-specific references when the repository uses those technologies. Use references/checklists/module-gate-record.md for every parent/module gate. If a reference is marked PARTIAL, NOT READY, NOT-COVERED or not verified for the exact target, do not extrapolate. Record the gap in the migration plan and stop any affected change until reliable evidence is available.
 
