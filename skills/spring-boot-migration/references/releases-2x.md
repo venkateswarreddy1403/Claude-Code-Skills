@@ -43,3 +43,10 @@ Official Spring Boot release notes are published by the Spring Boot project. The
 - 2.x-to-3.0 migration guide: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide
 
 This file is an index and planning guide, not a replacement for every individual 2.x release note. The exact migration must be grounded in the corresponding release notes for all intervening feature and patch releases.
+
+
+## Completeness warning
+
+This reference is currently an orientation document, not a detailed offline snapshot of every 2.0–2.7 release. For a migration starting on any 2.x line, do not rely on the general checklist alone. Complete the release coverage table from documentation-coverage.md for each intervening feature line, and record patch notes for the exact source/bridge patches.
+
+Topics requiring particular attention across older 2.x applications include Java/runtime compatibility, Spring Framework generation, Spring Security, configuration metadata and property changes, auto-configuration registration, servlet/container support, Hibernate/JPA, HTTP clients, actuator/metrics, build plugin behavior and third-party starters. The exact affected changes must be sourced per release rather than assumed to apply uniformly to all 2.x versions.
