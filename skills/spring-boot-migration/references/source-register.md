@@ -148,3 +148,16 @@ Offline summaries and exact comparisons are stored under `references/transitions
 The Boot 4.1 Maven/Gradle build-plugin changes are summarized in `transitions/build-plugin-diff-4-0-to-4-1.md`, based on the official 4.1 release notes and versioned plugin/system-requirement pages retrieved 2026-12-29.
 
 The Boot 4.1 ecosystem compatibility reference uses the 4.0.11 and 4.1.4 published BOMs and official Spring Data 2026.0, Security 7.1, AMQP 4.1, Kafka 4.1, Integration 7.1 and Spring Cloud compatibility sources. See `transitions/ecosystem-compatibility-4-0-to-4-1.md`.
+
+
+## Spring Boot 4.2 sources reviewed — 2026-12-29
+
+- Release notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes
+- Configuration changelog (4.1.3 → 4.2.0): https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Configuration-Changelog
+- System requirements: https://docs.spring.io/spring-boot/4.2/system-requirements.html
+- Patch release: https://github.com/spring-projects/spring-boot/releases/tag/v4.2.1
+- Exact Maven BOM 4.2.1: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.2.1/spring-boot-dependencies-4.2.1.pom
+- Versioned application properties: https://docs.spring.io/spring-boot/4.2/appendix/application-properties/index.html
+- Spring Cloud compatibility matrix: https://spring.io/projects/spring-cloud
+
+The 4.2 release/configuration/patch notes, exact BOM comparison, property appendix diff, build-plugin notes and ecosystem compatibility status are stored in `references/transitions/` and listed in `SKILL.md`.
