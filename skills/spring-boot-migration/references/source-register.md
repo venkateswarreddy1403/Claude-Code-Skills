@@ -18,6 +18,8 @@
 | 3.5 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes |
 | 3.5 upgrading page | https://docs.spring.io/spring-boot/3.5/upgrading.html |
 | 4.0 migration guide | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide |
+| 4.0 configuration changelog | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Configuration-Changelog |
+| 4.0 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes |
 | 4.0.11 announcement and end of 4.0.x open-source support | https://spring.io/blog/2026/12/17/spring-boot-4-0-11-available-now/ |
 | 4.0 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes |
 | 4.1 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes |
@@ -99,3 +101,6 @@ The official Spring Boot 3.5 Release Notes were reviewed on 2026-12-29. The page
 - Spring Boot 3.5.16 dependency BOM: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/3.5.16/spring-boot-dependencies-3.5.16.pom
 - Spring Boot 4.0.11 dependency BOM: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.0.11/spring-boot-dependencies-4.0.11.pom
 - Their property and managed-dependency coordinate differences are recorded in `transitions/bom-diff-3-5-16-to-4-0-11.md`. The comparison was generated from the published XML POMs. It does not validate an application-specific dependency graph or build.
+
+
+The official Spring Boot 4.0 Configuration Changelog and 4.0 Release Notes were retrieved on 2026-12-29. The configuration changelog states its comparison scope as 3.5.8 → 4.0.0; all three tables (deprecated, added, removed) are preserved in `transitions/config-property-diff-3-5-8-to-4-0-0.md`. The official release notes were reviewed for upgrade instructions, major new features and dependency upgrade areas. This does not cover every 4.0.x patch-specific property change.
