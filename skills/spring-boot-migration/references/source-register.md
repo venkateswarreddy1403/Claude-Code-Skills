@@ -293,3 +293,14 @@ The six Gradle alignment checks and route-specific examples are in transitions/g
 - Maven multi-module verify, live HTTP integration test, Maven process-aot, Gradle 9.2.1 single-project test and Gradle multi-project/version-catalog build all passed.
 - Detailed evidence: transitions/fixture-validation-results.md.
 - These are representative fixture results only. The independent second review and production application validation remain open.
+
+
+## Versioned Spring Boot public API deprecation references
+
+| Boot line | Official Javadoc deprecated API list |
+|---|---|
+| 4.0 | https://docs.spring.io/spring-boot/4.0/api/java/deprecated-list.html |
+| 4.1 | https://docs.spring.io/spring-boot/4.1/api/java/deprecated-list.html |
+| 4.2 | https://docs.spring.io/spring-boot/4.2/api/java/deprecated-list.html |
+
+Use these version-matched Javadoc lists alongside release notes. They are not interchangeable: a release-note statement about a deprecation being removed can differ from the exact target Javadoc/API artifact for an individual symbol. Record such discrepancies rather than assuming a blanket removal.
