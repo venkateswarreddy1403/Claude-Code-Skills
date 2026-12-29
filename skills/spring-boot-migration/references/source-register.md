@@ -125,3 +125,6 @@ The 3.5.0–3.5.16 GitHub patch release notes were reviewed as an index on 2026-
 
 
 The versioned Boot 3.5.16 and 4.0.10 Maven/Gradle plugin references were compared on 2026-12-29 for packaging, AOT, integration-test goals, dependency management and plugin reactions. Key changes are summarized in `transitions/build-plugin-diff-3-5-to-4-0.md`; exact selected source URLs are listed in that file. This is not an exhaustive API diff of all plugin goals/tasks.
+
+
+Official Spring portfolio sources reviewed for Boot 4.0 ecosystem coverage on 2026-12-29: Spring Framework 7.0 release notes, Spring Security 7.0 migration, Spring Data 2025.1 release notes, Spring Batch 6.0 migration guide, Spring AMQP 4.0 What's New, Spring Kafka 4.0 What's New, Spring Integration 7.0 What's New and the Spring Cloud release-train compatibility matrix. The curated summary and exact source links are in `transitions/ecosystem-compatibility-3-5-to-4-0.md`.
