@@ -100,3 +100,35 @@ They must not be relabelled as exact selected-route patch comparisons.
 6. Keep application-specific metadata, dynamic lookups, third-party contributions and runtime bindings as separate inventory obligations.
 
 **Next action:** run the four exact-tag Gradle tasks, preserve their outputs/logs/hashes, generate three route reports, and then update the nine unit statuses only from those reports.
+
+
+## Exact source commit identities and task-path verification
+
+The release tags were dereferenced through the official GitHub Git database. These are the exact commit objects used by the tag names:
+
+| Release tag | Exact commit SHA |
+|---|---|
+| `v3.5.16` | `0566f6933049aca6bc5ffc6d559fffade9cd2e0c` |
+| `v4.0.11` | `f82d519597fecc5fe1338865a5c0643061fdfcca` |
+| `v4.1.4` | `bbb0892ca8fe15747afd57ed9f2d7355fb475f55` |
+| `v4.2.1` | `7d86639408f0a37eeb3fddb484b2dc393626a5c9` |
+
+The task paths above were checked against each tag's own `settings.gradle`:
+- 3.5.16 includes `spring-boot-project:spring-boot-docs`, so its task path is `:spring-boot-project:spring-boot-docs:documentConfigurationProperties`.
+- 4.0.11, 4.1.4 and 4.2.1 include `documentation:spring-boot-docs`, so their task path is `:documentation:spring-boot-docs:documentConfigurationProperties`.
+
+The task output directory is relative to the documentation subproject's project directory. Therefore the root-relative output paths in the command table are correct:
+- 3.5.16: `spring-boot-project/spring-boot-docs/build/generated/docs/application-properties/`
+- 4.x: `documentation/spring-boot-docs/build/generated/docs/application-properties/`
+
+### Release-workflow artifact check
+
+The official GitHub Actions runs associated with these exact tag commits were inspected:
+- 3.5.16: Release run `28155991278`
+- 4.0.11: Publicize Release run `50119001337`
+- 4.1.4: Publicize Release run `50119006557`
+- 4.2.1: Publicize Release run `50119013567`
+
+Those runs expose no downloadable workflow artifacts containing generated property appendix partials. The GitHub releases for the four tags also expose no release assets. Therefore there is no existing official CI artifact available through those release runs to substitute for executing the exact-tag documentation tasks.
+
+This verification strengthens provenance and removes ambiguity from the build commands. It does **not** supply the generated appendix rows or close the nine comparison units.
