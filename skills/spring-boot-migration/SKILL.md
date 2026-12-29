@@ -30,7 +30,7 @@ This skill is designed for models whose training data may predate the target rel
 
 - Default target: **4.2.0**.
 - Accept an explicit target version from the user.
-- Read version-catalog.md and migration-paths.md before planning.
+- Read references/version-catalog.md and references/migration-paths.md before planning.
 - The catalog records the state of the bundled knowledge base, not a live release feed. Do not infer that its last-listed version is still the newest.
 - The target 4.2.0 is a specific release, not a synonym for the latest 4.2.x patch. The bundled catalog records 4.2.1 as a later patch observed on 2026-12-29. Use 4.2.0 when the default is requested; use 4.2.1 only when the user chooses it or asks for the latest patch represented by the catalog.
 - If the user says “latest” and the model has no web access, explain that latest can only mean the latest version documented in the bundled catalog's verified_as_of field. Ask whether to use that catalog version if the distinction changes the target.
@@ -42,12 +42,14 @@ Always start with:
 1. references/version-catalog.md
 2. references/migration-paths.md
 3. references/compatibility-matrix.md
-4. The applicable transition guide(s) in references/transitions/
-5. references/maven-parent-first.md for Maven or references/gradle-workflow.md for Gradle
-6. references/module-gates.md
-7. references/final-validation.md
+4. references/checklists/pre-migration.md
+5. The applicable transition guide(s) in references/transitions/
+6. references/maven-parent-first.md for Maven or references/gradle-workflow.md for Gradle
+7. references/module-gates.md
+8. references/checklists/dependency-deprecation.md
+9. references/final-validation.md
 
-Read ecosystem-specific references when the repository uses those technologies. If a reference is marked incomplete or not verified for the exact target, do not extrapolate.
+Read ecosystem-specific references when the repository uses those technologies. Use references/checklists/module-gate-record.md for every parent/module gate. If a reference is marked incomplete or not verified for the exact target, do not extrapolate.
 
 ## Phase 0 — Repository reconnaissance (read-only)
 
@@ -207,6 +209,7 @@ Stop and ask for a decision when:
 - references/maven-parent-first.md — Maven parent/aggregator gate.
 - references/gradle-workflow.md — Gradle root build gate.
 - references/module-gates.md — per-module change/review/validate/stabilize protocol.
+- references/checklists/ — pre-migration, dependency/deprecation and module gate checklists.
 - references/final-validation.md — repository-wide acceptance.
 - references/troubleshooting.md — diagnosis patterns and stop rules.
-- references/source-register.md — provenance and verified-as-of date.
+- references/source-register.md — provenance, coverage limitations and verified-as-of date.
