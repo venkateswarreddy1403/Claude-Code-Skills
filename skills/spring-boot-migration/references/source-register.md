@@ -259,3 +259,13 @@ The symbol-by-symbol comparison and documented release-note/Javadoc discrepancie
 | Spring Integration 7.2 | https://docs.spring.io/spring-integration/reference/7.2/whats-new.html | transitions/ecosystem-compatibility-4-1-to-4-2.md |
 
 These sources were checked against the exact Boot-managed versions in the route BOM comparisons. They support version-specific compatibility summaries, not an exhaustive API signature diff or third-party vendor certification.
+
+
+## Starter/module mapping source capture — reviewed 2026-12-29
+
+- Spring Boot 4.0 Migration Guide: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide
+- Spring Boot 4.1 Release Notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes
+- Spring Boot 4.2 Release Notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes
+- Apache Pulsar Spring migration: https://pulsar.apache.org/pulsar-spring/reference/migration.html
+
+The six source-verified mapping groups are summarized in transitions/starter-module-mapping-3-5-to-4-2.md. The Apache Pulsar artifacts are not managed by the Boot BOM; their new BOM/version must be managed independently.
