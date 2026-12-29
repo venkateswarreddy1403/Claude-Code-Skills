@@ -1,28 +1,56 @@
-# Official property-appendix version-resolution audit
+# Official property-appendix version and source audit
 
 **Retrieved:** 2026-12-30  
-**Purpose:** verify whether Spring's official application-properties appendix URLs actually serve the exact patch versions in the selected migration route.
+**Purpose:** establish exact-version source provenance and determine whether the generated application-properties appendix can be compared for the selected migration route.
 
-## Results
+## Exact release-tag source locations
 
-| Requested endpoint | HTTP result | Version in returned page metadata | Canonical/versioned page | Exact requested patch served? |
-|---|---:|---|---|---|
-| [Boot 3.5.16 appendix](https://docs.spring.io/spring-boot/3.5.16/appendix/application-properties/index.html) | 200 | 3.5.16 | `https://docs.spring.io/spring-boot/3.5/appendix/application-properties/index.html` | Yes, metadata identifies 3.5.16 |
-| [Boot 4.0.11 appendix](https://docs.spring.io/spring-boot/4.0.11/appendix/application-properties/index.html) | 200 | 4.0.10 | `https://docs.spring.io/spring-boot/4.0/appendix/application-properties/index.html` | **No** |
-| [Boot 4.1.4 appendix](https://docs.spring.io/spring-boot/4.1.4/appendix/application-properties/index.html) | 200 | 4.1.3 | `https://docs.spring.io/spring-boot/4.1/appendix/application-properties/index.html` | **No** |
-| [Boot 4.2.1 appendix](https://docs.spring.io/spring-boot/4.2.1/appendix/application-properties/index.html) | 200 | 4.2.0 | `https://docs.spring.io/spring-boot/4.2/appendix/application-properties/index.html` | **No** |
+The official Spring Boot repository contains the following exact release tags and source appendix entry points:
 
-The three later requested patch URLs returned HTTP 200, but HTTP success alone is not version proof. The returned page metadata identifies the preceding patch version. The canonical page URL is a release-line URL and does not establish that the requested patch-specific appendix was served.
+| Route endpoint | Exact source tag | Appendix source |
+|---|---|---|
+| 3.5.16 | `v3.5.16` | [application-properties/index.adoc](https://github.com/spring-projects/spring-boot/blob/v3.5.16/spring-boot-project/spring-boot-docs/src/docs/antora/modules/appendix/pages/application-properties/index.adoc) |
+| 4.0.11 | `v4.0.11` | [application-properties/index.adoc](https://github.com/spring-projects/spring-boot/blob/v4.0.11/documentation/spring-boot-docs/src/docs/antora/modules/appendix/pages/application-properties/index.adoc) |
+| 4.1.4 | `v4.1.4` | [application-properties/index.adoc](https://github.com/spring-projects/spring-boot/blob/v4.1.4/documentation/spring-boot-docs/src/docs/antora/modules/appendix/pages/application-properties/index.adoc) |
+| 4.2.1 | `v4.2.1` | [application-properties/index.adoc](https://github.com/spring-projects/spring-boot/blob/v4.2.1/documentation/spring-boot-docs/src/docs/antora/modules/appendix/pages/application-properties/index.adoc) |
 
-## Existing appendix diffs and their evidence boundary
+The exact-tag source files were retrieved successfully. The source entry points include Antora references to `partial$configuration-properties/*.adoc`; those generated partials are not present as ordinary files at the linked source paths.
 
-The local appendix comparisons remain useful discovery baselines:
+## Why exact source tags do not yet close the nine review units
+
+Spring Boot documents that its Antora site includes generated content that is not committed to Git. In particular, the application-properties appendix is generated from aggregated configuration metadata during the documentation build and included through the Antora zip-contents collector. The documentation build's `documentConfigurationProperties` task consumes aggregated `META-INF/spring-configuration-metadata.json` resources and writes generated appendix partials.
+
+Official implementation/build evidence:
+
+- [Spring Boot Antora documentation process](https://github.com/spring-projects/spring-boot/wiki/Antora) — explains that generated configuration-property appendix content is packaged into an aggregate-content ZIP.
+- [Boot 4.2.1 documentation module build](https://github.com/spring-projects/spring-boot/blob/v4.2.1/documentation/spring-boot-docs/build.gradle) — defines the configuration metadata aggregate and generated documentation tasks.
+- [Boot 3.5.16 documentation module build](https://github.com/spring-projects/spring-boot/blob/v3.5.16/spring-boot-project/spring-boot-docs/build.gradle) — shows the corresponding version-specific documentation build.
+- [Antora zip contents collector](https://github.com/spring-io/antora-zip-contents-collector-extension) — describes how generated content ZIPs are incorporated into Antora.
+
+Therefore, an exact Git tag proves the source version, but the checked-in appendix entry point alone does not contain the property rows/defaults needed for a reliable diff. The generated aggregate-content ZIP or a successful exact-tag documentation build is still required.
+
+## Documentation-site endpoint check
+
+The versioned documentation URLs were also checked:
+
+| Requested endpoint | HTTP result | Version in returned page metadata | Exact requested patch served? |
+|---|---:|---|---|
+| [Boot 3.5.16 appendix](https://docs.spring.io/spring-boot/3.5.16/appendix/application-properties/index.html) | 200 | 3.5.16 | Yes |
+| [Boot 4.0.11 appendix](https://docs.spring.io/spring-boot/4.0.11/appendix/application-properties/index.html) | 200 | 4.0.10 | No |
+| [Boot 4.1.4 appendix](https://docs.spring.io/spring-boot/4.1.4/appendix/application-properties/index.html) | 200 | 4.1.3 | No |
+| [Boot 4.2.1 appendix](https://docs.spring.io/spring-boot/4.2.1/appendix/application-properties/index.html) | 200 | 4.2.0 | No |
+
+A successful HTTP response and requested URL path are not proof of exact patch content. The returned page metadata identifies the preceding patch for the last three URLs.
+
+## Existing appendix diffs and evidence boundary
+
+The local appendix comparisons remain discovery baselines only:
 
 - 3.5.16 → 4.0.10: `property-appendix-diff-3-5-16-to-4-0-10.md`
 - 4.0.10 → 4.1.3: `property-appendix-diff-4-0-10-to-4-1-3.md`
 - 4.1.3 → 4.2.0: `property-appendix-diff-4-1-3-to-4-2-0.md`
 
-They must not be relabelled as the selected route's exact patch comparisons:
+They must not be relabelled as exact selected-route patch comparisons:
 
 - 3.5.16 → 4.0.11
 - 4.0.11 → 4.1.4
@@ -30,20 +58,14 @@ They must not be relabelled as the selected route's exact patch comparisons:
 
 Each route comparison has three review dimensions: added keys, removed keys and changed displayed defaults. All nine exact-route review units therefore remain **NOT-COVERED**. This is an evidence limitation, not a claim that no changes occurred.
 
-## How to close the gap safely
+## How to close the gap
 
-1. Prefer an official source whose returned metadata explicitly identifies the exact requested patch. Record the requested URL, HTTP status, final URL, `version`, `versioned-url`, `canonicalUrl`, retrieval date; add a content hash when the full response body is retained.
-2. If exact patch appendices are not published, use actual source and target application builds. Resolve each deployable module's runtime classpath at the exact patch, extract all packaged `META-INF/spring-configuration-metadata.json` resources and retain artifact coordinates, versions, classpath files and generated comparison CSV.
-3. Keep application-owned `@ConfigurationProperties`, dynamic `Environment`/`@Value` lookups, third-party contributions and runtime bindings as separate inventory obligations. Packaged metadata is not exhaustive.
-4. Do not infer a patch-level result from the preceding patch's appendix, the BOM, release notes or a synthetic-JAR test.
-5. Until matching evidence exists, preserve the nine units as NOT-COVERED and keep the route PARTIAL.
+1. Retrieve the exact-version Antora aggregate-content ZIP for each release from the official publication location, or build the official Spring Boot source tag and run its documentation-generation tasks.
+2. Extract the generated `configuration-properties` partials for each version and preserve the exact tag, artifact URL, retrieval date, content hash and build/source provenance.
+3. Parse property names and displayed defaults from the generated partials. Compare 3.5.16 → 4.0.11, 4.0.11 → 4.1.4 and 4.1.4 → 4.2.1 independently.
+4. Produce one evidence report per route with separate added-key, removed-key and changed-default sections. Manually inspect ambiguous or duplicate entries.
+5. Keep application-specific metadata, dynamic `Environment`/`@Value` lookups, third-party contributions and runtime bindings as separate inventory obligations. The published appendix is not exhaustive.
+6. Do not infer patch-level results from the preceding patch's appendix, a BOM, release notes or synthetic-JAR tests.
+7. Until generated exact-version property rows are compared and reviewed, preserve all nine units as NOT-COVERED and keep readiness PARTIAL.
 
-## Official sources
-
-- [Spring Boot 3.5.16 application-properties appendix](https://docs.spring.io/spring-boot/3.5.16/appendix/application-properties/index.html)
-- [Spring Boot 4.0.11 application-properties appendix](https://docs.spring.io/spring-boot/4.0.11/appendix/application-properties/index.html)
-- [Spring Boot 4.1.4 application-properties appendix](https://docs.spring.io/spring-boot/4.1.4/appendix/application-properties/index.html)
-- [Spring Boot 4.2.1 application-properties appendix](https://docs.spring.io/spring-boot/4.2.1/appendix/application-properties/index.html)
-- [Spring Boot configuration metadata format](https://docs.spring.io/spring-boot/4.2/specification/configuration-metadata/format.html)
-
-**Validation boundary:** these are official documentation-page retrievals and metadata checks. No application classpath was available in this repository-only review, and no exact-route application metadata CSV was generated.
+**Validation boundary:** exact-tag appendix entry points and official documentation-generation mechanisms have been verified. The generated aggregate-content ZIPs were not retrieved, no exact-route property-row diff was produced, and no application classpath was available. The nine units remain open; no coverage increase is justified.
