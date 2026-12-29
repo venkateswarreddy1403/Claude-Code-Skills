@@ -296,7 +296,7 @@ This list is a portfolio review index, not a compatibility guarantee. For each p
 | `spring.devtools.livereload.enabled` | Same key; default changes to disabled | Set true only if desired. |
 | `spring.jackson.*` | Jackson 3 configuration | Review mapper and property behavior; compatibility namespace for Jackson 2 is `spring.jackson2`. |
 
-The complete official 3.5.8 → 4.0.0 deprecated/added/removed property tables are preserved in [config-property-diff-3-5-8-to-4-0-0.md](config-property-diff-3-5-8-to-4-0-0.md). That changelog is not a patch-exact 3.5.16 → 4.0.11 metadata diff. Before migration, compare the exact selected versions' configuration metadata and relevant patch changelogs. The properties migrator is diagnostic support, not a substitute for a complete property inventory.
+The complete official 3.5.8 → 4.0.0 deprecated/added/removed property tables are preserved in [config-property-diff-3-5-8-to-4-0-0.md](config-property-diff-3-5-8-to-4-0-0.md). A direct key/default comparison of the versioned 3.5.16 and 4.0.10 application-properties appendices is in [property-appendix-diff-3-5-16-to-4-0-10.md](property-appendix-diff-3-5-16-to-4-0-10.md). The latter is a docs-level diff, not a complete application-classpath metadata or runtime-binding diff. Before migration, compare the exact selected versions' configuration metadata and relevant patch changelogs. The properties migrator is diagnostic support, not a substitute for a complete property inventory.
 
 ## 14. Properties migrator procedure
 

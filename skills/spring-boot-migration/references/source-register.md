@@ -128,3 +128,6 @@ The versioned Boot 3.5.16 and 4.0.10 Maven/Gradle plugin references were compare
 
 
 Official Spring portfolio sources reviewed for Boot 4.0 ecosystem coverage on 2026-12-29: Spring Framework 7.0 release notes, Spring Security 7.0 migration, Spring Data 2025.1 release notes, Spring Batch 6.0 migration guide, Spring AMQP 4.0 What's New, Spring Kafka 4.0 What's New, Spring Integration 7.0 What's New and the Spring Cloud release-train compatibility matrix. The curated summary and exact source links are in `transitions/ecosystem-compatibility-3-5-to-4-0.md`.
+
+
+The official versioned application-properties appendices were retrieved and their HTML metadata confirmed Boot 3.5.16 and Boot 4.0.10. A key/default diff (134 added, 134 removed, 17 changed defaults) is stored in `transitions/property-appendix-diff-3-5-16-to-4-0-10.md`. The documentation itself notes that additional JARs can contribute properties, so this is not a complete application-specific effective property inventory.
