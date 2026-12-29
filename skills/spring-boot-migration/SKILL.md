@@ -61,7 +61,7 @@ Always read:
    - For the 4.1.3 → 4.2.0 property appendix comparison, read references/transitions/property-appendix-diff-4-1-3-to-4-2-0.md.
    - For the exact 4.1.4 → 4.2.1 Maven BOM comparison, read references/transitions/bom-diff-4-1-4-to-4-2-1.md.
    - For Maven/Gradle plugin changes from 4.1 to 4.2, read references/transitions/build-plugin-diff-4-1-to-4-2.md.
-   - For Boot 4.2 ecosystem versions and compatibility checks, read references/transitions/ecosystem-compatibility-4-1-to-4-2.md. If the application uses Spring Cloud, stop for compatibility verification because the current official matrix does not list Boot 4.2.x.
+   - For Boot 4.2 ecosystem versions and compatibility checks, read references/transitions/ecosystem-compatibility-4-1-to-4-2.md. Spring Cloud 2026.0.1 is documented as based on Boot 4.2.1; verify the exact Cloud train against the exact Boot patch and the modules used.
    - If using Spring gRPC, read references/transitions/spring-grpc-1-0-to-1-1.md.
    - For Boot 4.1 portfolio version alignment and migration checks, read references/transitions/ecosystem-compatibility-4-0-to-4-1.md.
    - For the Spring Boot 3.5 → 4.0 transition, also read references/transitions/3-5-to-4-0-detailed-inventory.md.
