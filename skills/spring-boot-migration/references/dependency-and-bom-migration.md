@@ -53,3 +53,11 @@ Use the source-verified six-group mapping inventory for Boot 3.5.16 → 4.2.1:
 - transitions/starter-module-mapping-3-5-to-4-2.md
 
 It covers the Boot 4.0 modular starter architecture, renamed starter aliases, per-technology test starters, classic transitional starters, module/package moves and Undertow removal, the Boot 4.1 Batch Mongo module, and the Boot 4.2 AMQP/Pulsar starter changes. Confirm the actual application's dependency graph before changing coordinates.
+
+
+## Route-specific Gradle dependency alignment
+
+Use the six-check reference for version catalogs, platform/BOM import, convention plugins, dependency locking, plugin management and resolution strategy:
+- transitions/gradle-dependency-alignment-3-5-to-4-2.md
+
+The guide includes the Boot 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1 plugin/wrapper alignment. It is a documentation checklist; inspect the actual project's settings, catalogs, lockfiles and dependency graph before claiming implementation validation.
