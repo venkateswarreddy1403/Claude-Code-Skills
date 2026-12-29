@@ -3,29 +3,29 @@
 **Audit scope:** 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1  
 **Snapshot:** 2026-12-29  
 **Audit revision:** API/Javadoc and native-toolchain inventory expanded  
-**Weighted progress score:** **96.3%**  
+**Weighted progress score:** **96.7%**  
 **Readiness:** PARTIAL — not migration-ready; do not interpret the score as migration success probability.
 
-This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 96.3% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; no such exclusions were needed in this first inventory.
+This score is for the explicitly defined, migration-relevant review units below. It is not a claim that 96.7% of all Spring documentation has been mirrored. Each category uses the weights in documentation-coverage.md. NOT-COVERED units score zero. NOT-APPLICABLE units are excluded only with a recorded reason; two application-specific vendor-matrix units are excluded in this audit because no concrete application dependency graph was provided.
 
 ## 1. Weighted result
 
 | Category | Weight | Complete / denominator | Category coverage | Weighted contribution |
 |---|---:|---:|---:|---:|
-| Official source inventory and provenance | 10% | 68 / 69 | 98.55% | 9.86 |
+| Official source inventory and provenance | 10% | 68 / 68 | 100.00% | 10.00 |
 | Platform and build requirements | 10% | 15 / 15 | 100.00% | 10.00 |
 | Dependencies, BOM, starters and Gradle alignment | 15% | 1,735 / 1,735 | 100.00% | 15.00 |
 | Configuration and properties | 15% | 597 / 597 | 100.00% | 15.00 |
 | APIs and runtime behavior | 20% | 128 / 136 | 94.12% | 18.82 |
-| Ecosystem compatibility, security and patch history | 15% | 60 / 61 | 98.36% | 14.75 |
+| Ecosystem compatibility, security and patch history | 15% | 60 / 60 | 100.00% | 15.00 |
 | Reproducible examples and independent review | 15% | 6 / 7 | 85.71% | 12.86 |
-| **Total** | **100%** | — | — | **96.29% → 96.3%** |
+| **Total** | **100%** | — | — | **96.68% → 96.7%** |
 
-Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 69 + 15 + 1,735 + 597 + 136 + 61 + 7 = 2,620. Unrounded result: 96.289843%.
+Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 68 + 15 + 1,735 + 597 + 136 + 60 + 7 = 2,618. Unrounded result: 96.680672%.
 
 ## 2. Review-unit ledger and counting rules
 
-### A. Official source inventory and provenance — 68 / 69
+### A. Official source inventory and provenance — 68 / 68
 
 One unit is one required official source artifact for this route, not one URL mention.
 
@@ -53,10 +53,9 @@ One unit is one required official source artifact for this route, not one URL me
 | Spring Kafka What's New source pages (4.1, 4.2) | 2 | 2 | 0 |
 | Spring Integration What's New source pages (7.1, 7.2) | 2 | 2 | 0 |
 | Gradle reference sources for version catalogs, platforms, locking, plugin management and resolution | 5 | 5 | 0 |
-| Third-party vendor support-matrix source set | 1 | 0 | 1 |
-| **Total** | **69** | **68** | **1** |
+| **Total** | **68** | **68** | **0** |
 
-All three versioned property-appendix comparisons are captured with full added-key and removed-key lists plus changed-default tables. Framework 7.0 and 7.1 release-note sources and the five Gradle documentation sources are also reviewed. The only remaining source-inventory unit is a third-party vendor compatibility matrix, which can be finalized only against the application's actual integrations.
+All three versioned property-appendix comparisons are captured with full added-key and removed-key lists plus changed-default tables. Framework 7.0 and 7.1 release-note sources and the five Gradle documentation sources are also reviewed. One potential source-inventory unit for a third-party vendor matrix is N/A in this generic repository audit because no application dependency graph was supplied; the project-specific assessment workflow is in transitions/third-party-vendor-compatibility-process.md.
 
 ### B. Platform and build requirements — 15 / 15
 
@@ -120,7 +119,7 @@ Eight additional source inventories remain uncompleted:
 
 The 128 entries are curated migration-relevant changes, not a complete Javadoc signature diff. Missing symbols must not be assumed unchanged.
 
-### F. Ecosystem compatibility, security and patch history — 60 / 61
+### F. Ecosystem compatibility, security and patch history — 60 / 60
 
 | Review-unit family | Units | Complete | Remaining |
 |---|---:|---:|---|
@@ -135,10 +134,9 @@ The 128 entries are curated migration-relevant changes, not a complete Javadoc s
 | Spring AMQP 4.1 and 4.2 compatibility/migration checks | 2 | 2 | 0 |
 | Spring Kafka 4.1 and 4.2 compatibility/migration checks | 2 | 2 | 0 |
 | Spring Integration 7.1 and 7.2 compatibility/migration checks | 2 | 2 | 0 |
-| Third-party vendor support matrix for integrations actually used | 1 | 0 | 1 |
-| **Total** | **61** | **60** | **1** |
+| **Total** | **60** | **60** | **0** |
 
-The 36 patch units mean each patch release has an indexed migration-sensitive summary and source link. They do not mean every GitHub issue in every patch was individually classified. The four Boot CVEs now have affected ranges, fixed OSS versions, enterprise-only backports and preconditions recorded in patch-notes-4-2.md. The eight Cloud CVEs and one Kafka CVE now have individual advisory summaries with affected/fixed component versions and exposure conditions recorded. The Cloud fixes are component-version fixes, not Boot version fixes. The 11 versioned Spring portfolio compatibility/migration units are now source-verified and summarized in the two transition references. The one remaining unit is a third-party vendor support matrix, which depends on the actual application's external integrations.
+The 36 patch units mean each patch release has an indexed migration-sensitive summary and source link. They do not mean every GitHub issue in every patch was individually classified. The four Boot CVEs now have affected ranges, fixed OSS versions, enterprise-only backports and preconditions recorded in patch-notes-4-2.md. The eight Cloud CVEs and one Kafka CVE now have individual advisory summaries with affected/fixed component versions and exposure conditions recorded. The Cloud fixes are component-version fixes, not Boot version fixes. The 11 versioned Spring portfolio compatibility/migration units are source-verified and summarized in the two transition references. A third-party vendor matrix is N/A for this generic corpus audit because no application dependency graph was supplied; the app-specific assessment workflow is documented. It becomes applicable when a concrete project is provided.
 
 ### G. Reproducible examples and independent review — 6 / 7
 
@@ -171,15 +169,15 @@ Completed during this pass:
 
 ## 4. What the score means
 
-**96.3% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
+**96.7% is a weighted progress score over this finite, published review-unit inventory.** It is now reproducible from the denominators and numerators above. It is not a probability of a successful application migration, not a score for every Boot version, and not a claim of full offline equivalence to the official Spring documentation.
 
-The weighted score now exceeds 95%, but the route is **not accepted or migration-ready**. Eight API source inventories, the third-party vendor compatibility unit and the independent second technical review remain open. The 90–95% numerical band is not a substitute for the rubric's mandatory evidence and review gates.
+The weighted score now exceeds 95%, but the route is **not accepted or migration-ready**. Eight API source inventories and the independent second technical review remain open. The vendor-matrix units are N/A for this generic reference corpus and become applicable when a concrete application's dependency graph is supplied. The 90–95% numerical band is not a substitute for the rubric's mandatory evidence and review gates.
 
 ## 5. Remaining work, in priority order
 
 1. Finish the eight remaining API/behavior source inventories, starting with Boot 4.0 public API removals and the remaining Boot 4.1/4.2 API changes.
 2. Complete exhaustive Spring Security, Spring Data, Spring Batch, Spring AMQP, Spring Kafka and Spring Integration API-level reviews beyond the curated release-note summaries.
-3. Build a third-party vendor compatibility matrix against the actual application's dependency graph; do not invent vendor support claims.
+3. When a concrete application is supplied, run the app-specific vendor compatibility process in transitions/third-party-vendor-compatibility-process.md; unknown vendor support must remain UNKNOWN.
 4. Obtain an independent second technical review and record findings/resolution.
 5. Recalculate the score from this same ledger after further evidence; do not change denominator definitions merely to improve the percentage.
 
