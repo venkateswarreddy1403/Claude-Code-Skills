@@ -276,6 +276,10 @@ Inspect:
 
 For every finding, link it to one or more ledger IDs and a test or evidence artifact. A code search with no match is not sufficient for dynamic/reflection/config-driven behavior; document the limitations and add runtime evidence or keep the item BLOCKED.
 
+## 12. Scenario-based breakage review
+
+Complete [scenario-based-breakage-review.md](scenario-based-breakage-review.md) and map every applicable scenario to stable ledger IDs. This includes conditional/profile-specific routes, gateway and proxy behavior, security matcher ordering, historical serialization, database/message coexistence, restartability, packaging/AOT, graceful shutdown and rollback. An unknown or untestable critical scenario remains BLOCKED; it is not silently treated as not applicable.
+
 ## 12. Zero-blocker final sign-off
 
 The phrase **"no breaking points"** is an acceptance goal, not something a generic skill can guarantee before seeing and executing the application. The skill must therefore enforce the following decision:
