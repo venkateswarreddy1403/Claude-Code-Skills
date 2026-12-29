@@ -132,6 +132,10 @@ def compare(source: dict[str, list[dict[str, Any]]], target: dict[str, list[dict
             status = "REMOVED"
         else:
             changes = []
+            if src["artifact"] != tgt["artifact"]:
+                changes.append("CONTRIBUTING_ARTIFACT_CHANGED")
+            if src["source_type"] != tgt["source_type"]:
+                changes.append("SOURCE_TYPE_CHANGED")
             if src["type"] != tgt["type"]:
                 changes.append("TYPE_CHANGED")
             if src["default"] != tgt["default"]:
