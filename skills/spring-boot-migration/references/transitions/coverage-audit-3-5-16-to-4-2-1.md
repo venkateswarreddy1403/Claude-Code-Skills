@@ -40,8 +40,10 @@ One unit is one required official source artifact for this route, not one URL me
 | Maven plugin versioned source references, two endpoints per transition | 6 | 6 | 0 |
 | Gradle plugin versioned source references, two endpoints per transition | 6 | 6 | 0 |
 | Framework 7.0 and 7.1 release/migration source sets | 2 | 1 | 1 |
-| Spring Cloud compatibility source for the selected Boot 4.2.1 baseline | 1 | 1 | 0 |\n| Individual Spring Cloud CVE advisories listed in the 2026.0.1 train announcement | 8 | 8 | 0 |
-| Spring Kafka 4.2.1 release source | 1 | 1 | 0 |\n| Individual Spring Kafka CVE advisory | 1 | 1 | 0 |
+| Spring Cloud compatibility source for the selected Boot 4.2.1 baseline | 1 | 1 | 0 |
+| Individual Spring Cloud CVE advisories listed in the 2026.0.1 train announcement | 8 | 8 | 0 |
+| Spring Kafka 4.2.1 release source | 1 | 1 | 0 |
+| Individual Spring Kafka CVE advisory | 1 | 1 | 0 |
 | Individual Boot security advisories CVE-2026-59463 through 59466 | 4 | 4 | 0 |
 | Third-party vendor support-matrix source set | 1 | 0 | 1 |
 | **Total** | **50** | **46** | **4** |
