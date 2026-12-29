@@ -176,7 +176,7 @@ The earlier statement that no Spring Cloud train was listed for Boot 4.2.x is su
 
 Added `transitions/api-and-behavior-migration-4x.md` from the official Spring Boot 4.1 and 4.2 release notes and Spring Framework 7.1 release notes. It records selected exact Boot API deprecations, AMQP starter/module split, Pulsar deprecation, forwarded-header and Tomcat property changes, and behavior changes requiring project tests. Framework 7.1 notes include the removal of `HandlerMappingIntrospector`, RestTemplate deprecation, converter changes, ProblemDetail behavior, multipart limits and other migration-sensitive changes.
 
-This is a curated migration inventory, not a complete API signature database. The Boot 4.0-deprecated API set removed in later releases and full patch/CVE review remain open. Sources:
+This is a curated migration inventory, not a complete API signature database. The Boot 4.0 deprecation set has now been cross-checked against Boot 4.1/4.2 Javadocs; exact 4.1 removal inventory remains open, and the OperationMethod release-note/Javadoc discrepancy is explicitly documented. Full patch issue/CVE review remains open. Sources:
 - https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes
 - https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes
 - https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.1-Release-Notes
@@ -233,3 +233,4 @@ These individual advisories have now been reviewed for affected component ranges
 | Spring Boot 4.2 Javadoc deprecated list | https://docs.spring.io/spring-boot/4.2/api/java/deprecated-list.html | Target Boot 4.2.1 symbol presence/deprecation cross-check. |
 
 The symbol-by-symbol comparison and documented release-note/Javadoc discrepancies are in transitions/api-and-behavior-migration-4x.md. Javadoc presence/absence is recorded separately from runtime or application-level implementation validation.
+\n\n## Route-specific system requirements — reviewed 2026-12-29\n\n- The exact Java, Maven, Gradle, GraalVM and Native Build Tools matrix for Boot 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1 is stored in transitions/system-requirements-3-5-to-4-2.md.\n- GraalVM baseline: 22.3 → 25 → 25. Native Build Tools: 0.10.6 → 0.11.5 → 1.1.18.\n- Official versioned system-requirements pages are recorded in that matrix. No application build/native-image execution is claimed.\n
