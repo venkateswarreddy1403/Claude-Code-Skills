@@ -184,3 +184,33 @@ Search results are candidates, not proof of impact. Review code semantics and ef
 - Perform an independent technical review.
 
 Until those tasks are complete, Boot 3.5 → 4.2 API coverage remains **PARTIAL**.
+
+## Additional 4.2 migration-sensitive source changes (release-note cross-check)
+
+The following changes were cross-checked against the official Boot 4.2 release notes and the v4.2.1 release record on 2026-12-29. They are added here as explicit review units so they are not hidden in general prose.
+
+| Change unit | Source-backed change | Detection / action | Validation |
+|---|---|---|---|
+| AMQP protocol selection | Boot 4.2 adds generic AMQP 1.0 support and RabbitMQ-specific AMQP 1.0 support, while RabbitMQ AMQP 0.9 moves to the RabbitMQ-specific module/starter. | Identify broker protocol and starter/module coordinates; select the RabbitMQ 0.9, RabbitMQ 1.0, or generic AMQP 1.0 starter intentionally. | Start the actual broker integration and test connection, credentials, TLS, health and message round-trip. |
+| Forwarded header naming | Framework 7.1 requires choosing standard Forwarded versus X-Forwarded-*; Boot defaults to X-Forwarded-*. | Check reverse-proxy header contract and set server.request.header.forwarded.naming only when RFC 7239 is required. | Test scheme, host, port, prefix and redirect generation through the production proxy. |
+| Forwarded prefix | X-Forwarded-Prefix is ignored by default; prefix handling is opt-in and server-dependent. | If proxy routing depends on prefix, set server.request.header.forwarded.use-prefix=true only with a supported server/strategy. | Test context path, generated links, redirects and actuator paths behind the proxy. |
+| SSL bundle option enforcement | Unsupported cipher/protocol options now fail startup for gRPC, LDAP and OTLP components rather than being silently ignored. | Inventory SSL bundles and their consumers; split bundles when a consumer cannot apply the requested options. | Start each affected client/server/exporter with the exact bundle and verify negotiated TLS settings. |
+| Set/Map binding order | Boot-managed configuration property Set/Map binding now consistently preserves configuration-file order. | Search code that relies on raw Set/Map iteration or ordering side effects. | Add deterministic binding and downstream behavior tests. |
+| Janino management | Boot no longer manages Janino's dependency version after upstream Logback support removal. | If Janino is used directly, add an explicit compatible version and owner; otherwise remove unused direct/transitive assumptions. | Inspect resolved dependency tree and test the feature that required Janino. |
+| Micrometer meter conventions | Several JVM meter convention classes are deprecated in favor of narrower convention classes; Boot fails fast if deprecated and replacement conventions coexist. | Search custom convention beans and replace them one by one. | Start with the complete metrics configuration and assert expected meter names/tags. |
+| LongTaskTimer behavior | management.metrics.observations.ignored-meters is removed and auto-configured LongTaskTimer creation is no longer the default. | Review dashboards/alerts and use management.metrics.observations.include-active-long-task-timer=true only when the old behavior is required. | Assert the meter registry contains the expected timer and verify dashboard queries. |
+| Metrics test registry | Test registry no longer joins Micrometer's global registry by default. | Find tests reading Metrics.globalRegistry; opt in explicitly via @AutoConfigureMetrics(useGlobalRegistry = true) or the documented property if intended. | Run tests in isolation and as a suite to detect registry leakage/order dependence. |
+| gRPC reflection default | Boot 4.2.1 no longer enables gRPC server reflection by default. | If tools/clients depend on reflection, set spring.grpc.server.reflection.enabled=true explicitly. | Query server reflection in an integration test or with the team's normal diagnostic client. |
+| gRPC inbound size limit | gRPC inbound message and metadata max-size properties accept -1 for unlimited in 4.2.1. | Review any configured size values; do not set unlimited without a documented security/resource rationale. | Test boundary payloads and rejection behavior at the configured limit. |
+| Relative redirects | server.tomcat.servlet.use-relative-redirects defaults to true in Boot 4.2. | Review redirects and absolute URL assumptions; explicitly set false only if required by the application's contract. | Test redirect Location headers with and without context path and proxy headers. |
+| Multipart limits | WebFlux multipart defaults to 1 MB disk usage per part and 50 parts. | Compare upload requirements and set explicit bounded values appropriate to the application. | Test one part above/below the limit and requests at/above the part-count boundary. |
+| Redis database selection | spring.data.redis.database is now applied to master/replica connections. | Check whether previous deployments accidentally used database 0 despite a configured index. | Verify actual selected database and read/write isolation with the configured topology. |
+| Buildpacks base image | Default builder changes to an Ubuntu Resolute-based builder. | Pin builder/run images when reproducibility, native packages or organizational base-image policies require it. | Build image in CI and inspect OS/base image, packages, CVE scan and startup. |
+
+**Evidence:**
+- Spring Boot 4.2 Release Notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes
+- Spring Boot v4.2.1 release: https://github.com/spring-projects/spring-boot/releases/tag/v4.2.1
+
+## Scope still not exhaustive
+
+This table expands the 4.2 source-backed behavior set; it does not close the complete Boot 4.0 deprecation-removal inventory, Framework 7.0 API inventory, or exact public member/signature comparisons for every Spring portfolio project. Those remain explicit NOT-COVERED units in the route audit. Absence from this table is not evidence that an API is unchanged.
