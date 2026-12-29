@@ -126,3 +126,19 @@ A warning is logged when the OS distribution name or version differs. Review cus
 - Boot 4.2 system requirements: https://docs.spring.io/spring-boot/4.2/system-requirements.html
 
 **Evidence status:** SOURCE-VERIFIED from versioned plugin references and Boot 4.2 release notes. No actual image build was executed.
+
+
+## 5.1 Native-image toolchain baseline
+
+The versioned Boot 4.1.3 and 4.2 system-requirements pages specify the same native toolchain minimums:
+
+| Tool | Boot 4.1.3 | Boot 4.2 line |
+|---|---:|---:|
+| GraalVM Community / Native Image | 25+ | 25+ |
+| Native Build Tools | 1.1.18 | 1.1.18 |
+
+No Native Build Tools or GraalVM minimum change is documented between these two lines. Keep the Maven/Gradle Native Build Tools plugin aligned at 1.1.18 or later as appropriate to the selected supported toolchain, and verify the actual native-image executable in CI.
+
+Official sources:
+- https://docs.spring.io/spring-boot/4.1/system-requirements.html
+- https://docs.spring.io/spring-boot/4.2/system-requirements.html
