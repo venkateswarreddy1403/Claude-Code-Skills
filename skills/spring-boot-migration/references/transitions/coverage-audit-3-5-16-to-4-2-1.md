@@ -117,7 +117,7 @@ Eight additional source inventories remain uncompleted:
 8. Spring Kafka 4.1/4.2 API and behavior changes.
 9. Spring AMQP 4.1/4.2 and Spring Batch 6.1 API/behavior changes.
 
-The 128 entries are curated migration-relevant changes, not a complete Javadoc signature diff. Missing symbols must not be assumed unchanged.
+The 136 entries are curated migration-relevant changes, not a complete Javadoc signature diff. Missing symbols must not be assumed unchanged.
 
 ### F. Ecosystem compatibility, security and patch history — 60 / 60
 
