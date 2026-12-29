@@ -1,0 +1,133 @@
+# Spring Boot 4.1 → 4.2 ecosystem compatibility notes
+
+**Snapshot date:** 2026-12-29  
+**Exact BOM comparison:** Spring Boot 4.1.4 → 4.2.1.  
+**Sources:** published Boot BOM, Boot 4.2 release notes and official Spring Cloud compatibility page.
+
+## 1. Boot-managed ecosystem baseline
+
+| Ecosystem | Boot 4.1.4 | Boot 4.2.1 | Migration significance |
+|---|---:|---:|---|
+| Spring Framework | 7.0.12 | 7.1.1 | Framework 7.1 introduces RestTemplate deprecation and forwarded-header changes. |
+| Spring Security | 7.1.4 | 7.2.1 | Security minor upgrade; review servlet/reactive, OAuth2 and authorization behavior. |
+| Spring Data BOM | 2026.0.4 | 2026.1.1 | New Data train; review store-specific migration notes. |
+| Spring Batch | 6.0.7 | 6.1.1 | Batch minor upgrade; MongoDB JobRepository supports any PlatformTransactionManager. |
+| Spring AMQP | 4.1.4 | 4.2.1 | New AMQP 1.0 and RabbitMQ starter split; review protocol/client configuration. |
+| Spring Kafka | 4.1.4 | 4.2.1 | Dedicated KafkaAdmin configuration for listeners and templates. |
+| Spring Integration | 7.1.4 | 7.2.1 | Module/API changes; review integrations in use. |
+| Spring GraphQL | 2.0.8 | 2.1.1 | Minor upgrade; HTTP method configuration added by Boot. |
+| Spring HATEOAS | 3.1.4 | 3.2.0 | Minor upgrade. |
+| Spring LDAP | 4.1.4 | 4.2.1 | Minor upgrade; SSL bundle and embedded LDAP behavior changes. |
+| Spring Session | 4.1.2 | 4.2.0 | Minor upgrade. |
+| Spring Web Services | 5.0.5 | 5.1.1 | Minor upgrade. |
+| Spring gRPC | 1.1.0 (or aligned 1.1.x) | 1.1.2 | Check gRPC server reflection default and inbound size limits. |
+| Micrometer | 1.17.4 | 1.18.1 | Metrics convention classes are deprecated/renamed. |
+| Micrometer Tracing | 1.7.4 | 1.8.1 | Tracing/MDC and OpenTelemetry conventions changed. |
+| Reactor BOM | 2025.0.10 | 2026.0.1 | Reactor generation change. |
+| Hibernate ORM | 7.4.18.Final | 7.4.18.Final | Same version in the selected patch BOMs. |
+| Hibernate Validator | 9.1.6.Final | 9.1.6.Final | Same version. |
+| Jackson 3 | 3.1.9 | 3.1.9 | Same version. |
+| Kafka client | 4.2.2 | 4.4.0 | Kafka client minor upgrade. |
+| Rabbit AMQP client | 5.37.1 | 5.37.1 | Same version. |
+| RabbitMQ AMQP 1.0 client | 1.7.0 | 1.7.0 | New generic/Rabbit-specific AMQP 1.0 integration is managed. |
+| RabbitMQ Stream client | 1.12.0 | 1.12.0 | Same version. |
+| Kotlin | 2.3.21 | 2.4.21 | Kotlin compiler/library generation change. |
+| JUnit Jupiter | 6.0.3 | 6.1.3 | JUnit minor upgrade. |
+| Testcontainers | 2.0.5 | 2.0.5 | Same version. |
+| jOOQ | 3.20.x | 3.21.10 | jOOQ generation change; check Java/database compatibility. |
+| Tomcat | 11.0.30 | 11.0.30 | Same version. |
+| Jetty | 12.1.16 | 12.1.16 | Same version. |
+| Netty | 4.2.22.Final | 4.2.22.Final | Same version. |
+| gRPC Java | 1.80.x | 1.84.1 | gRPC client/server library update. |
+
+Use the exact complete comparison in bom-diff-4-1-4-to-4-2-1.md; the table above is a curated summary.
+
+## 2. Spring Framework 7.1 and Spring REST clients
+
+- Framework 7.1 deprecates RestTemplate for removal. Boot 4.2 deprecates the supporting RestTemplate/TestRestTemplate auto-configuration, builders, customizers, observation support and mock-server integration.
+- Migrate application clients to RestClient and tests to RestTestClient.
+- ForwardedHeaderFilter and ForwardedHeaderTransformer now require an explicit choice between standard RFC 7239 Forwarded and X-Forwarded-* headers.
+- Review proxy behavior and forwarded-prefix handling. Boot 4.2 defaults to X-Forwarded-* and ignores X-Forwarded-Prefix by default.
+- WebFlux multipart request limits are now finite by default: 1 MB per part and 50 parts.
+
+## 3. Spring AMQP 4.2 and RabbitMQ
+
+- Boot 4.2 moves existing RabbitMQ AMQP 0.9 support from spring-boot-amqp / spring-boot-starter-amqp to spring-boot-rabbitmq / spring-boot-starter-rabbitmq.
+- Generic AMQP 1.0 uses spring-boot-starter-amqp and the Qpid ProtonJ2 client.
+- RabbitMQ-specific AMQP 1.0 uses spring-boot-starter-amqp-rabbitmq.
+- Boot classes move from org.springframework.boot.amqp to org.springframework.boot.rabbitmq.
+- Existing spring.rabbitmq.* properties remain for AMQP 0.9; RabbitMQ AMQP 1.0 uses spring.amqp.rabbitmq.*.
+- RabbitMQ AMQP 1.0 may authenticate anonymously when credentials are absent; do not assume guest/guest defaults. When SSL is configured, the port can default to 5671.
+- Health indicator naming changes to amqprabbit so it can coexist with AMQP 0.9.
+
+Test each protocol independently; a successful AMQP 0.9 connection does not prove AMQP 1.0 behavior is correct.
+
+## 4. Spring Batch 6.1
+
+Boot 4.2 manages Spring Batch 6.1.1. The Boot release notes add support for using the MongoDB JobRepository with any PlatformTransactionManager. Review transaction-manager selection, job metadata persistence, restart behavior and MongoDB transaction configuration if using Batch with MongoDB.
+
+## 5. Spring Kafka 4.2
+
+- Boot can configure a dedicated KafkaAdmin for KafkaTemplate and listener containers.
+- Dedicated configuration namespaces are spring.kafka.template.admin and spring.kafka.listener.admin.
+- Review admin client IDs, security protocol, SSL bundles, trust/key stores, fail-fast behavior and operation timeouts separately for templates and listeners.
+- Kafka client moves to 4.4.0 in the selected Boot BOM. Validate broker compatibility and test KRaft-based deployments.
+
+## 6. Spring Security 7.2 and identity integrations
+
+Boot manages Spring Security 7.2.1. Review the exact 7.2 release notes and migration guidance for servlet/reactive filter chains, method security, OAuth2/OIDC, SAML2, LDAP, CSRF, CORS and session behavior. Do not infer security compatibility solely from successful dependency resolution.
+
+## 7. Spring Data 2026.1 and persistence
+
+Boot manages Spring Data 2026.1.1. Review the Spring Data 2026.1 release notes for Commons, JPA, JDBC, R2DBC, MongoDB and Redis modules used by the application. Re-test:
+- Repository query parsing and projections.
+- JPA/Hibernate 7.4 integration and custom query enhancements.
+- JDBC/R2DBC mapping, identifier quoting and transaction semantics.
+- MongoDB stored UUID/numeric representations and custom conversions.
+- Redis cache/listener behavior.
+
+## 8. Spring Cloud compatibility is not yet confirmed
+
+**Official source:** https://spring.io/projects/spring-cloud
+
+The current official Spring Cloud compatibility table retrieved on 2026-12-29 lists:
+- Spring Cloud 2025.1.x for Boot 4.0.x.
+- Spring Cloud 2025.1.x for Boot 4.1.x starting with 2025.1.2.
+- It does not list a Spring Cloud release train compatible with Boot 4.2.x.
+
+Therefore, if the application uses Spring Cloud, treat Boot 4.2 compatibility as **NOT-COVERED / STOP FOR VERIFICATION** until Spring Cloud publishes an updated official compatibility matrix. Do not assume 2026.0.x is compatible merely because it is the latest Cloud train.
+
+## 9. Validation checklist
+
+- [ ] RestTemplate/TestRestTemplate support is migrated to RestClient/RestTestClient or explicitly accepted as deprecated.
+- [ ] Correct AMQP starter and protocol are selected; existing RabbitMQ AMQP 0.9 applications use the RabbitMQ starter.
+- [ ] RabbitMQ AMQP 1.0 authentication, SSL, health and template defaults are tested.
+- [ ] Forwarded headers and reverse-proxy behavior are tested with the real ingress configuration.
+- [ ] WebFlux multipart limits are set appropriately for production uploads.
+- [ ] Redis master/replica database selection is intentional.
+- [ ] Embedded LDAP SSL bundle is configured and client properties are reviewed.
+- [ ] Unsupported SSL bundle options are removed or isolated in separate bundles.
+- [ ] Kafka listener/template admin configurations are validated independently.
+- [ ] Spring Batch MongoDB JobRepository and transaction-manager behavior is tested.
+- [ ] Micrometer convention replacements and OpenTelemetry configuration are checked.
+- [ ] gRPC reflection is explicitly enabled if required; inbound max-size -1 semantics are understood.
+- [ ] Spring Cloud compatibility is verified from an official updated matrix before deployment.
+
+## 10. Evidence limitations
+
+- **SOURCE-VERIFIED:** exact managed versions are from the published Boot 4.1.4 and 4.2.1 BOMs; major changes are from Boot 4.2 release notes and official Spring Cloud compatibility page retrieved 2026-12-29.
+- **NOT-COVERED:** official Spring Cloud compatibility for Boot 4.2.x was not listed in the current matrix.
+- **NOT-YET-VERIFIED:** full API-level migration inventories for every Spring Security 7.2, Data 2026.1, Batch 6.1, AMQP 4.2, Kafka 4.2 and Integration 7.2 change.
+- **IMPLEMENTATION-VALIDATED:** no application-specific code, data migration or integration test is claimed.
+
+## 11. Official sources
+
+- Boot 4.2 Release Notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes
+- Boot 4.2 System Requirements: https://docs.spring.io/spring-boot/4.2/system-requirements.html
+- Spring Cloud compatibility: https://spring.io/projects/spring-cloud
+- Spring Batch 6.1: https://github.com/spring-projects/spring-batch/releases/tag/v6.1.1
+- Spring Data 2026.1: https://github.com/spring-projects/spring-data-bom/releases/tag/2026.1.1
+- Spring Security 7.2: https://github.com/spring-projects/spring-security/releases/tag/v7.2.1
+- Spring AMQP 4.2: https://github.com/spring-projects/spring-amqp/releases/tag/v4.2.1
+- Spring Kafka 4.2: https://github.com/spring-projects/spring-kafka/releases/tag/v4.2.1
+- Spring Integration 7.2: https://github.com/spring-projects/spring-integration/releases/tag/v7.2.1

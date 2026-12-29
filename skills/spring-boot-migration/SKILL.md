@@ -51,6 +51,29 @@ Always read:
 5. references/documentation-coverage.md
 6. references/release-coverage-status.md
 7. The release reference for every intervening feature line (releases-2x.md, releases-3x.md, releases-4x.md) and applicable transition guide(s) in references/transitions/
+   - For Boot 4.1 feature/deprecation and build changes, read references/transitions/release-notes-4-1.md and references/transitions/patch-notes-4-1.md.
+   - For the 4.0.7 → 4.1.0 property changelog, read references/transitions/config-property-diff-4-0-7-to-4-1-0.md.
+   - For the 4.0.10 → 4.1.3 property appendix comparison, read references/transitions/property-appendix-diff-4-0-10-to-4-1-3.md.
+   - For the exact 4.0.11 → 4.1.4 Maven BOM comparison, read references/transitions/bom-diff-4-0-11-to-4-1-4.md.
+   - For Maven/Gradle plugin changes from 4.0 to 4.1, read references/transitions/build-plugin-diff-4-0-to-4-1.md.
+   - For Boot 4.2 release changes, read references/transitions/release-notes-4-2.md and references/transitions/patch-notes-4-2.md.
+   - For the 4.1.3 → 4.2.0 configuration changelog, read references/transitions/config-property-diff-4-1-3-to-4-2-0.md.
+   - For the 4.1.3 → 4.2.0 property appendix comparison, read references/transitions/property-appendix-diff-4-1-3-to-4-2-0.md.
+   - For the exact 4.1.4 → 4.2.1 Maven BOM comparison, read references/transitions/bom-diff-4-1-4-to-4-2-1.md.
+   - For Maven/Gradle plugin changes from 4.1 to 4.2, read references/transitions/build-plugin-diff-4-1-to-4-2.md.
+   - For Boot 4.2 ecosystem versions and compatibility checks, read references/transitions/ecosystem-compatibility-4-1-to-4-2.md. If the application uses Spring Cloud, stop for compatibility verification because the current official matrix does not list Boot 4.2.x.
+   - If using Spring gRPC, read references/transitions/spring-grpc-1-0-to-1-1.md.
+   - For Boot 4.1 portfolio version alignment and migration checks, read references/transitions/ecosystem-compatibility-4-0-to-4-1.md.
+   - For the Spring Boot 3.5 → 4.0 transition, also read references/transitions/3-5-to-4-0-detailed-inventory.md.
+   - For the exact 3.5.16 → 4.0.11 Maven BOM comparison, read references/transitions/bom-diff-3-5-16-to-4-0-11.md; regenerate for other exact patch versions.
+   - For the official 3.5.8 → 4.0.0 configuration-property tables, read references/transitions/config-property-diff-3-5-8-to-4-0-0.md; check patch-specific changes separately.
+   - For the exact 3.5.16 → 4.0.10 documented property-key/default diff, read references/transitions/property-appendix-diff-3-5-16-to-4-0-10.md.
+   - For Boot 4.0 feature, deprecation and build-tool notes, read references/transitions/release-notes-4-0.md.
+   - For the Boot 4.0.x patch-line migration-sensitive summary, read references/transitions/patch-notes-4-0.md and inspect the linked exact patch release notes when relevant.
+   - For exact Maven and Gradle plugin differences, read references/transitions/build-plugin-diff-3-5-to-4-0.md.
+   - For Boot 4.0 Spring portfolio compatibility and migration checks, read references/transitions/ecosystem-compatibility-3-5-to-4-0.md.
+   - For the official 3.4.6 → 3.5.0 configuration-property tables, read references/transitions/config-property-diff-3-4-6-to-3-5-0.md.
+   - For the 3.5.0–3.5.16 patch-line migration-sensitive summary, read references/transitions/patch-notes-3-5.md and inspect exact patch release notes when relevant.
 8. references/configuration-property-migration.md
 9. references/dependency-and-bom-migration.md
 10. references/spring-ecosystem-compatibility.md

@@ -16,13 +16,22 @@
 | 3.3 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.3-Release-Notes |
 | 3.4 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes |
 | 3.5 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes |
+| Spring Boot GitHub releases | https://github.com/spring-projects/spring-boot/releases |
+| 3.5 configuration changelog | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Configuration-Changelog |
 | 3.5 upgrading page | https://docs.spring.io/spring-boot/3.5/upgrading.html |
 | 4.0 migration guide | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide |
+| 4.0 configuration changelog | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Configuration-Changelog |
+| 4.0 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes |
+| 4.0 Maven plugin reference | https://docs.spring.io/spring-boot/4.0/maven-plugin/index.html |
+| 4.0 Gradle plugin reference | https://docs.spring.io/spring-boot/4.0/gradle-plugin/index.html |
+| 4.0 build systems reference | https://docs.spring.io/spring-boot/4.0/reference/using/build-systems.html |
+| 4.0.11 announcement and end of 4.0.x open-source support | https://spring.io/blog/2026/12/17/spring-boot-4-0-11-available-now/ |
 | 4.0 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes |
 | 4.1 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes |
 | 4.2 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes |
 | 4.2.0 announcement | https://spring.io/blog/2026/11/19/spring-boot-4-2-0-available-now/ |
 | Spring Boot releases | https://github.com/spring-projects/spring-boot/releases |
+| Spring Boot 4.0.x patch releases | https://github.com/spring-projects/spring-boot/releases?q=4.0 |
 
 ## Verified facts used in this snapshot
 
@@ -82,3 +91,73 @@ Maintain high technical coverage through concise original explanations, change t
 ### Known state at this revision
 
 The repository's existing 2.x and parts of 3.x/4.x references contain curated summaries, not complete source snapshots. This update adds a formal completeness system and reusable technical references; it does not retroactively verify every historical patch note or mark all release lines MIGRATION-READY. The coverage status must remain PARTIAL until maintainers complete the per-release review.
+
+## Phase 1 source capture — 2026-12-29
+
+The official Spring Boot 4.0 Migration Guide was retrieved and reviewed on 2026-12-29. Its detailed migration topics are summarized locally in `transitions/3-5-to-4-0-detailed-inventory.md`. The page metadata indicated an edit on 2026-12-10. The local document is an original technical summary, not a full verbatim mirror.
+
+The Spring announcement for Spring Boot 4.0.11 (2026-12-17) states that 4.0.11 marks the end of open-source support for the 4.0.x line. Treat 4.0 as a migration/stabilization waypoint when moving onward to 4.1/4.2, not as a long-term open-source landing target. Check the official announcement and support policy at planning time.
+
+
+The official Spring Boot 3.5 Release Notes were reviewed on 2026-12-29. The page metadata showed an edit on 2026-03-13. Its “Upgrading from Spring Boot 3.4” section is summarized in `transitions/3-5-to-4-0-detailed-inventory.md` as the baseline checklist for the Boot 4.0 major upgrade. This is a selected migration-sensitive capture, not a complete offline mirror of all 3.5 release notes or its configuration changelog.
+
+
+## Exact Maven BOM snapshots captured — 2026-12-29
+
+- Spring Boot 3.5.16 dependency BOM: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/3.5.16/spring-boot-dependencies-3.5.16.pom
+- Spring Boot 4.0.11 dependency BOM: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.0.11/spring-boot-dependencies-4.0.11.pom
+- Their property and managed-dependency coordinate differences are recorded in `transitions/bom-diff-3-5-16-to-4-0-11.md`. The comparison was generated from the published XML POMs. It does not validate an application-specific dependency graph or build.
+
+
+The official Spring Boot 4.0 Configuration Changelog and 4.0 Release Notes were retrieved on 2026-12-29. The configuration changelog states its comparison scope as 3.5.8 → 4.0.0; all three tables (deprecated, added, removed) are preserved in `transitions/config-property-diff-3-5-8-to-4-0-0.md`. The official release notes were reviewed for upgrade instructions, major new features and dependency upgrade areas. This does not cover every 4.0.x patch-specific property change.
+
+
+The Boot 4.0 Release Notes and 3.5/4.0 Maven and Gradle plugin landing pages were retrieved on 2026-12-29. A summary is stored in `transitions/release-notes-4-0.md`. The 4.0 plugin landing pages specify Maven 3.6.3+ and Gradle 8.14+ (8.x) or 9.x; the 3.5 Gradle page specifies 7.6.4+ (7.x) or 8.4+ (8.x). Detailed goal/task API comparisons remain a known gap.
+
+
+The official Boot 3.5 Configuration Changelog (3.4.6 → 3.5.0) was retrieved on 2026-12-29 and its complete deprecated/added/removed property tables are stored in `transitions/config-property-diff-3-4-6-to-3-5-0.md`. This is not a full patch-by-patch 3.5.x property history.
+
+
+The Spring Boot 4.0.0–4.0.11 GitHub release notes were reviewed as a patch-line index on 2026-12-29. Migration-sensitive themes are summarized in `transitions/patch-notes-4-0.md`; direct links to every patch are included there. The summary is not a full issue-by-issue or CVE database.
+
+
+The 3.5.0–3.5.16 GitHub patch release notes were reviewed as an index on 2026-12-29. Migration-sensitive themes are summarized in `transitions/patch-notes-3-5.md`; direct links to each patch release are included there. The summary is not a full issue-by-issue or CVE database.
+
+
+The versioned Boot 3.5.16 and 4.0.10 Maven/Gradle plugin references were compared on 2026-12-29 for packaging, AOT, integration-test goals, dependency management and plugin reactions. Key changes are summarized in `transitions/build-plugin-diff-3-5-to-4-0.md`; exact selected source URLs are listed in that file. This is not an exhaustive API diff of all plugin goals/tasks.
+
+
+Official Spring portfolio sources reviewed for Boot 4.0 ecosystem coverage on 2026-12-29: Spring Framework 7.0 release notes, Spring Security 7.0 migration, Spring Data 2025.1 release notes, Spring Batch 6.0 migration guide, Spring AMQP 4.0 What's New, Spring Kafka 4.0 What's New, Spring Integration 7.0 What's New and the Spring Cloud release-train compatibility matrix. The curated summary and exact source links are in `transitions/ecosystem-compatibility-3-5-to-4-0.md`.
+
+
+The official versioned application-properties appendices were retrieved and their HTML metadata confirmed Boot 3.5.16 and Boot 4.0.10. A key/default diff (134 added, 134 removed, 17 changed defaults) is stored in `transitions/property-appendix-diff-3-5-16-to-4-0-10.md`. The documentation itself notes that additional JARs can contribute properties, so this is not a complete application-specific effective property inventory.
+
+
+## Spring Boot 4.1 sources reviewed — 2026-12-29
+
+- Release notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes
+- Configuration changelog (4.0.7 → 4.1.0): https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Configuration-Changelog
+- System requirements (versioned docs currently identify 4.1.3): https://docs.spring.io/spring-boot/4.1/system-requirements.html
+- Spring gRPC 1.1 migration guide: https://github.com/spring-projects/spring-grpc/wiki/Spring-gRPC-1.1-Migration-Guide
+- Versioned application properties (4.1.3): https://docs.spring.io/spring-boot/4.1/appendix/application-properties/index.html
+- Exact Maven BOM 4.1.4: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.1.4/spring-boot-dependencies-4.1.4.pom
+- GitHub patch releases: https://github.com/spring-projects/spring-boot/releases?q=4.1
+
+Offline summaries and exact comparisons are stored under `references/transitions/` with the corresponding filenames listed in `SKILL.md` and `release-coverage-status.md`.
+
+The Boot 4.1 Maven/Gradle build-plugin changes are summarized in `transitions/build-plugin-diff-4-0-to-4-1.md`, based on the official 4.1 release notes and versioned plugin/system-requirement pages retrieved 2026-12-29.
+
+The Boot 4.1 ecosystem compatibility reference uses the 4.0.11 and 4.1.4 published BOMs and official Spring Data 2026.0, Security 7.1, AMQP 4.1, Kafka 4.1, Integration 7.1 and Spring Cloud compatibility sources. See `transitions/ecosystem-compatibility-4-0-to-4-1.md`.
+
+
+## Spring Boot 4.2 sources reviewed — 2026-12-29
+
+- Release notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes
+- Configuration changelog (4.1.3 → 4.2.0): https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Configuration-Changelog
+- System requirements: https://docs.spring.io/spring-boot/4.2/system-requirements.html
+- Patch release: https://github.com/spring-projects/spring-boot/releases/tag/v4.2.1
+- Exact Maven BOM 4.2.1: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.2.1/spring-boot-dependencies-4.2.1.pom
+- Versioned application properties: https://docs.spring.io/spring-boot/4.2/appendix/application-properties/index.html
+- Spring Cloud compatibility matrix: https://spring.io/projects/spring-cloud
+
+The 4.2 release/configuration/patch notes, exact BOM comparison, property appendix diff, build-plugin notes and ecosystem compatibility status are stored in `references/transitions/` and listed in `SKILL.md`.

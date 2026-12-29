@@ -3,47 +3,78 @@
 **Status snapshot:** 2026-12-29  
 **Overall knowledge-base status:** PARTIAL — do not describe the entire library as equivalent in completeness to the full official Spring documentation.
 
-This is an honest inventory of the current repository state after the comprehensive-reference update. "File exists" does not mean "source set fully reviewed".
+"File exists" does not mean "source set fully reviewed". Status is based on source coverage and evidence, not the number of Markdown files.
 
-| Release line | Existing local reference | Current status | Required work before marking migration-ready |
+| Release line | Local references | Status | Required work before marking migration-ready |
 |---|---|---|---|
-| 2.0 | releases-2x.md | NOT-COVERED | Capture exact 2.0 release notes, requirements, BOM/plugin changes and migration-sensitive changes |
-| 2.1 | releases-2x.md | NOT-COVERED | Capture exact 2.1 release notes and relevant patch notes |
-| 2.2 | releases-2x.md | NOT-COVERED | Capture exact 2.2 release notes and relevant patch notes |
-| 2.3 | releases-2x.md | NOT-COVERED | Capture exact 2.3 release notes and relevant patch notes |
-| 2.4 | releases-2x.md | NOT-COVERED | Capture exact 2.4 release notes and relevant patch notes |
-| 2.5 | releases-2x.md | NOT-COVERED | Capture exact 2.5 release notes and relevant patch notes |
-| 2.6 | releases-2x.md | NOT-COVERED | Capture exact 2.6 release notes and relevant patch notes |
-| 2.7 | releases-2x.md, transitions/2x-to-3x.md | PARTIAL | Expand full 2.7 release/patch coverage and bridge requirements |
-| 3.0 | releases-3x.md, transitions/2x-to-3x.md | PARTIAL | Expand all migration guide sections, release notes, patch notes and domain changes |
-| 3.1 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review complete release notes, patch notes, BOM, plugins and property changes |
-| 3.2 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review complete release notes, patch notes, BOM, plugins and property changes |
-| 3.3 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review complete release notes, patch notes, BOM, plugins and property changes |
-| 3.4 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review complete release notes, patch notes, BOM, plugins and property changes |
-| 3.5 | releases-3x.md, transitions/3x-minor-lines.md, transitions/3-5-to-4-0.md | PARTIAL | Complete exact 3.5 release/patch notes and 4.0 bridge preparation |
-| 4.0 | releases-4x.md, transitions/3-5-to-4-0.md | PARTIAL | Complete migration guide, release notes, BOM, plugins, properties and integration coverage |
-| 4.1 | releases-4x.md, transitions/4-0-to-4-1.md | PARTIAL | Complete release/patch notes, migration guidance, BOM/plugin/property coverage |
-| 4.2 | releases-4x.md, transitions/4-1-to-4-2.md | PARTIAL | Complete release/patch notes, migration guidance, BOM/plugin/property coverage |
+| 2.0 | releases-2x.md | NOT-COVERED | Capture exact release notes, requirements, BOM/plugin changes and migration-sensitive changes. |
+| 2.1 | releases-2x.md | NOT-COVERED | Capture exact release notes and relevant patch notes. |
+| 2.2 | releases-2x.md | NOT-COVERED | Capture exact release notes and relevant patch notes. |
+| 2.3 | releases-2x.md | NOT-COVERED | Capture exact release notes and relevant patch notes. |
+| 2.4 | releases-2x.md | NOT-COVERED | Capture exact release notes and relevant patch notes. |
+| 2.5 | releases-2x.md | NOT-COVERED | Capture exact release notes and relevant patch notes. |
+| 2.6 | releases-2x.md | NOT-COVERED | Capture exact release notes and relevant patch notes. |
+| 2.7 | releases-2x.md, transitions/2x-to-3x.md | PARTIAL | Expand full 2.7 release/patch coverage and bridge requirements. |
+| 3.0 | releases-3x.md, transitions/2x-to-3x.md | PARTIAL | Expand migration guide sections, release notes, patch notes and domain changes. |
+| 3.1 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review full release/patch notes, BOM, plugins and property changes. |
+| 3.2 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review full release/patch notes, BOM, plugins and property changes. |
+| 3.3 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review full release/patch notes, BOM, plugins and property changes. |
+| 3.4 | releases-3x.md, transitions/3x-minor-lines.md | PARTIAL | Review full release/patch notes, BOM, plugins and property changes. |
+| 3.5 | releases-3x.md, transitions/3x-minor-lines.md, transitions/3-5-to-4-0.md, transitions/3-5-to-4-0-detailed-inventory.md, transitions/config-property-diff-3-4-6-to-3-5-0.md, transitions/patch-notes-3-5.md, transitions/bom-diff-3-5-16-to-4-0-11.md, transitions/build-plugin-diff-3-5-to-4-0.md | PARTIAL | Captured 3.5.0 property changelog, 3.5.0–3.5.16 patch index and 3.5.16 → 4.0.11 BOM/build-plugin comparison. Still need full patch issue/security detail and complete ecosystem compatibility. |
+| 4.0 | releases-4x.md, transitions/3-5-to-4-0.md, transitions/3-5-to-4-0-detailed-inventory.md, transitions/config-property-diff-3-5-8-to-4-0-0.md, transitions/property-appendix-diff-3-5-16-to-4-0-10.md, transitions/bom-diff-3-5-16-to-4-0-11.md, transitions/release-notes-4-0.md, transitions/patch-notes-4-0.md, transitions/build-plugin-diff-3-5-to-4-0.md, transitions/ecosystem-compatibility-3-5-to-4-0.md | PARTIAL | Captured official 4.0 migration/configuration/release notes, 3.5.16 → 4.0.11 BOM, 3.5.16 → 4.0.10 property appendix, patch index and selected plugin APIs. Still need application-classpath metadata, full issue/security review and broader ecosystem matrices. |
+| 4.1 | releases-4x.md, transitions/4-0-to-4-1.md, transitions/release-notes-4-1.md, transitions/patch-notes-4-1.md, transitions/config-property-diff-4-0-7-to-4-1-0.md, transitions/property-appendix-diff-4-0-10-to-4-1-3.md, transitions/bom-diff-4-0-11-to-4-1-4.md, transitions/build-plugin-diff-4-0-to-4-1.md, transitions/spring-grpc-1-0-to-1-1.md, transitions/ecosystem-compatibility-4-0-to-4-1.md | PARTIAL | Captured 4.1.0 release/configuration notes, 4.1.0–4.1.4 patch index, exact BOM/property appendix diffs, build-plugin changes and gRPC 1.1 migration. Full portfolio API inventories, complete patch issue/security review and build/test validation remain. |
+| 4.2 | releases-4x.md, transitions/4-1-to-4-2.md, transitions/release-notes-4-2.md, transitions/patch-notes-4-2.md, transitions/config-property-diff-4-1-3-to-4-2-0.md, transitions/property-appendix-diff-4-1-3-to-4-2-0.md, transitions/bom-diff-4-1-4-to-4-2-1.md, transitions/build-plugin-diff-4-1-to-4-2.md, transitions/ecosystem-compatibility-4-1-to-4-2.md | PARTIAL | Captured 4.2.0 release/configuration notes, 4.2.1 patch notes, exact BOM/property appendix diffs and build-plugin/ecosystem checks. Current Spring Cloud matrix does not list Boot 4.2.x compatibility; verify before migration. Full portfolio API and build validation remain. |
 
 ## What this status means
 
 - **NOT-COVERED:** no sufficiently detailed local release-specific knowledge has been established for this line.
-- **PARTIAL:** curated migration highlights exist, but they are not exhaustive against the official source set.
-- **MIGRATION-READY:** may be assigned only after the required source set and topic checklist in documentation-coverage.md are completed and reviewed.
+- **PARTIAL:** curated migration highlights and selected exact comparisons exist, but coverage is not exhaustive against the official source set.
+- **MIGRATION-READY:** may be assigned only after the required source set and topic checklist in documentation-coverage.md are completed, validated and reviewed.
 
-At this snapshot, no full feature line is being declared MIGRATION-READY by this status file. This is intentional: the update improves the reference architecture and adds detailed domain procedures, but does not claim that every historical official release note and patch note has been transcribed or checked.
+No full feature line is being declared MIGRATION-READY at this snapshot. This is intentional.
+
+## Phase 1 progress — 3.5 → 4.0
+
+- Added the detailed offline inventory from the official Boot 4.0 migration guide, including starter mappings, removals and major platform changes.
+- Preserved the official 3.5.0 and 4.0.0 configuration changelog tables.
+- Compared versioned application-property appendices for 3.5.16 and 4.0.10: 134 added keys, 134 removed keys and 17 changed displayed defaults.
+- Compared published Maven BOMs for 3.5.16 and 4.0.11, including property and managed-coordinate changes.
+- Added 3.5.0–3.5.16 and 4.0.0–4.0.11 patch-note indexes.
+- Compared selected Maven and Gradle plugin documentation and public BootJar/BootWar/BootBuildImage API summaries. Recorded removed launch-script/classic-loader options and the Maven includeOptional default change.
+- Added curated compatibility notes for Framework 7, Security 7, Data 2025.1, Batch 6, AMQP 4, Kafka 4, Integration 7 and Spring Cloud.
+- Remaining: exact application-classpath metadata, full patch issue/security review, complete third-party matrices and reproducible example/build validation.
+
+## Phase 2 progress — 4.0 → 4.1
+
+- Added 4.1.0 release notes and 4.1.0–4.1.4 patch-note index.
+- Preserved the 4.1.0 configuration changelog (4.0.7 → 4.1.0).
+- Compared versioned property appendices for 4.0.10 and 4.1.3.
+- Compared published Maven BOMs for 4.0.11 and 4.1.4.
+- Added Maven/Gradle plugin changes, Spring gRPC 1.0 → 1.1 migration notes and curated Spring portfolio compatibility notes.
+- Captured the 4.1.4 gRPC server-reflection default change.
+- Remaining: complete project-specific API inventories, full patch issue/security review and reproducible build/test validation.
+
+## Phase 3 progress — 4.1 → 4.2
+
+- Added 4.2.0 release notes and 4.2.1 patch-note summary.
+- Preserved the 4.2.0 configuration changelog (4.1.3 → 4.2.0).
+- Compared versioned property appendices for 4.1.3 and 4.2.0.
+- Compared published Maven BOMs for 4.1.4 and 4.2.1.
+- Added Maven/Gradle plugin and curated ecosystem compatibility notes.
+- Identified a hard compatibility gap: the current official Spring Cloud matrix retrieved 2026-12-29 does not list a Boot 4.2.x-compatible train. Stop and verify this before migrating an application that uses Spring Cloud.
+- Remaining: complete portfolio API inventories, patch/security review, exact app classpath checks and reproducible build/test validation.
 
 ## Completion workflow
 
 For each release line:
-1. Obtain the official source material through a maintainer-controlled research/update process.
+1. Obtain official source material through a maintainer-controlled research/update process.
 2. Fill a version-specific document using release-reference-template.md.
-3. Record each relevant change using the schema in documentation-coverage.md.
-4. Compare the exact Boot BOM, system requirements and Maven/Gradle plugin docs.
+3. Record relevant changes using the schema in documentation-coverage.md.
+4. Compare exact Boot BOM, system requirements, application-properties appendices and Maven/Gradle plugin docs.
 5. Add exact patch notes for the relevant version range.
 6. Validate examples where possible and label them accurately.
 7. Have a second technical review for version accuracy and missing topics.
-8. Update this status from NOT-COVERED/PARTIAL to MIGRATION-READY only when evidence supports it.
+8. Update this status only when evidence supports it.
 
 ## Migration-agent rule
 
