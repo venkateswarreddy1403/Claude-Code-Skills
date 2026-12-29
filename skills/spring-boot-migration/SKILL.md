@@ -55,6 +55,7 @@ Always read:
    - For the 4.0.7 → 4.1.0 property changelog, read references/transitions/config-property-diff-4-0-7-to-4-1-0.md.
    - For the 4.0.10 → 4.1.3 property appendix comparison, read references/transitions/property-appendix-diff-4-0-10-to-4-1-3.md.
    - For the exact 4.0.11 → 4.1.4 Maven BOM comparison, read references/transitions/bom-diff-4-0-11-to-4-1-4.md.
+   - For Maven/Gradle plugin changes from 4.0 to 4.1, read references/transitions/build-plugin-diff-4-0-to-4-1.md.
    - If using Spring gRPC, read references/transitions/spring-grpc-1-0-to-1-1.md.
    - For the Spring Boot 3.5 → 4.0 transition, also read references/transitions/3-5-to-4-0-detailed-inventory.md.
    - For the exact 3.5.16 → 4.0.11 Maven BOM comparison, read references/transitions/bom-diff-3-5-16-to-4-0-11.md; regenerate for other exact patch versions.

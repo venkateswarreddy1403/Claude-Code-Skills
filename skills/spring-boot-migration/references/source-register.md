@@ -144,3 +144,5 @@ The official versioned application-properties appendices were retrieved and thei
 - GitHub patch releases: https://github.com/spring-projects/spring-boot/releases?q=4.1
 
 Offline summaries and exact comparisons are stored under `references/transitions/` with the corresponding filenames listed in `SKILL.md` and `release-coverage-status.md`.
+
+The Boot 4.1 Maven/Gradle build-plugin changes are summarized in `transitions/build-plugin-diff-4-0-to-4-1.md`, based on the official 4.1 release notes and versioned plugin/system-requirement pages retrieved 2026-12-29.
