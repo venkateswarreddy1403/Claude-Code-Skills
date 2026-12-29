@@ -186,7 +186,7 @@ This is a curated migration inventory, not a complete API signature database. Th
 
 - The 3.5.16 → 4.2.1 route audit is maintained in `transitions/coverage-audit-3-5-16-to-4-2-1.md`.
 - The weighted scoring method and 90–95% acceptance criteria are defined in `documentation-coverage.md`.
-- The current route audit reports a measured weighted score of 96.3% across 2,620 review units. This is documentation progress, not migration success probability; the route remains PARTIAL.
+- The current route audit reports a measured weighted score of 96.7% across 2,618 review units. This is documentation progress, not migration success probability; the route remains PARTIAL.
 ## Individual security advisory sources reviewed — 2026-12-29
 
 | Advisory | Official URL | Scope captured locally |
@@ -304,3 +304,10 @@ The six Gradle alignment checks and route-specific examples are in transitions/g
 | 4.2 | https://docs.spring.io/spring-boot/4.2/api/java/deprecated-list.html |
 
 Use these version-matched Javadoc lists alongside release notes. They are not interchangeable: a release-note statement about a deprecation being removed can differ from the exact target Javadoc/API artifact for an individual symbol. Record such discrepancies rather than assuming a blanket removal.
+
+
+## Application-specific third-party compatibility workflow
+
+- Reference: transitions/third-party-vendor-compatibility-process.md
+- No concrete application dependency graph is included in this repository-only audit, so a universal vendor support matrix is not applicable and is excluded with a recorded reason.
+- When a user supplies a project, extract the resolved Maven/Gradle graph and build the vendor-specific matrix. Unknown vendor support remains UNKNOWN/NOT-YET-VERIFIED; it is never inferred from Boot BOM resolution.
