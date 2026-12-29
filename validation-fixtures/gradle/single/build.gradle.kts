@@ -6,6 +6,10 @@ plugins {
 group = "com.example.migration"
 version = "1.0.0-SNAPSHOT"
 
+repositories {
+    mavenCentral()
+}
+
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(17)
