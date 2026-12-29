@@ -75,7 +75,7 @@ Always read:
    - For Boot 4.0 Spring portfolio compatibility and migration checks, read references/transitions/ecosystem-compatibility-3-5-to-4-0.md.
    - For the official 3.4.6 → 3.5.0 configuration-property tables, read references/transitions/config-property-diff-3-4-6-to-3-5-0.md.
    - For the 3.5.0–3.5.16 patch-line migration-sensitive summary, read references/transitions/patch-notes-3-5.md and inspect exact patch release notes when relevant.
-9. references/application-migration-coverage.md — mandatory application-specific inventory, risk-weighted ledger, 95% coverage calculation and hard acceptance gates
+9. references/application-migration-coverage.md — mandatory application-specific inventory, risk-weighted ledger, 95% coverage calculation and hard acceptance gates; includes endpoint-by-endpoint parity and zero-blocker gates
 9. references/configuration-property-migration.md
 10. references/dependency-and-bom-migration.md
 11. references/transitions/api-and-behavior-migration-4x.md for Boot 4.x and Framework 7.1 API/behavior changes
@@ -117,7 +117,7 @@ Before edits:
 
 Produce a migration inventory and risk register. Do not change files until the baseline and path are understood.
 
-**Application coverage gate:** follow references/application-migration-coverage.md. Create an application inventory and migration coverage ledger before edits. The inventory must reconcile the complete repository/build topology, all modules and source sets, active configuration sources/profiles, resolved dependencies/plugins, external integrations, contracts/data and deployment artifacts. Record evidence and risk for each applicable migration obligation. Do not use the generic documentation-coverage score as the application's migration score.
+**Application coverage gate:** follow references/application-migration-coverage.md. Build and reconcile the endpoint compatibility ledger for every REST/MVC/WebFlux/functional, Actuator, Gateway, WebSocket/GraphQL/gRPC and other applicable route. Map every endpoint to its security policy, contract, consumers and passing target test. Any unknown/orphaned endpoint, undocumented route, unexplained route diff, unresolved contract/security regression or unvalidated critical path blocks acceptance. Create an application inventory and migration coverage ledger before edits. The inventory must reconcile the complete repository/build topology, all modules and source sets, active configuration sources/profiles, resolved dependencies/plugins, external integrations, contracts/data and deployment artifacts. Record evidence and risk for each applicable migration obligation. Do not use the generic documentation-coverage score as the application's migration score.
 
 ## Phase 1 — Select and justify the migration path
 
@@ -244,7 +244,7 @@ Provide:
 - Deployment/rollback considerations.
 - Files changed and final repository status.
 
-Never describe the application as fully migrated if a module gate or repository-level validation remains incomplete. Never use the generic reference-library coverage score as proof of application migration coverage. Report the application ledger score, critical/high status, actual test evidence and scope limitations separately.
+Never describe the application as fully migrated if a module gate or repository-level validation remains incomplete. Never use the generic reference-library coverage score as proof of application migration coverage. Never claim 'no breaking points' based only on compilation: require zero unresolved Critical/High findings, zero unexplained endpoint differences and completed validation of all critical paths. If discovery or production-like validation is unavailable, mark BLOCKED rather than assuming success. Report the application ledger score, critical/high status, actual test evidence and scope limitations separately.
 
 ## Stop conditions
 
