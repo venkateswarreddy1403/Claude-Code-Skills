@@ -51,6 +51,7 @@ Always read:
 5. references/documentation-coverage.md
 6. references/release-coverage-status.md
 7. The release reference for every intervening feature line (releases-2x.md, releases-3x.md, releases-4x.md) and applicable transition guide(s) in references/transitions/
+   - For the Spring Boot 3.5 → 4.0 transition, also read references/transitions/3-5-to-4-0-detailed-inventory.md.
 8. references/configuration-property-migration.md
 9. references/dependency-and-bom-migration.md
 10. references/spring-ecosystem-compatibility.md
