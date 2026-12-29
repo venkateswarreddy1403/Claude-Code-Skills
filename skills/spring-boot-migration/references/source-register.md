@@ -16,6 +16,7 @@
 | 3.3 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.3-Release-Notes |
 | 3.4 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes |
 | 3.5 release notes | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Release-Notes |
+| 3.5 configuration changelog | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Configuration-Changelog |
 | 3.5 upgrading page | https://docs.spring.io/spring-boot/3.5/upgrading.html |
 | 4.0 migration guide | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide |
 | 4.0 configuration changelog | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Configuration-Changelog |
@@ -110,3 +111,6 @@ The official Spring Boot 4.0 Configuration Changelog and 4.0 Release Notes were 
 
 
 The Boot 4.0 Release Notes and 3.5/4.0 Maven and Gradle plugin landing pages were retrieved on 2026-12-29. A summary is stored in `transitions/release-notes-4-0.md`. The 4.0 plugin landing pages specify Maven 3.6.3+ and Gradle 8.14+ (8.x) or 9.x; the 3.5 Gradle page specifies 7.6.4+ (7.x) or 8.4+ (8.x). Detailed goal/task API comparisons remain a known gap.
+
+
+The official Boot 3.5 Configuration Changelog (3.4.6 → 3.5.0) was retrieved on 2026-12-29 and its complete deprecated/added/removed property tables are stored in `transitions/config-property-diff-3-4-6-to-3-5-0.md`. This is not a full patch-by-patch 3.5.x property history.

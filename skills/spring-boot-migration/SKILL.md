@@ -55,6 +55,7 @@ Always read:
    - For the exact 3.5.16 → 4.0.11 Maven BOM comparison, read references/transitions/bom-diff-3-5-16-to-4-0-11.md; regenerate for other exact patch versions.
    - For the official 3.5.8 → 4.0.0 configuration-property tables, read references/transitions/config-property-diff-3-5-8-to-4-0-0.md; check patch-specific changes separately.
    - For Boot 4.0 feature, deprecation and build-tool notes, read references/transitions/release-notes-4-0.md.
+   - For the official 3.4.6 → 3.5.0 configuration-property tables, read references/transitions/config-property-diff-3-4-6-to-3-5-0.md.
 8. references/configuration-property-migration.md
 9. references/dependency-and-bom-migration.md
 10. references/spring-ecosystem-compatibility.md
