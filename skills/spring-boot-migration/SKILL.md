@@ -76,19 +76,19 @@ Always read:
    - For the official 3.4.6 → 3.5.0 configuration-property tables, read references/transitions/config-property-diff-3-4-6-to-3-5-0.md.
    - For the 3.5.0–3.5.16 patch-line migration-sensitive summary, read references/transitions/patch-notes-3-5.md and inspect exact patch release notes when relevant.
 9. references/application-migration-coverage.md — mandatory application-specific inventory, risk-weighted ledger, 95% coverage calculation and hard acceptance gates; includes endpoint-by-endpoint parity and zero-blocker gates
-9a. references/scenario-based-breakage-review.md — mandatory scenario matrix for hidden routes, profiles, security, proxy, serialization, database/message compatibility, rolling deployment, rollback and false-confidence test gaps.
-9. references/configuration-property-migration.md
-10. references/dependency-and-bom-migration.md
-11. references/transitions/api-and-behavior-migration-4x.md for Boot 4.x and Framework 7.1 API/behavior changes
-12. references/spring-ecosystem-compatibility.md
-14. references/testing-and-runtime-validation.md
-15. references/maven-gradle-versioned-checklist.md
-16. references/maven-parent-first.md for Maven or references/gradle-workflow.md for Gradle
-17. references/module-gates.md
-18. references/checklists/pre-migration.md
-19. references/checklists/dependency-deprecation.md
-20. references/final-validation.md
-21. For acceptance of the scoped 3.5.16 → 4.2.1 knowledge base, use references/transitions/independent-review-checklist.md; this is a reviewer aid, not a substitute for a separate reviewer.
+10. references/scenario-based-breakage-review.md — mandatory scenario matrix for hidden routes, profiles, security, proxy, serialization, database/message compatibility, rolling deployment, rollback and false-confidence test gaps.
+11. references/configuration-property-migration.md
+12. references/dependency-and-bom-migration.md
+13. references/transitions/api-and-behavior-migration-4x.md for Boot 4.x and Framework 7.1 API/behavior changes
+14. references/spring-ecosystem-compatibility.md
+15. references/testing-and-runtime-validation.md
+16. references/maven-gradle-versioned-checklist.md
+17. references/maven-parent-first.md for Maven or references/gradle-workflow.md for Gradle
+18. references/module-gates.md
+19. references/checklists/pre-migration.md
+20. references/checklists/dependency-deprecation.md
+21. references/final-validation.md
+22. For acceptance of the scoped 3.5.16 → 4.2.1 knowledge base, use references/transitions/independent-review-checklist.md; this is a reviewer aid, not a substitute for a separate reviewer.
 
 Read references/transition-template.md when maintaining the knowledge base. Read ecosystem-specific references when the repository uses those technologies. Use references/checklists/module-gate-record.md for every parent/module gate. If a reference is marked PARTIAL, NOT READY, NOT-COVERED or not verified for the exact target, do not extrapolate. Record the gap in the migration plan and stop any affected change until reliable evidence is available.
 
