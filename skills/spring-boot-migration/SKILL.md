@@ -78,6 +78,7 @@ Always read:
 9. references/application-migration-coverage.md — mandatory application-specific inventory, risk-weighted ledger, 95% coverage calculation and hard acceptance gates; includes endpoint-by-endpoint parity and zero-blocker gates
 10. references/scenario-based-breakage-review.md — mandatory scenario matrix for hidden routes, profiles, security, proxy, serialization, database/message compatibility, rolling deployment, rollback and false-confidence test gaps.
 11. references/configuration-property-migration.md
+   - When comparing source/target configuration metadata, use `scripts/compare-configuration-metadata.py` as a discovery aid; follow the exact-classpath evidence procedure in the reference and do not treat metadata absence as proof of no property contribution.
 12. references/dependency-and-bom-migration.md
 13. references/transitions/api-and-behavior-migration-4x.md for Boot 4.x and Framework 7.1 API/behavior changes
 14. references/spring-ecosystem-compatibility.md
