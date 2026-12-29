@@ -367,3 +367,77 @@ The Boot 4.1 release notes contain broad language about removing Boot 4.0 deprec
 **Official source:** https://docs.spring.io/spring-boot/4.2/api/java/deprecated-list.html
 
 **Important:** These eight units complete the curated Boot 4.2 Javadoc deprecation-family review. They do not complete a full Boot 4.2 public API additions/removals signature diff. The separate audit unit for that broader diff remains open. The RestTemplate/Pulsar/forwarded-header changes are also described in the release-note and ecosystem sections above; this table adds the exact versioned Javadoc deprecation status and future removal horizon.
+
+
+## Spring Security 7.1 API and behavior inventory — route target 4.1.4
+
+**Managed line:** Spring Security 7.1.x in the Boot 4.1.4 dependency set.  
+**Official source:** https://docs.spring.io/spring-security/reference/7.1/whats-new.html  
+**Evidence:** SOURCE-VERIFIED against the versioned 7.1 What's New page on 2026-12-29.
+
+| Area | Exact change | Migration impact and validation |
+|---|---|---|
+| Core IP matching | Adds `InetAddressMatcher`. | Use the supported matcher rather than custom string-based IP matching where appropriate. Test IPv4, IPv6, CIDR and malformed address behavior in authorization rules. |
+| Multi-factor authorization | Adds `AllRequiredFactorsAuthorizationManager.anyOf`. | Review factor-combination semantics in custom MFA authorization. Test users with each required factor and partial factor completion. |
+| Conditional authorization | Adds `ConditionalAuthorizationManager`. | Can express authorization conditions through the new manager abstraction. Test both condition-true and condition-false paths and ensure denial remains the default. |
+| Programmatic MFA | Adds `when` and `withWhen` conditions to `AuthorizationManagerFactories.multiFactor()`; adds `MultiFactorCondition.WEBAUTHN_REGISTERED` for conditional MFA. | Review programmatic MFA policies and WebAuthn enrollment state. Test enrolled and non-enrolled users, step-up authentication and session transitions. |
+| CORS preflight | Adds `PreFlightRequestFilter` support. | Revisit custom CORS/security filter ordering. Test OPTIONS preflight through the actual SecurityFilterChain and confirm it does not bypass unrelated authorization rules. |
+| OAuth opaque-token introspection | Adds `RestClientOpaqueTokenIntrospector`. | Review HTTP client customization, timeouts, proxy, TLS and form request behavior. Test token introspection against the real authorization server or a representative stub. |
+| WebAuthn events | Adds authentication event publication for WebAuthn. | Update audit/event listeners only if they need WebAuthn-specific outcomes. Test successful, failed and registration/authentication lifecycle events. |
+| Authentication challenge header | Includes charset in the `WWW-Authenticate` header. | Tests or clients asserting the exact header string may need adjustment. Validate challenge parsing with supported clients and character encodings. |
+
+## Spring Security 7.2 API and behavior inventory — route target 4.2.1
+
+**Managed line:** Spring Security 7.2.x in the Boot 4.2.1 dependency set.  
+**Official source:** https://docs.spring.io/spring-security/reference/7.2/whats-new.html  
+**Evidence:** SOURCE-VERIFIED against the versioned 7.2 What's New page on 2026-12-29.
+
+| Area | Exact change | Migration impact and validation |
+|---|---|---|
+| One-Time Token authentication | Account-status checks become opt-in. | This is a security-relevant default change. Explicitly configure account-status validation if the application requires disabled/locked/expired account checks during OTT authentication. Test enabled, disabled, locked and expired accounts; do not assume prior checks still run. |
+| Reactive firewall HTTP methods | Spring Framework `HttpMethod.valueOf` now normalizes casing. `StrictServerWebExchangeFirewall` therefore no longer treats lower-case variants such as `get` as a distinct non-canonical method; such requests are processed as the canonical method. | Applications relying on rejection of non-canonical method casing must add an explicit validation layer if that policy is required. A custom `ServerExchangeRejectedHandler` is no longer invoked for this case. Test uppercase, lowercase and mixed-case methods. |
+| Reactive OAuth resource server | Adds `authenticationSuccessHandler` to the reactive Resource Server DSL. | Review success-handler customization and preserve the intended reactive security context/session behavior. Test successful authentication and failure paths in WebFlux. |
+| Opaque-token introspection request | `RestClientOpaqueTokenIntrospector` and `SpringOpaqueTokenIntrospector` now set `Content-Type: application/x-www-form-urlencoded`; adds `setRequestBodyCustomizer` to `RestClientOpaqueTokenIntrospector`. | Introspection endpoints or test stubs asserting prior headers/body encoding may need updates. Verify form encoding, custom body parameters, content type and authorization-server interoperability. |
+
+## Spring for Apache Kafka 4.1 API and behavior inventory — route target 4.1.4
+
+**Managed line:** Spring Kafka 4.1.4 in the Boot 4.1.4 BOM.  
+**Official source:** https://docs.spring.io/spring-kafka/reference/4.1/whats-new.html  
+**Evidence:** SOURCE-VERIFIED against the versioned 4.1 What's New page on 2026-12-29.
+
+| Area | Exact change | Migration impact and validation |
+|---|---|---|
+| Listener acknowledgment | `@KafkaListener.ackMode` overrides the factory default and supports SpEL/property placeholders. | Test per-listener commit mode and ensure it does not unintentionally change transaction/offset timing. |
+| Share acknowledgment | Boolean explicit-share-ack setting is superseded by `ShareAckMode` (`EXPLICIT`, `MANUAL`, `IMPLICIT`); deprecated boolean maps true to MANUAL and false to EXPLICIT. | Migrate custom configuration to the enum; test each mode, lock duration and recovery semantics. |
+| Share consumer commits | Adds `syncShareCommits`; synchronous commit remains default, false selects asynchronous commit. | Only opt into async after validating throughput and acceptable acknowledgment durability lag. |
+| Share consumer error handling | Adds poll-level deserialization/corrupt-record handling and listener recoverer decisions ACCEPT, RELEASE or REJECT. | Test malformed records and listener exceptions; ensure rejected/released records behave as intended and the consumer remains live. |
+| Share consumer lifecycle | Adds share-consumer stopping and failed-to-start lifecycle events; stopped event carries NORMAL, ABNORMAL or ERROR reason. | Update lifecycle observers if they manage resources or operational alerts. Test startup failure cleanup and idempotent event handling. |
+| Share lock renewal | Adds `ShareAcknowledgment.renew()`. | Use only when processing may exceed broker acquisition-lock duration. Test lock renewal, duplicate delivery and acknowledgment boundaries. |
+| Retry-topic naming | Default `sameIntervalTopicReuseStrategy` changes from MULTIPLE_TOPICS to SINGLE_TOPIC. | Review pre-provisioned retry topics, retention, consumer groups and deployment automation; explicitly set the old strategy only if required. |
+| Kafka Streams DLQ | Adds native recovering deserialization/processing/production exception handlers and `KafkaStreamsDeadLetterDestinationResolver`; deprecates the old recoverer constant in favor of `RECOVERER`. | Review DLQ destination strategy and update deprecated constant use. Test each failure class and dead-letter routing. |
+| Kafka Streams group protocol | `StreamsBuilderFactoryBean` supports `groupProtocol` selection. | Keep the default unless the broker and application intentionally adopt the newer streams protocol; test rebalance and rolling-upgrade behavior. |
+| Batch error handling | `FailedBatchProcessor` adds `setBackOffFunction` and `setResetStateOnExceptionChange`; reset-state default remains false for batch processing. | Explicitly set the desired reset behavior and test transitions between exception types. |
+| KafkaAdmin cluster lookup | Adds `clusterIdRetryInterval`, default five minutes after a failed lookup; `Duration.ZERO` restores per-call retry. | Review startup/offline-broker and observation behavior; avoid repeated blocking cluster-id lookups on every record unless deliberate. |
+
+## Spring for Apache Kafka 4.2 API and behavior inventory — route target 4.2.1
+
+**Managed line:** Spring Kafka 4.2.1 in the Boot 4.2.1 BOM.  
+**Official source:** https://docs.spring.io/spring-kafka/reference/4.2/whats-new.html  
+**Evidence:** SOURCE-VERIFIED against the versioned 4.2 What's New page on 2026-12-29.
+
+| Area | Exact change | Migration impact and validation |
+|---|---|---|
+| Kafka client and tests | Requires Kafka clients 4.4.0. `spring-kafka-test` now transitively includes Kafka test fixtures and BouncyCastle `bcpkix-jdk18on`; embedded broker registers BouncyCastle as a JCA provider. | Align direct Kafka client overrides and inspect test classpaths for legacy `bcprov-jdk15on`, `bcpkix-jdk15on` or `bc-fips` duplicates. Test embedded broker startup and cryptographic provider selection. |
+| Container lifecycle metrics | Adds Micrometer start/stop counters; 4.2.1 adds counters for share containers, once per container regardless of concurrency. | Update dashboards/alerts to consume the new counters and avoid assuming counts equal consumer-thread starts. |
+| KafkaAdmin on factory | `AbstractKafkaListenerContainerFactory.setKafkaAdmin(KafkaAdmin)` applies the configured admin to created containers for cluster-id observation. | Review factory-level admin configuration and test cluster-id observation with unavailable brokers. |
+| Async listener shutdown | Adds `awaitAsyncResultsOnStop` for `CompletableFuture`, `Mono` and Kotlin suspend results; default false. Outstanding work is awaited within shutdown timeout, then cancelled/unacknowledged work is redelivered. | If enabling, test graceful shutdown, timeout, offset commit and redelivery semantics under slow async handlers. |
+| Partition-scoped error state | Adds `CommonErrorHandler.clearThreadStateFor(Collection<TopicPartition>)`; successful batches clear only the affected partitions' retry state. | Custom stateful error handlers should override the method when they maintain partition-specific state. Test interleaved healthy and failing partitions. |
+| Bounded recovery failures | Adds `setMaxRecoveryFailures(int)` to record error recovery paths. At the limit, a record is logged and treated as recovered so the consumer advances even though the recoverer failed. Default is unlimited. | This can skip a record after repeated failed recovery. Configure only with explicit operational acceptance, alert on `recoveryFailed()`, and test DLT outage behavior. |
+| Batch dead-letter routing | Batch recovery now checks that the destination partition exists. Custom `DeadLetterPublishingRecoverer` subclasses overriding only the two-argument `accept` method may no longer be called; override the three-argument method for these paths. | Test batch recovery with missing DLT partitions and update custom subclass overrides. |
+| Delivery-attempt header | `CommonDelegatingErrorHandler` supports `KafkaHeaders.DELIVERY_ATTEMPT` when its default/delegate handler supports it. | Test header presence across every delegate configuration and downstream retry logic. |
+| Leader epoch in offsets | Committed offsets include leader epoch; with `auto.offset.reset=none`, log truncation can raise `LogTruncationException`. | Review custom offset providers and recovery behavior after unclean leader election/log truncation. |
+| Listener observation tags | Batch listener observations align with non-batch low-cardinality tags; optional values use `none`. Existing batch metrics change from legacy `name/result/exception` tags to observation `messaging.*`/error tags. | Update Prometheus queries, dashboards, alerts and recording rules. Validate cardinality and label-set assumptions for listeners with and without consumer groups. |
+| Share consumer telemetry and renewal | Adds client instance ID lookup and automatic acquisition-lock renewal in EXPLICIT mode; renewal invokes listeners on a separate dispatch thread. | Test telemetry correlation, thread-safety of listener code, ordering, lock expiry and acknowledgment behavior. |
+| Share consumer conversion | `ShareKafkaListenerContainerFactory` supports `RecordMessageConverter`. | Validate custom converter selection, header mapping and payload type conversion for share listeners. |
+
+**Kafka 4.2 test-scope warning:** the Kafka 4.2 documentation describes changes that affect both API behavior and operational observability. Do not treat a green compile as sufficient: re-run consumer lifecycle, retry/DLT, offset recovery, metrics and shutdown tests.
