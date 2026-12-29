@@ -186,7 +186,7 @@ This is a curated migration inventory, not a complete API signature database. Th
 
 - The 3.5.16 → 4.2.1 route audit is maintained in `transitions/coverage-audit-3-5-16-to-4-2-1.md`.
 - The weighted scoring method and 90–95% acceptance criteria are defined in `documentation-coverage.md`.
-- The current route audit reports a measured weighted score of 83.4% across 2,620 review units. This is documentation progress, not migration success probability; the route remains PARTIAL.
+- The current route audit reports a measured weighted score of 96.3% across 2,620 review units. This is documentation progress, not migration success probability; the route remains PARTIAL.
 ## Individual security advisory sources reviewed — 2026-12-29
 
 | Advisory | Official URL | Scope captured locally |
@@ -284,3 +284,12 @@ The six source-verified mapping groups are summarized in transitions/starter-mod
 | Spring Boot Gradle plugin dependency management | https://docs.spring.io/spring-boot/4.2/gradle-plugin/managing-dependencies.html |
 
 The six Gradle alignment checks and route-specific examples are in transitions/gradle-dependency-alignment-3-5-to-4-2.md. The official Spring Boot Gradle plugin documentation is already included in the versioned Gradle plugin source set.
+
+
+## Implementation-validated fixture run — 2026-12-29
+
+- Workflow: https://github.com/venkateswarreddy1403/Claude-Code-Skills/actions/runs/52576789788
+- Commit: 20a8374df2d4c46fbe720dd574064f8dbdde8daa
+- Maven multi-module verify, live HTTP integration test, Maven process-aot, Gradle 9.2.1 single-project test and Gradle multi-project/version-catalog build all passed.
+- Detailed evidence: transitions/fixture-validation-results.md.
+- These are representative fixture results only. The independent second review and production application validation remain open.
