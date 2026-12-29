@@ -46,7 +46,13 @@ Inspect resolved JARs on that configuration for the metadata resources. Repeat f
 
 ### Reproducible metadata comparison (Maven-first)
 
-The repository includes `scripts/compare-configuration-metadata.py`. It compares the `properties` entries from every `META-INF/spring-configuration-metadata.json` found on two resolved classpaths and writes a CSV with source/target artifact names, inferred versions, property types, metadata source types, defaults and deprecation metadata. Run its standard-library regression tests from the skill directory before using it:\n\n```bash\npython3 -m unittest discover -s tests -v\n```\n\nThe tests use synthetic JAR fixtures; they validate the tool's mechanics, not the correctness or completeness of any real application's resolved dependencies.
+The repository includes `scripts/compare-configuration-metadata.py`. It compares the `properties` entries from every `META-INF/spring-configuration-metadata.json` found on two resolved classpaths and writes a CSV with source/target artifact names, inferred versions, property types, metadata source types, defaults and deprecation metadata. Run its standard-library regression tests from the skill directory before using it:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The tests use synthetic JAR fixtures; they validate the tool's mechanics, not the correctness or completeness of any real application's resolved dependencies.
 
 First generate one classpath file for each exact endpoint. For Maven, run this from each checked-out source/target worktree and repeat per deployable module:
 
