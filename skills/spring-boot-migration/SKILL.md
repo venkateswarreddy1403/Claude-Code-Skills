@@ -54,12 +54,12 @@ Always read:
 8. The release reference for every intervening feature line (releases-2x.md, releases-3x.md, releases-4x.md) and applicable transition guide(s) in references/transitions/
    - For Boot 4.1 feature/deprecation and build changes, read references/transitions/release-notes-4-1.md and references/transitions/patch-notes-4-1.md.
    - For the 4.0.7 → 4.1.0 property changelog, read references/transitions/config-property-diff-4-0-7-to-4-1-0.md.
-   - For the 4.0.10 → 4.1.3 property appendix comparison, read references/transitions/property-appendix-diff-4-0-10-to-4-1-3.md.
+   - For the 4.0.10 → 4.1.3 property appendix comparison, read references/transitions/property-appendix-diff-4-0-10-to-4-1-3.md. **Important:** this is an adjacent-patch appendix comparison, not the exact 4.0.11 → 4.1.4 route. Treat it as a discovery baseline only; inspect exact 4.0.11 and 4.1.4 patch/release sources and the application's active properties before deciding whether a key/default changed.
    - For the exact 4.0.11 → 4.1.4 Maven BOM comparison, read references/transitions/bom-diff-4-0-11-to-4-1-4.md.
    - For Maven/Gradle plugin changes from 4.0 to 4.1, read references/transitions/build-plugin-diff-4-0-to-4-1.md.
    - For Boot 4.2 release changes, read references/transitions/release-notes-4-2.md and references/transitions/patch-notes-4-2.md.
    - For the 4.1.3 → 4.2.0 configuration changelog, read references/transitions/config-property-diff-4-1-3-to-4-2-0.md.
-   - For the 4.1.3 → 4.2.0 property appendix comparison, read references/transitions/property-appendix-diff-4-1-3-to-4-2-0.md.
+   - For the 4.1.3 → 4.2.0 property appendix comparison, read references/transitions/property-appendix-diff-4-1-3-to-4-2-0.md. **Important:** this is not the exact 4.1.4 → 4.2.1 patch comparison. Treat it as a feature-line discovery baseline only; inspect the 4.2.1 patch notes and exact target property metadata where available, and validate the application's active bindings. Never infer patch-level equivalence from this adjacent-patch diff.
    - For the exact 4.1.4 → 4.2.1 Maven BOM comparison, read references/transitions/bom-diff-4-1-4-to-4-2-1.md.
    - For Maven/Gradle plugin changes from 4.1 to 4.2, read references/transitions/build-plugin-diff-4-1-to-4-2.md.
    - For Boot 4.2 ecosystem versions and compatibility checks, read references/transitions/ecosystem-compatibility-4-1-to-4-2.md. Spring Cloud 2026.0.1 is documented as based on Boot 4.2.1; verify the exact Cloud train against the exact Boot patch and the modules used.
