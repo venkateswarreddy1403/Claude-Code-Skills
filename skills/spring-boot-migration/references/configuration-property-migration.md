@@ -67,7 +67,7 @@ Repeat for 4.0.11 → 4.1.4 and 4.1.4 → 4.2.1. Keep the exact wrapper, effecti
 
 For Gradle, use the actual `runtimeClasspath` files of each deployable project. A dependency report (`:module:dependencies`) is useful provenance but is not itself a classpath file. Generate a newline-delimited file from the resolved configuration, preserving the exact project and variant, then pass it to the same script. Do not infer file paths from dependency-report text.
 
-The script deliberately does not infer renamed properties. A rename requires an official replacement statement and manual review. Duplicate contributors are retained as joined values in the CSV; inspect them rather than selecting one arbitrarily. A missing metadata resource is reported as a warning, not proof that an artifact has no configuration properties.
+The script deliberately does not infer renamed properties. A rename requires an official replacement statement and manual review. It separately flags contributing-artifact and source-type changes as well as type, default and deprecation changes. Duplicate contributors are retained as joined values in the CSV; inspect them rather than selecting one arbitrarily. A missing metadata resource is reported as a warning, not proof that an artifact has no configuration properties.
 
 **Evidence boundary:** this tool compares packaged metadata available on the supplied classpaths. It cannot discover dynamic `Environment` lookups, every `@Value`, custom binders, conditional semantics, configuration imported from inaccessible systems, or behavior changes not represented in metadata. It is a discovery/diff aid, not a substitute for release notes, source inspection, application property inventory or behavior tests.
 
