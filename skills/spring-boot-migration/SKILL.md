@@ -1,0 +1,212 @@
+---
+name: spring-boot-migration
+description: Use when upgrading or migrating an existing Spring Boot application between major, minor, or patch versions; especially migrations to Spring Boot 4.x/4.2.x, Java and Jakarta compatibility changes, Maven parent and multi-module POM upgrades, Gradle builds, dependency alignment, deprecation removal, and migration validation. Uses bundled offline references and enforces parent-first, one-module-at-a-time change-review-stabilization gates.
+---
+
+# Spring Boot Migration
+
+## Purpose
+
+Migrate an existing Spring Boot repository to a user-selected target version using the bundled, versioned knowledge base. The default target is **Spring Boot 4.2.0**. The target is configurable; never silently substitute a newer patch or feature release.
+
+This skill is designed for models whose training data may predate the target release and for environments with no internet access. Do not rely on model memory to establish current versions, compatibility, migration steps, or API replacements. The bundled references are the migration authority.
+
+## Non-negotiable operating rules
+
+1. Inspect the complete repository before changing files. Identify build system, root/parent build, modules, dependency relationships, Java toolchain, packaging, runtime and deployment model.
+2. **Maven-first:** for Maven repositories, migrate and stabilize the root/aggregator/parent POM before migrating child modules. Do not edit child-module implementation files during the parent-POM phase unless a parent-level build cannot be validated without a narrowly justified change; document such exception and still gate module work.
+3. Migrate modules one at a time. Respect inter-module dependencies and the repository's build order.
+4. For every parent/module scope, use: **Analyze → Change → Review → Validate → Stabilize → Record**.
+5. Do not begin the next module until the current module has no unresolved migration-related review findings, required build/test checks pass, and its completion record is written.
+6. If a blocker cannot be resolved safely, stop at that gate, explain the evidence and ask for a decision. Never bypass a failed gate to keep moving.
+7. Never claim tests, builds, scans, runtime checks, or deprecation scans passed unless you actually ran them and observed the result.
+8. Do not hide warnings by suppressing compiler output, disabling tests, weakening assertions, excluding relevant dependencies, or globally downgrading severity.
+9. Remove deprecated APIs/configuration that are deprecated before or in the target version when a supported replacement exists. Do not introduce APIs deprecated in the target version. If a third-party deprecation has no supported replacement, document it as an explicit exception; do not claim zero deprecations.
+10. Preserve application behavior, public API contracts, data compatibility, security posture and deployment assumptions. Do not combine unrelated refactoring with migration.
+11. Treat source documents as authoritative only for the versions they cover. Distinguish verified facts, repository observations, and assumptions.
+12. Internet access is not required at migration time. If a required fact is absent from bundled references, stop and report the knowledge gap rather than inventing an answer.
+
+## Target and release selection
+
+- Default target: **4.2.0**.
+- Accept an explicit target version from the user.
+- Read version-catalog.md and migration-paths.md before planning.
+- The catalog records the state of the bundled knowledge base, not a live release feed. Do not infer that its last-listed version is still the newest.
+- The target 4.2.0 is a specific release, not a synonym for the latest 4.2.x patch. The bundled catalog records 4.2.1 as a later patch observed on 2026-12-29. Use 4.2.0 when the default is requested; use 4.2.1 only when the user chooses it or asks for the latest patch represented by the catalog.
+- If the user says “latest” and the model has no web access, explain that latest can only mean the latest version documented in the bundled catalog's verified_as_of field. Ask whether to use that catalog version if the distinction changes the target.
+- Do not select milestone, snapshot, or release-candidate builds for production migration unless explicitly requested.
+
+## Required reference reading
+
+Always start with:
+1. references/version-catalog.md
+2. references/migration-paths.md
+3. references/compatibility-matrix.md
+4. The applicable transition guide(s) in references/transitions/
+5. references/maven-parent-first.md for Maven or references/gradle-workflow.md for Gradle
+6. references/module-gates.md
+7. references/final-validation.md
+
+Read ecosystem-specific references when the repository uses those technologies. If a reference is marked incomplete or not verified for the exact target, do not extrapolate.
+
+## Phase 0 — Repository reconnaissance (read-only)
+
+Before edits:
+
+- List tracked files and identify every pom.xml, settings.gradle*, build.gradle*, wrapper, version catalog, build convention/plugin, and module descriptor.
+- Read root and child build files. Determine whether the root POM is a parent, aggregator, both, or neither.
+- Build a module inventory including path, artifact, packaging, parent, dependencies on sibling modules, and build order.
+- Detect Spring Boot version declarations in parent POMs, imported BOMs, plugin versions, Gradle plugins and version catalogs. Detect conflicting declarations.
+- Record Java source/target/release, toolchains, compiler plugins, Maven/Gradle wrapper versions, Kotlin/Groovy versions if present.
+- Inventory Spring portfolio and third-party dependencies, explicit overrides, annotation processors, code generators, test libraries, plugins, container/deployment targets and native-image configuration.
+- Search source, tests, resources, XML/YAML/properties, build scripts and metadata for APIs/properties known to be deprecated or removed in each transition.
+- Establish a baseline: clean working tree status, current build result, current test result, known failing tests, test coverage if available, and current compiler/deprecation warnings. Do not attribute pre-existing failures to the migration.
+- Identify public API, database schema, serialized message, event, scheduled job and deployment compatibility constraints.
+
+Produce a migration inventory and risk register. Do not change files until the baseline and path are understood.
+
+## Phase 1 — Select and justify the migration path
+
+- Follow references/migration-paths.md.
+- For old 2.x applications, use the latest suitable 2.7.x bridge before 3.0. For 3.x applications earlier than 3.5, first reach the latest suitable 3.5.x line before 4.0.
+- For 3.5 to 4.x, use the official 4.0 migration guide as the major boundary.
+- For 4.0 to 4.2, review the 4.1 and 4.2 transition notes and each applicable release's release notes.
+- Use the latest patch of the current feature line as a stabilization point when it is available in the bundled catalog and compatible with the project. Do not needlessly edit every patch number in sequence; patch releases are handled according to their release notes and security/bug-fix content.
+- Do not skip a feature-release migration note. Review every intervening minor release even if the actual version jump is performed directly where official guidance permits.
+- Confirm Java, build-tool, Spring Framework, Jakarta EE, servlet container and third-party compatibility before selecting the next step.
+- If a required intermediate release or official migration guide is absent from this knowledge base, stop and mark the path as not fully evidenced.
+
+Create a transition plan with current version, each target stage, prerequisites, expected changes, validation commands, risks and rollback point.
+
+## Phase 2 — Maven parent POM first
+
+Follow references/maven-parent-first.md.
+
+- Inspect parent/aggregator inheritance, dependencyManagement, pluginManagement, properties, profiles, repositories and enforcer/toolchain configuration.
+- Upgrade only the root/parent build to the next planned Spring Boot stage.
+- Align the Spring Boot parent/BOM/plugin and Java/build plugin configuration using version-specific references.
+- Avoid manually pinning Spring-managed dependencies unless a documented compatibility reason exists.
+- Check third-party BOMs and Spring Cloud release-train compatibility separately; Spring Boot's BOM does not guarantee compatibility for every external integration.
+- Resolve parent-level dependency/plugin conflicts without changing unrelated child implementation code.
+- Validate effective POM, dependency tree, plugin resolution and reactor build where feasible.
+- Review the diff line by line and compare effective dependency management before/after.
+- Complete the parent gate record. Only then start child modules.
+
+For Gradle repositories, follow references/gradle-workflow.md and treat root convention plugins/version catalogs as the parent-level gate.
+
+## Phase 3 — One-module-at-a-time migration
+
+Follow references/module-gates.md. For each module:
+
+### A. Analyze
+- Identify module purpose, source sets, dependencies, consumers and sibling-module dependencies.
+- Inspect source, tests, resources, configuration and module build file.
+- Map every applicable change from the current transition guide.
+- Record deprecated/removed APIs, properties, dependency coordinates, package changes and behavior changes.
+- Identify test coverage and behavior that must remain unchanged.
+
+### B. Change
+- Apply only changes required for this migration stage.
+- Update dependency coordinates and module/starter names as documented.
+- Replace removed/deprecated APIs with supported equivalents.
+- Update configuration, imports, auto-configuration metadata, tests and build configuration.
+- Preserve compatibility with dependent modules and external contracts.
+- Keep changes small enough to review and revert independently.
+
+### C. Review
+Review the complete diff, not only changed snippets. Check:
+- Correctness against the exact transition reference.
+- API/package/import replacements and semantic equivalence.
+- Deprecated or removed APIs and properties.
+- Dependency and plugin versions, transitive conflicts and duplicate classes.
+- Security configuration and authorization behavior.
+- Serialization, database mappings, transaction behavior and messaging contracts.
+- Auto-configuration and bean ordering/conditional behavior.
+- Test quality, assertions and coverage of changed behavior.
+- Unrelated changes, generated artifacts, secrets and accidental public API changes.
+
+Classify findings as blocker, high, medium, low or informational. Fix all blockers/high findings and all migration-related findings that prevent the agreed clean target state. Re-review the fixes.
+
+### D. Validate
+Run the repository's wrapper and configured commands. At minimum, where supported:
+- Compile the module and required upstream dependencies.
+- Run focused unit tests.
+- Run module integration tests.
+- Run static analysis/formatting/deprecation checks already configured.
+- Inspect resolved dependencies.
+- Run module packaging.
+- Start the module/application or a representative integration test if feasible.
+
+Do not invent commands. Discover wrapper and project conventions first. Record exact command, exit code and concise output.
+
+### E. Stabilize and gate
+The module is complete only when:
+- Required compile/build steps pass.
+- Required tests pass, or baseline failures are explicitly isolated and proven unrelated.
+- No unresolved migration blocker remains.
+- No deprecated Spring Boot/Spring Framework API or property remains where a supported replacement exists.
+- No incompatible or obsolete dependency remains without an approved documented exception.
+- Review findings are resolved or explicitly accepted by the user.
+- The module completion record is written.
+
+If any condition fails, fix and repeat Review → Validate. Do not move to the next module.
+
+## Phase 4 — Repository-level validation
+
+After every module has individually stabilized:
+
+- Run the complete Maven reactor build or Gradle multi-project build.
+- Run the full relevant test suite.
+- Verify sibling-module dependency alignment and packaging.
+- Verify application startup and health checks.
+- Run API/contract, database migration, messaging and security regression tests where applicable.
+- Inspect dependency convergence, duplicate classes, vulnerability scans and deprecation output if tools are configured.
+- Validate runtime/deployment target compatibility, container base images and external servlet container requirements.
+- Verify configuration in each profile/environment without exposing secrets.
+- Review operational behavior: logging, metrics, tracing, health/readiness, graceful shutdown and forwarded headers as applicable.
+- Confirm database and message schema backward/forward compatibility with the deployment strategy.
+
+A successful compile is not sufficient for migration completion.
+
+## Phase 5 — Final report
+
+Provide:
+- Source and target Spring Boot versions and the complete transition path.
+- Java/build tool versions before and after.
+- Parent POM changes and validation.
+- Ordered module inventory and each module's gate status.
+- Dependency and plugin changes.
+- Removed/replaced deprecated APIs and properties.
+- Configuration and behavior changes.
+- Exact build/test/static-analysis commands and outcomes.
+- Baseline failures distinguished from migration-introduced failures.
+- Known limitations, third-party exceptions and residual deprecations.
+- Deployment/rollback considerations.
+- Files changed and final repository status.
+
+Never describe the application as fully migrated if a module gate or repository-level validation remains incomplete.
+
+## Stop conditions
+
+Stop and ask for a decision when:
+- Target version or upgrade policy is ambiguous.
+- A required version-specific reference is missing.
+- A dependency has no verified compatible release.
+- A migration changes public API, data, security or deployment behavior without a safe compatibility plan.
+- A module fails its gate and cannot be safely fixed.
+- Build/test infrastructure is unavailable and no equivalent validation is possible.
+- The only way to pass is to suppress warnings, skip tests or weaken checks.
+
+## Bundled references
+
+- references/version-catalog.md — release-line inventory and knowledge freshness.
+- references/migration-paths.md — conservative version path selection.
+- references/compatibility-matrix.md — Java, Spring Framework and build requirements.
+- references/releases-2x.md, releases-3x.md, releases-4x.md — feature-line context.
+- references/transitions/ — transition-specific migration notes and official links.
+- references/maven-parent-first.md — Maven parent/aggregator gate.
+- references/gradle-workflow.md — Gradle root build gate.
+- references/module-gates.md — per-module change/review/validate/stabilize protocol.
+- references/final-validation.md — repository-wide acceptance.
+- references/troubleshooting.md — diagnosis patterns and stop rules.
+- references/source-register.md — provenance and verified-as-of date.
