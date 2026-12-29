@@ -75,6 +75,7 @@ Always read:
    - For Boot 4.0 Spring portfolio compatibility and migration checks, read references/transitions/ecosystem-compatibility-3-5-to-4-0.md.
    - For the official 3.4.6 → 3.5.0 configuration-property tables, read references/transitions/config-property-diff-3-4-6-to-3-5-0.md.
    - For the 3.5.0–3.5.16 patch-line migration-sensitive summary, read references/transitions/patch-notes-3-5.md and inspect exact patch release notes when relevant.
+8a. references/application-migration-coverage.md — mandatory application-specific inventory, risk-weighted ledger, 95% coverage calculation and hard acceptance gates
 9. references/configuration-property-migration.md
 10. references/dependency-and-bom-migration.md
 11. references/transitions/api-and-behavior-migration-4x.md for Boot 4.x and Framework 7.1 API/behavior changes
@@ -115,6 +116,8 @@ Before edits:
 - Identify public API, database schema, serialized message, event, scheduled job and deployment compatibility constraints.
 
 Produce a migration inventory and risk register. Do not change files until the baseline and path are understood.
+
+**Application coverage gate:** follow references/application-migration-coverage.md. Create an application inventory and migration coverage ledger before edits. The inventory must reconcile the complete repository/build topology, all modules and source sets, active configuration sources/profiles, resolved dependencies/plugins, external integrations, contracts/data and deployment artifacts. Record evidence and risk for each applicable migration obligation. Do not use the generic documentation-coverage score as the application's migration score.
 
 ## Phase 1 — Select and justify the migration path
 
@@ -179,6 +182,8 @@ Review the complete diff, not only changed snippets. Check:
 Classify findings as blocker, high, medium, low or informational. Fix all blockers/high findings and all migration-related findings that prevent the agreed clean target state. Re-review the fixes.
 
 ### D. Validate
+Update the application migration coverage ledger for every affected obligation. A code edit is CHANGED, not VALIDATED, until its required evidence passes.
+
 Run the repository's wrapper and configured commands. At minimum, where supported:
 - Compile the module and required upstream dependencies.
 - Run focused unit tests.
@@ -205,6 +210,10 @@ If any condition fails, fix and repeat Review → Validate. Do not move to the n
 ## Phase 4 — Repository-level validation
 
 After every module has individually stabilized:
+
+- Reconcile the final application inventory and coverage ledger against the repository tree, build graph, profiles, runtime configuration and deployment artifacts.
+- Re-run migration-sensitive searches and dependency/plugin resolution after all changes.
+- Apply the risk-weighted coverage formula and hard acceptance gates in references/application-migration-coverage.md. The application must reach at least 95% overall, 100% of Critical obligations, and have no unresolved Critical/High findings or mandatory breaking changes. If any hard gate is unmet, report NOT ACCEPTED/BLOCKED regardless of the score.
 
 - Run the complete Maven reactor build or Gradle multi-project build.
 - Run the full relevant test suite.
@@ -235,7 +244,7 @@ Provide:
 - Deployment/rollback considerations.
 - Files changed and final repository status.
 
-Never describe the application as fully migrated if a module gate or repository-level validation remains incomplete.
+Never describe the application as fully migrated if a module gate or repository-level validation remains incomplete. Never use the generic reference-library coverage score as proof of application migration coverage. Report the application ledger score, critical/high status, actual test evidence and scope limitations separately.
 
 ## Stop conditions
 
