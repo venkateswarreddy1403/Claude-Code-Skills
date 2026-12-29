@@ -180,3 +180,10 @@ This is a curated migration inventory, not a complete API signature database. Th
 - https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes
 - https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes
 - https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.1-Release-Notes
+
+
+## Route-specific audit and coverage scoring
+
+- The 3.5.16 → 4.2.1 route audit is maintained in `transitions/coverage-audit-3-5-16-to-4-2-1.md`.
+- The weighted scoring method and 90–95% acceptance criteria are defined in `documentation-coverage.md`.
+- Current route score is NOT YET MEASURED; no percentage should be published until review units are enumerated, counted and independently checked.
