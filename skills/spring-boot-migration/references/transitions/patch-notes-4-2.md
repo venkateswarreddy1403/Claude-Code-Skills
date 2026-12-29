@@ -107,3 +107,22 @@ Official issue-level release record: https://github.com/spring-projects/spring-b
 ## Evidence limitation
 
 This file summarizes migration-sensitive items from the 4.2.1 release notes. It is not a full issue-by-issue or CVE inventory. Review the exact release page and official security advisories for the selected deployment patch.
+
+## Security advisory detail: affected and fixed versions
+
+The following affected ranges and fixed OSS versions were checked against the individual official Spring advisories on 2026-12-29. Enterprise-only backports are shown separately and must not be assumed available to OSS users.
+
+| CVE | Severity | Affected Boot versions relevant to this route | OSS fixed version | Enterprise-only backport | Preconditions / migration check |
+|---|---|---|---|---|---|
+| CVE-2026-59463 | Medium | 4.2.0; 4.1.0–4.1.3; 4.0.0–4.0.10; 3.5.0–3.5.18 | 4.2.1, 4.1.4, 4.0.11; 3.5.19 for 3.5 branch | 4.2.0.1, 4.1.3.1, 4.0.10.1 | WebFlux app, custom security enabling anonymous authentication, Actuator endpoint configured to expose data when authorized without role restrictions. Verify anonymous responses do not expose protected values. |
+| CVE-2026-59464 | Medium | 4.2.0; 4.1.0–4.1.3; 4.0.0–4.0.10; 3.5.0–3.5.18 | 4.2.1, 4.1.4, 4.0.11; 3.5.19 for 3.5 branch | 4.2.0.1, 4.1.3.1, 4.0.10.1 | Only when running on Cloud Foundry; unauthenticated request to cloudfoundryapplication/ can cause log injection. Check deployment platform and review relevant servlet/reactive security-interceptor logging if immediate upgrade is blocked. |
+| CVE-2026-59465 | Low | 4.2.0; 4.1.0–4.1.3 | 4.2.1, 4.1.4 | 4.2.0.1, 4.1.3.1 | Servlet application using gRPC with multiple application contexts; matcher state can disable CSRF too broadly for matching paths. Test context-path isolation and CSRF on non-gRPC endpoints. Not listed as affecting 4.0.x or 3.5.x. |
+| CVE-2026-59466 | Medium | 4.2.0; 4.1.0–4.1.3; 4.0.1–4.0.10 | 4.2.1, 4.1.4, 4.0.11 | 4.2.0.1, 4.1.3.1, 4.0.10.1 | WAR deployment to an external Servlet container with Spring Session. Verify emitted session cookies carry Secure under HTTPS. |
+
+**Official advisory sources:**
+- CVE-2026-59463: https://spring.io/security/cve-2026-59463/
+- CVE-2026-59464: https://spring.io/security/cve-2026-59464/
+- CVE-2026-59465: https://spring.io/security/cve-2026-59465/
+- CVE-2026-59466: https://spring.io/security/cve-2026-59466/
+
+**Important:** The route's selected patches (3.5.16 and 4.0.11/4.1.4/4.2.1) are at or beyond the relevant OSS fixed versions for these four Boot CVEs. This does not establish that an application is secure: inspect transitive Spring components, deployment mode, custom security and third-party dependencies, and check for later advisories.
