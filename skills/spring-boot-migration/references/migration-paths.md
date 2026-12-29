@@ -2,49 +2,76 @@
 
 ## Core rule
 
-Choose a path based on the application's exact starting version, not on the model's training cutoff or its guess about the latest release. Review every intervening feature-release migration guide and release notes even when the actual version change can be performed as a larger step.
+The migration engine is source-version and target-version agnostic. It must support any valid Spring Boot GA version pair for which the required official evidence and project compatibility information can be established. The examples in this file are illustrative, not an allow-list.
 
-## Recommended conservative paths
+Never infer a migration path from a memorized table alone. Parse the exact source and target versions, discover the intervening release lines, and use official Spring guidance to decide which are mandatory stages, recommended stabilization points, or review-only checkpoints.
 
-| Starting version | Recommended staging path to 4.2.0 |
-|---|---|
-| Spring Boot 1.x | latest suitable 1.x patch → suitable 2.x bridge (prefer 2.7.x) → 3.0.x → 3.5.x → 4.0.x → 4.1.x → 4.2.0 |
-| Spring Boot 2.0–2.6 | latest patch of current 2.x feature line → 2.7.x → 3.0.x → 3.5.x → 4.0.x → 4.1.x → 4.2.0 |
-| Spring Boot 2.7.x | latest suitable 2.7.x → 3.0.x → 3.5.x → 4.0.x → 4.1.x → 4.2.0 |
-| Spring Boot 3.0–3.4 | latest patch of current 3.x feature line → 3.5.x → 4.0.x → 4.1.x → 4.2.0 |
-| Spring Boot 3.5.x | latest suitable 3.5.x → 4.0.x → 4.1.x → 4.2.0 |
-| Spring Boot 4.0.x | latest suitable 4.0.x → 4.1.x → 4.2.0 |
-| Spring Boot 4.1.x | latest suitable 4.1.x → 4.2.0 |
-| Spring Boot 4.2.x | If target is 4.2.0 and current is later, do not downgrade implicitly; ask whether the user intends 4.2.0 exactly or the latest 4.2 patch. |
+## Supported request shapes
 
-The table is a conservative planning guide, not a guarantee that every application can jump directly between the named endpoints. For each omitted minor line, read its official release notes and migration instructions. If a release guide mandates an intermediate step, obey it.
+The same engine handles all of these patterns:
 
-## Why use 2.7 and 3.5 as bridges?
+- Patch update: 3.5.0 → 3.5.9
+- Minor/feature update: 4.0.x → 4.1.x
+- Major update: 3.5.x → 4.0.x
+- Multi-line update: 3.5.x → 4.2.x
+- Older-to-current update: 2.x → 4.x, with documented bridge stages
+- Future release update: current known line → a later GA line, after official evidence is acquired
+- Downgrade: target is older than source, only after impact analysis and explicit user approval
 
-The official Spring Boot 3.0 migration guide recommends upgrading to the latest 2.7.x before crossing into Boot 3. The official Spring Boot 4.0 release notes recommend upgrading earlier 3.x applications to 3.5 before moving to Boot 4. These bridge releases reduce the number of simultaneous unknowns and provide a better baseline for dependency comparison.
+Do not promise that every source/target pair is technically compatible. The skill supports planning and executing the analysis for any pair; the actual migration may be blocked by Java requirements, removed APIs, dependencies, runtime constraints, unsupported bridges or data compatibility.
 
-## Per-stage planning algorithm
+## Dynamic route-generation algorithm
 
-For each stage:
-1. Record exact current and target patch versions.
-2. Upgrade to the latest patch in the current feature line if that version is included in the catalog and the project can safely adopt it.
-3. Build and test before crossing the feature boundary.
-4. Read the current line's release notes from the current version through the target feature release; do not overlook intermediate minor notes.
-5. Read the target release's official migration guide.
-6. Check Java, Spring Framework, Jakarta EE, servlet container, build tool, Kotlin/Groovy and third-party compatibility.
-7. Make one transition only, validate, and record results.
-8. Proceed to the next transition only after the stage is stable.
+1. **Discover source version.** Read the effective Maven POM, parent/BOM properties, Gradle plugins/version catalogs and dependency constraints. Resolve conflicts and identify the effective Spring Boot version. Never rely on one text search if multiple declarations exist.
+2. **Resolve target version.** Use the user's exact target. If omitted, apply the skill's default (4.2.0). If “latest” is requested, resolve it from the official release listing when online; offline, use only the dated catalog snapshot and state its age.
+3. **Normalize versions.** Separate major, minor, patch and qualifier. Production migrations default to GA releases. Do not silently turn a milestone/RC/snapshot into a GA release.
+4. **Discover release lines.** Obtain the official release history and upgrading/migration documentation for every feature line between source and target. For older sources, include every relevant historical release note and documented bridge.
+5. **Classify transitions.** For each boundary, classify it as:
+   - mandatory intermediate stage (official guidance or technical compatibility requires it);
+   - recommended stabilization stage (reduces risk, such as a documented bridge release);
+   - review-only release line (must read notes, but code can move directly if official guidance permits).
+6. **Choose patch checkpoints.** Use a verified compatible patch at the current line before crossing a feature boundary where practical. Do not upgrade every patch one by one unless patch notes, security requirements or project constraints justify it.
+7. **Check platform requirements at each stage.** Verify JDK, Spring Framework, Maven/Gradle, servlet/Jakarta, Kotlin/Groovy, native image, plugins and all third-party integrations against official compatibility data.
+8. **Create a staged plan.** Each stage must specify from/to versions, reason for the stage, source evidence, expected changes, validation commands, rollback point and exit criteria.
+9. **Execute one stage at a time.** Complete the full repository workflow and stabilize the entire application at each selected stage before advancing.
+10. **Recompute when blocked.** If a stage is unavailable or incompatible, do not skip it by guesswork. Re-evaluate official supported routes and present safe alternatives.
 
-## Version transition is not the same as module order
+## Historical bridge examples
 
-The migration path determines the Spring Boot version stage. The repository workflow determines the component order within each stage:
+These are known examples from the bundled evidence and must be rechecked against the exact versions:
+
+- Before crossing from Boot 2.x to 3.0, the official 3.0 migration guide recommends the latest suitable 2.7.x line.
+- Before crossing from earlier Boot 3.x lines to 4.0, official 4.0 release guidance recommends first reaching 3.5.
+- From 3.5 to 4.2, review the 4.0 major migration boundary, then 4.1 and 4.2 release notes. Each line is a possible stabilization stage, but the exact patch and execution route must be selected from current official guidance.
+- From 4.0 to 4.1 or 4.1 to 4.2, read all relevant intervening release and patch notes and resolve deprecations/removals.
+
+Do not extrapolate these examples to future releases or unrelated version pairs without checking official documentation.
+
+## Version transition is not module order
+
+The version path determines the Boot version stage. The repository workflow determines the component order within each stage:
+
 - Maven parent/aggregator POM first.
 - Then one child module at a time in dependency-aware order.
-- Each component passes its own change/review/validation/stabilization gate before the next component.
-- Once the full repository is stable at one Spring Boot stage, begin the next stage.
+- Each component passes its own Analyze → Change → Review → Validate → Stabilize → Record gate.
+- Once the full repository is stable at one selected Boot stage, begin the next stage.
+- For Gradle, treat root plugins, convention plugins and version catalogs as the parent-level gate.
 
-For large repositories, do not upgrade the parent to the final target while modules are still being migrated through older intermediate stages unless the build structure explicitly supports that state. Prefer completing and validating each version stage across the repository before advancing to the next version stage. The parent remains the first component within each stage.
+For a multi-module repository, prefer completing and validating each selected version stage across the repository before advancing to the next stage. Do not leave the root build and child modules on incompatible Boot generations unless the build explicitly supports that temporary state.
 
-## No evidence, no guess
+## Online and offline evidence policy
 
-If the repository contains a starting version not represented by the references, or an intermediate migration guide is missing, stop and record the missing source. Do not fabricate a version path or infer breaking changes from a later guide.
+- **Online:** retrieve the official Spring Boot upgrading page, source/target system requirements, release notes, migration guide and official project compatibility matrices. Include URLs and access date in the plan. Verify exact patch notes.
+- **Offline:** use only bundled references. If any required release line, patch, migration guide or compatibility fact is missing, stop before making the affected changes and report the exact gap.
+- Never fabricate a release number, compatibility claim, replacement API, property migration or build plugin requirement.
+- Third-party blogs can help locate an issue but cannot replace official evidence for a migration decision.
+
+## Downgrade handling
+
+A downgrade is a separate risk-managed operation, not a normal forward migration in reverse. Before editing:
+
+- Identify APIs, configuration keys, dependencies and bytecode unavailable in the target.
+- Assess database schema, persisted serialized data, cache formats, messages and external contracts.
+- Check whether application data written by the newer version can be read by the older version.
+- Check deployment rollback and mixed-version operation.
+- Present the risks and obtain explicit approval before changing files.
