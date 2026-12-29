@@ -186,7 +186,7 @@ This is a curated migration inventory, not a complete API signature database. Th
 
 - The 3.5.16 → 4.2.1 route audit is maintained in `transitions/coverage-audit-3-5-16-to-4-2-1.md`.
 - The weighted scoring method and 90–95% acceptance criteria are defined in `documentation-coverage.md`.
-- Current route score is NOT YET MEASURED; no percentage should be published until review units are enumerated, counted and independently checked.
+- The current route audit reports a measured weighted score of 79.8% across 2,594 review units. This is documentation progress, not migration success probability; the route remains PARTIAL.
 ## Individual security advisory sources reviewed — 2026-12-29
 
 | Advisory | Official URL | Scope captured locally |
@@ -233,4 +233,10 @@ These individual advisories have now been reviewed for affected component ranges
 | Spring Boot 4.2 Javadoc deprecated list | https://docs.spring.io/spring-boot/4.2/api/java/deprecated-list.html | Target Boot 4.2.1 symbol presence/deprecation cross-check. |
 
 The symbol-by-symbol comparison and documented release-note/Javadoc discrepancies are in transitions/api-and-behavior-migration-4x.md. Javadoc presence/absence is recorded separately from runtime or application-level implementation validation.
-\n\n## Route-specific system requirements — reviewed 2026-12-29\n\n- The exact Java, Maven, Gradle, GraalVM and Native Build Tools matrix for Boot 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1 is stored in transitions/system-requirements-3-5-to-4-2.md.\n- GraalVM baseline: 22.3 → 25 → 25. Native Build Tools: 0.10.6 → 0.11.5 → 1.1.18.\n- Official versioned system-requirements pages are recorded in that matrix. No application build/native-image execution is claimed.\n
+
+
+## Route-specific system requirements — reviewed 2026-12-29
+
+- The exact Java, Maven, Gradle, GraalVM and Native Build Tools matrix for Boot 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1 is stored in transitions/system-requirements-3-5-to-4-2.md.
+- GraalVM baseline: 22.3 → 25 → 25. Native Build Tools: 0.10.6 → 0.11.5 → 1.1.18.
+- Official versioned system-requirements pages are recorded in that matrix. No application build/native-image execution is claimed.
