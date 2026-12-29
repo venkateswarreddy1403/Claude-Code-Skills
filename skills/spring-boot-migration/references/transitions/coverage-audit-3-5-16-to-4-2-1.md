@@ -19,7 +19,7 @@ This score is for the explicitly defined, migration-relevant review units below.
 | APIs and runtime behavior | 20% | 258 / 258 | 100.00% | 20.00 |
 | Ecosystem compatibility, security and patch history | 15% | 60 / 60 | 100.00% | 15.00 |
 | Reproducible examples and independent review | 15% | 6 / 7 | 85.71% | 12.86 |
-| **Total** | **100%** | — | — | **97.86% → 97.9%** |
+| **Total** | **100%** | — | — | **97.63% → 97.6%** |
 
 Calculation: sum(category weight × completed units ÷ applicable units). Total defined review units: 68 + 15 + 1,735 + 606 + 258 + 60 + 7 = 2,749. Unrounded result: 97.6343%.
 
