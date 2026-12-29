@@ -97,8 +97,8 @@ This is a curated migration inventory, not a complete API signature database. Bo
 
 ## Route-specific coverage audit
 
-For the scoped Spring Boot 3.5.16 → 4.2.1 route, see `transitions/coverage-audit-3-5-16-to-4-2-1.md`. The audit now reports a measured weighted progress score of **96.3% across 2,620 defined review units**. This is documentation coverage, not migration success probability. The 90–95% target and acceptance conditions are governed by `documentation-coverage.md`.
+For the scoped Spring Boot 3.5.16 → 4.2.1 route, see `transitions/coverage-audit-3-5-16-to-4-2-1.md`. The audit now reports a measured weighted progress score of **96.7% across 2,618 defined review units**. This is documentation coverage, not migration success probability. The 90–95% target and acceptance conditions are governed by `documentation-coverage.md`.
 
 ## Selected route score — refreshed 2026-12-29
 
-The itemized audit for 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1 now reports a weighted progress score of **96.3%** over 2,620 defined review units. Six of seven validation/review units have passed representative CI fixtures; the independent second technical review remains open. The score is not migration success probability, and the route remains PARTIAL because eight API inventories, third-party vendor compatibility and independent review are still outstanding. See transitions/coverage-audit-3-5-16-to-4-2-1.md for category numerators, denominators, formula and remaining work.
+The itemized audit for 3.5.16 → 4.0.11 → 4.1.4 → 4.2.1 now reports a weighted progress score of **96.3%** over 2,620 defined review units. Six of seven validation/review units have passed representative CI fixtures; the independent second technical review remains open. The score is not migration success probability, and the route remains PARTIAL because eight API inventories and independent review are still outstanding. The vendor matrix is N/A for this generic corpus until an actual application dependency graph is supplied. See transitions/coverage-audit-3-5-16-to-4-2-1.md for category numerators, denominators, formula and remaining work.
