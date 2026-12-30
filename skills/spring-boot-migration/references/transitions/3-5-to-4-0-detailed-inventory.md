@@ -177,6 +177,9 @@ For Maven, inspect the effective POM, inherited plugin management, optional depe
 - Boot configures format-specific mapper types: `JsonMapper` for JSON and `XmlMapper` for XML. Defining an `ObjectMapper` bean alone is no longer sufficient to replace either format-specific mapper; provide the appropriate mapper type.
 - `spring.jackson.use-jackson2-defaults=true` provides compatibility-oriented defaults for the auto-configured Jackson 3 `JsonMapper`; it does not turn the runtime back into Jackson 2.
 - The `spring-boot-jackson2` module provides a transitional, deprecated compatibility path for libraries that still require Jackson 2. Jackson 2 properties use the `spring.jackson2` namespace. Treat this as a temporary bridge and verify the exact Boot patch's module documentation.
+- `@JsonComponent` -> `@JacksonComponent`; `@JsonMixin` -> `@JacksonMixin`.
+- `spring.jackson.read.*` / `write.*` -> `spring.jackson.json.read.*` / `json.write.*`.
+- All classpath Jackson modules are now registered (`spring.jackson.find-and-add-modules=false` disables this).
 - Jersey 4.0 does not yet support Jackson 3 in the reviewed migration guide. For Jersey JSON processing, use `spring-boot-jackson2` instead of or alongside `spring-boot-jackson`.
 - Run JSON compatibility tests for date/time, numbers, polymorphism, unknown properties, custom modules, XML, request/response payloads and persisted/event payloads before deployment.
 
