@@ -1,7 +1,7 @@
 # Spring Boot Version Catalog
 
 **Knowledge snapshot verified:** 2026-12-29  
-**Default migration target:** 4.2.0  
+**Default migration target:** 4.2.1  
 **Later patch known in this snapshot:** 4.2.1
 
 ## Release-line inventory
@@ -25,7 +25,7 @@ This is a feature-line index, not an exhaustive table of every patch tag. Patch 
 
 ## Target selection rules
 
-1. If the user asks for the default target, use exactly **4.2.0**.
+1. If the user asks for the default target, use exactly **4.2.1**.
 2. If the user asks for latest 4.2 patch according to this snapshot, use **4.2.1**.
 3. If the user supplies another target, use that exact target only if the bundled references cover it.
 4. If the user says “latest” but this catalog is stale or does not include a verified patch, explain the snapshot date and ask whether to use the latest catalogued version.
