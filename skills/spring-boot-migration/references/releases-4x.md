@@ -6,7 +6,7 @@
 - 4.1 — subsequent feature line; review its official release notes and migration instructions.
 - 4.2 — target feature line for this skill.
 
-The target 4.2.0 is a GA release announced 2026-11-19. The official GitHub releases page lists 4.2.1 as a later patch observed on 2026-12-29. This skill defaults to 4.2.0 because that is the requested target; do not silently replace it with 4.2.1.
+The target 4.2.0 is a GA release announced 2026-11-19. The official GitHub releases page lists 4.2.1 as a later patch observed on 2026-12-29. This skill defaults to 4.2.1, the latest 4.2 patch in this snapshot.
 
 ## Spring Boot 4.0 — major boundary
 
