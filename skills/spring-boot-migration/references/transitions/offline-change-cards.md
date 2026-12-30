@@ -54,5 +54,6 @@ These do not work inside `@Configuration` classes; move shared mocks to the test
 Detect: `server.forward-headers-strategy`, `server.tomcat.use-relative-redirects`.
 - -> `server.request.header.forwarded.strategy` (`native` becomes `web-server`). Never set both names.
 - Tomcat rejects `naming=rfc-7239` and `use-prefix`; Jetty rejects `use-prefix`. Use strategy `framework` then.
-- `server.tomcat.servlet.use-relative-redirects` now defaults to `true`.
-Verify: check redirect Location headers behind the real proxy setup.
+- Relative redirects are now the default for **every application running on Tomcat**, including applications that do not define a matching Tomcat property. The effective default is `server.tomcat.servlet.use-relative-redirects=true`.
+- Set `server.tomcat.servlet.use-relative-redirects=false` only when clients depend on the previous absolute-redirect behavior.
+Verify: test redirect `Location` headers for applications running on Tomcat, including those with no explicit relative-redirect property; test client compatibility before opting out.
