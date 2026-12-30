@@ -194,3 +194,28 @@ The 4.0.11 → 4.1.4 and 4.1.4 → 4.2.1 comparisons are deferred until the firs
 A local attempt to clone the exact Spring Boot 3.5.16 source tag failed because this environment could not resolve `github.com`. Consequently, the exact Gradle documentation tasks could not be run here and no generated property partials were produced. This is an execution limitation, not evidence that the Gradle tasks themselves fail.
 
 **Current conclusion:** the first route has verified source-level generator findings, but its three property-diff review units remain NOT-COVERED. Do not mark this route complete until both exact-tag generated outputs have been captured and compared.
+
+## Maven-first migration validation versus upstream appendix generation
+
+The migration skill's primary application workflow is **Maven-first**. Do not require a Maven application to adopt Gradle, and do not change an application's build system merely to perform a migration property check.
+
+For each exact source and target application build, resolve its real runtime classpath with the Maven Wrapper and compare every packaged configuration-metadata resource:
+
+```bash
+./mvnw -q -DincludeScope=runtime dependency:build-classpath \
+  -Dmdep.outputFile=target/runtime-classpath.txt
+```
+
+Run this independently in the source and target worktrees and preserve the effective POM, dependency tree, resolved classpath, wrapper/JDK versions, and per-module evidence. Use `scripts/compare-configuration-metadata.py` to compare the resulting classpaths. Repeat for each deployable module and relevant test classpath. This is the primary Maven-based check for properties contributed by the actual application dependency graph.
+
+**Important boundary:** this Maven classpath comparison is not a substitute for the official Spring Boot documentation appendix comparison. The official generated appendix is produced by Spring Boot's own Gradle documentation build from its documentation module's aggregated metadata inputs. The user's application does not need Gradle for migration; Gradle is relevant here only as an upstream evidence-generation mechanism if exact generated appendix rows are required.
+
+For the active 3.5.16 → 4.0.11 route, keep the evidence dimensions separate:
+
+1. **Maven application-classpath metadata:** primary migration evidence; can be completed from the actual source/target application Maven builds when those POMs and resolved classpaths are available.
+2. **Official active-appendix additions/removals/default changes:** supplementary framework-wide documentation evidence; only claim exact results from exact-tag generated appendix output or another verified exact-patch artifact.
+3. **Application-owned/dynamic configuration:** inspect source lookups, custom binders, profiles and deployment configuration separately; Maven metadata alone cannot prove these are complete.
+
+Do not mark the three official appendix review units COVERED merely because the Maven classpath comparison passes. Conversely, do not block ordinary Maven application migration on running Gradle: report the appendix evidence gap separately and continue only with migration decisions supported by the available exact-version Maven/application evidence. Never invent missing appendix results or treat a neighbouring patch's appendix as the exact target.
+
+For this PR's current task, stay on 3.5.16 → 4.0.11. The later routes remain deferred.
