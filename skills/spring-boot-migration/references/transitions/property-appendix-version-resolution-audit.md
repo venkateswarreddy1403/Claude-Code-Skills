@@ -167,3 +167,30 @@ Before any of the nine units can move to COVERED, the comparison must demonstrat
 7. A second independent count of parsed rows agrees with the report totals; all unmatched or unparsed rows are listed for manual review.
 
 A task command, task source inspection, metadata aggregate declaration, or synthetic parser test is not generated release evidence. Until all four exact-tag builds and all three pairwise reports pass these checks, the nine review units remain NOT-COVERED.
+
+
+## Execution order update: one major jump at a time
+
+The review is now being executed sequentially rather than attempting all three routes in one pass.
+
+### Active route: 3.5.16 → 4.0.11
+
+Only this route is in scope for the current pass. Its three review dimensions are:
+
+| Review dimension | Status | Reason |
+|---|---|---|
+| Added active appendix property keys | NOT-COVERED | Exact-tag generated output comparison is not yet available |
+| Removed active appendix property keys | NOT-COVERED | Exact-tag generated output comparison is not yet available |
+| Changed displayed defaults for common keys | NOT-COVERED | Exact-tag generated output comparison is not yet available |
+
+A separate source-level comparison is recorded in [property-appendix-source-generator-diff-3-5-16-to-4-0-11.md](property-appendix-source-generator-diff-3-5-16-to-4-0-11.md). It identifies generator-prefix differences in the exact release-tag source, but explicitly does not treat those differences as concrete property additions/removals/default changes.
+
+### Deferred routes
+
+The 4.0.11 → 4.1.4 and 4.1.4 → 4.2.1 comparisons are deferred until the first route has actual generated-output evidence and its parser/comparison process has been validated. Do not spend this pass on the later routes.
+
+### Environment limitation encountered
+
+A local attempt to clone the exact Spring Boot 3.5.16 source tag failed because this environment could not resolve `github.com`. Consequently, the exact Gradle documentation tasks could not be run here and no generated property partials were produced. This is an execution limitation, not evidence that the Gradle tasks themselves fail.
+
+**Current conclusion:** the first route has verified source-level generator findings, but its three property-diff review units remain NOT-COVERED. Do not mark this route complete until both exact-tag generated outputs have been captured and compared.
