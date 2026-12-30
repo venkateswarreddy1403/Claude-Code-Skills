@@ -29,7 +29,7 @@ https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Note
 
 ### Removal rule in 4.1
 
-Spring Boot 4.1 removes classes, methods and properties deprecated in Spring Boot 4.0. The exact set must be recovered from the 4.0 release notes, compiler/build diagnostics and the target artifacts. This inventory does not enumerate every such symbol.
+Do not assume Boot 4.1 removed every Boot 4.0 deprecation: the 4.1 Javadocs still list several. See "Boot 4.0 deprecation inventory at the Boot 4.1.4 waypoint" below.
 
 **Required action:** Before upgrading to 4.1, compile and test the application against the latest applicable 4.0 line with deprecation warnings enabled, search for Boot 4.0 deprecated symbols, and resolve them. Do not assume a successful dependency resolution means source compatibility.
 
