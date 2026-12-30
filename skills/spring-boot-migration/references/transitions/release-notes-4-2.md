@@ -49,6 +49,9 @@ Check the exact release guide before changing starter coordinates because AMQP p
   - server.tomcat.redirect-context-root → server.tomcat.servlet.redirect-context-root
   - server.tomcat.use-relative-redirects → server.tomcat.servlet.use-relative-redirects
 - spring.mvc.pathmatch.matching-strategy is deprecated with no replacement because MVC path matching is no longer configurable through that property.
+- `server.tomcat.servlet.use-relative-redirects` now defaults to `true`.
+- Tomcat supports neither `rfc-7239` naming nor `use-prefix`; Jetty does not support `use-prefix`. Startup fails; use the `framework` strategy.
+- Metrics tests no longer add registries to Micrometer's global registry by default.
 
 ## 3. Runtime behavior changes
 
