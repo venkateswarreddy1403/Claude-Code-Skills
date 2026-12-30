@@ -1,6 +1,6 @@
 # Spring Boot Migration
 
-A model-independent, offline-first migration skill for upgrading Spring Boot repositories to a user-selected target. The default target is Spring Boot 4.2.0.
+A model-independent, offline-first migration skill for upgrading Spring Boot repositories to a user-selected target. The default target is Spring Boot 4.2.1.
 
 ## Contents
 
@@ -24,7 +24,7 @@ A model-independent, offline-first migration skill for upgrading Spring Boot rep
 3. The parent/root build is stabilized before child modules.
 4. Each module is changed, reviewed, validated and stabilized before the next module.
 5. No unsupported compatibility assumptions, warning suppression or false test claims.
-6. The target is configurable; 4.2.0 is the default, not a synonym for the latest 4.2.x patch.
+6. The target is configurable; 4.2.1 is the default, not a synonym for the latest 4.2.x patch.
 
 ## Install/use
 
