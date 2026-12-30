@@ -7,7 +7,7 @@ description: Use when upgrading or migrating an existing Spring Boot application
 
 ## Purpose
 
-Migrate an existing Spring Boot repository to a user-selected target version using the bundled, versioned knowledge base. The default target is **Spring Boot 4.2.0**. The target is configurable; never silently substitute a newer patch or feature release.
+Migrate an existing Spring Boot repository to a user-selected target version using the bundled, versioned knowledge base. The default target is **Spring Boot 4.2.1**. The target is configurable; never silently substitute a newer patch or feature release.
 
 This skill is designed for local coding agents whose access to external documentation may be unavailable or unreliable. Do not rely on model memory to establish current versions, compatibility, migration steps, or API replacements. The bundled references are the migration authority. Internet access may be used as an optional cross-check, but the migration must not depend on successful live retrieval.
 
@@ -28,7 +28,7 @@ This skill is designed for local coding agents whose access to external document
 
 ## Target and release selection
 
-- Default target: **4.2.0**. This default applies only when the user does not provide a target.
+- Default target: **4.2.1**. This default applies only when the user does not provide a target.
 - Accept any explicit GA source and target version, including patch-to-patch, minor-to-minor, minor-to-major, major-to-major, and supported downgrade requests. Do not restrict the engine to the example paths in the catalog.
 - Parse and normalize the exact version from the project and user request. Preserve the requested target exactly; never silently substitute a newer patch, a bridge version, or the latest release.
 - Read references/version-catalog.md, references/migration-paths.md and references/dynamic-version-engine.md before planning.
@@ -42,6 +42,8 @@ This skill is designed for local coding agents whose access to external document
 - A request to downgrade is not automatically rejected, but must trigger a data/configuration/API compatibility risk assessment and explicit confirmation before changes.
 
 ## Required reference reading
+
+Read `references/transitions/offline-change-cards.md` first. Where it conflicts with model memory, follow the card.
 
 Always read:
 1. references/version-catalog.md
