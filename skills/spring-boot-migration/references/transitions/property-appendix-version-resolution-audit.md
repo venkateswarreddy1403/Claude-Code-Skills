@@ -132,3 +132,38 @@ The official GitHub Actions runs associated with these exact tag commits were in
 Those runs expose no downloadable workflow artifacts containing generated property appendix partials. The GitHub releases for the four tags also expose no release assets. Therefore there is no existing official CI artifact available through those release runs to substitute for executing the exact-tag documentation tasks.
 
 This verification strengthens provenance and removes ambiguity from the build commands. It does **not** supply the generated appendix rows or close the nine comparison units.
+
+## Critical scope correction from exact-tag task implementation and appendix entry points
+
+The generated active appendix is not a raw dump of every configuration metadata record. The exact-tag task implementation and its registration show two important filters that the comparison must respect:
+
+1. The task consumes the documentation module's `configurationPropertiesMetadataAggregate.files` input, not an arbitrary single Spring Boot JAR. That aggregate is assembled from the documentation build's declared metadata-producing dependencies. A single `spring-boot` or `spring-boot-autoconfigure` JAR is therefore not a valid substitute for the official appendix input.
+2. `documentConfigurationProperties` sets `deprecated = false`. The corresponding `documentDeprecatedConfigurationProperties` task writes a separate deprecated-properties output. Do not silently mix deprecated rows into the nine active-appendix review units. If deprecated-property migration is needed, track it as a separate review scope.
+
+The source entry points also differ in their included sections. The 4.2.1 active appendix includes `grpc.adoc`; the 3.5.16 entry point does not. This is a concrete structural difference in the appendix, but it does not by itself establish which property keys were added or removed. The generated partial contents must still be compared.
+
+### Required evidence capture for each exact tag
+
+For each clean tag checkout, capture both the task's resolved input metadata file list and the generated active output. The input list is essential provenance: it proves which project/dependency metadata actually fed the official appendix generator. Record the resolved artifact coordinates or project paths, not only JAR filenames. Preserve the Gradle task output and failure details.
+
+The task registration in the 4.2.1 documentation build wires `configurationPropertyMetadata` to `configurationPropertiesMetadataAggregate.files`, sets `deprecated = false`, and writes to `generated/docs/application-properties`. The task implementation filters metadata by the configured prefixes and deprecation state before writing AsciiDoc snippets. Consequently:
+
+- Compare only the partial files included by that tag's `application-properties/index.adoc` when calculating active appendix added and removed keys.
+- Parse property keys and displayed defaults from generated AsciiDoc rows; do not treat every metadata property as a documented appendix row.
+- Keep the exact per-tag appendix include list alongside the generated output. A category appearing in one version and not another must be reported as a section-level difference, not guessed into a property-key count.
+- Treat the separate deprecated-properties output as out of scope for these nine active-appendix units unless the review scope is explicitly expanded.
+- Keep the existing classpath metadata comparison script as a separate application-classpath check. It is not a replacement for the official appendix comparison.
+
+### Parser and comparison acceptance checks
+
+Before any of the nine units can move to COVERED, the comparison must demonstrate all of the following against actual generated outputs:
+
+1. Every active partial referenced by the tag's appendix entry point is present and included in the comparison.
+2. Every generated property row is parsed exactly once, including grouped/compound rows.
+3. Property names are normalized without changing their literal key spelling.
+4. Displayed defaults distinguish “not displayed/no default” from an explicitly displayed empty string.
+5. AsciiDoc escaping, table delimiters, line wrapping and values containing punctuation do not truncate or merge rows.
+6. The added-key and removed-key sets are computed from parsed active appendix rows, while displayed-default changes are computed only for keys present in both versions.
+7. A second independent count of parsed rows agrees with the report totals; all unmatched or unparsed rows are listed for manual review.
+
+A task command, task source inspection, metadata aggregate declaration, or synthetic parser test is not generated release evidence. Until all four exact-tag builds and all three pairwise reports pass these checks, the nine review units remain NOT-COVERED.
